@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://uq7yoqe11gls"]
+
+[node name="Overlay" type="Control" unique_id=1381323677]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="RichTextLabel" type="RichTextLabel" parent="." unique_id=481694874]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+text = "Build your crab!"
+fit_content = true
+
+[node name="TextEdit" type="TextEdit" parent="." unique_id=692285066]
+layout_mode = 0
+offset_top = 104.88
+offset_right = 100.0
+offset_bottom = 204.88
+placeholder_text = "ATK: 5"
+
+[node name="TextEdit2" type="TextEdit" parent="." unique_id=1527566388]
+layout_mode = 0
+offset_top = 205.0
+offset_right = 100.0
+offset_bottom = 305.0
+placeholder_text = "DEF: 5"
+
+[node name="TextEdit3" type="TextEdit" parent="." unique_id=2011459143]
+layout_mode = 0
+offset_top = 305.0
+offset_right = 100.0
+offset_bottom = 405.0
+placeholder_text = "WILD: 5"

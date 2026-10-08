@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://cgh2kroue5yyb"]
+
+[ext_resource type="PackedScene" uid="uid://uq7yoqe11gls" path="res://Scenes/overlay.tscn" id="1_65voa"]
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_367gk"]
+top_radius = 2.1132813
+bottom_radius = 2.1132813
+height = 1.0742188
+
+[node name="Node3D" type="Node3D" unique_id=2084030386]
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=242962224]
+transform = Transform3D(1, 0, 0, 0, 0.9661903, 0.25783, 0, -0.25783, 0.9661903, 0, 0.7219869, 2.7656856)
+
+[node name="Overlay" parent="Camera3D" unique_id=1381323677 instance=ExtResource("1_65voa")]
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1010363825]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.46289063, 0)
+mesh = SubResource("CylinderMesh_367gk")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1214678984]
+transform = Transform3D(1, 0, 0, 0, 0.05470186, 0.99850273, 0, -0.99850273, 0.05470186, 0, 1.4012204, 0)
+
+[node name="GameManager" type="Node3D" parent="." unique_id=1866445413]

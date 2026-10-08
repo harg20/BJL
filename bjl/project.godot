@@ -11,6 +11,7 @@ config_version=5
 [application]
 
 config/name="BJL"
+run/main_scene="uid://cgh2kroue5yyb"
 config/features=PackedStringArray("4.7", "Forward Plus")
 config/icon="res://Assets/Images/icon.svg"
 
