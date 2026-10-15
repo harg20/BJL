@@ -1,6 +1,10 @@
 [gd_scene format=3 uid="uid://cgh2kroue5yyb"]
 
 [ext_resource type="PackedScene" uid="uid://uq7yoqe11gls" path="res://Scenes/overlay.tscn" id="1_65voa"]
+[ext_resource type="Script" uid="uid://8funbcbtndw2" path="res://Scenes/game_manager.gd" id="2_nde8p"]
+[ext_resource type="PackedScene" uid="uid://1fdjthuv3hhx" path="res://Scenes/atk_card.tscn" id="3_ph3jx"]
+[ext_resource type="PackedScene" uid="uid://ctaw6uw37eb2v" path="res://Scenes/def_card.tscn" id="4_mq710"]
+[ext_resource type="PackedScene" uid="uid://dau183crrl66m" path="res://Scenes/wild_card.tscn" id="5_jmiv1"]
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_367gk"]
 top_radius = 2.1132813
@@ -13,6 +17,7 @@ height = 1.0742188
 transform = Transform3D(1, 0, 0, 0, 0.9661903, 0.25783, 0, -0.25783, 0.9661903, 0, 0.7219869, 2.7656856)
 
 [node name="Overlay" parent="Camera3D" unique_id=1381323677 instance=ExtResource("1_65voa")]
+unique_name_in_owner = true
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1010363825]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.46289063, 0)
@@ -22,3 +27,7 @@ mesh = SubResource("CylinderMesh_367gk")
 transform = Transform3D(1, 0, 0, 0, 0.05470186, 0.99850273, 0, -0.99850273, 0.05470186, 0, 1.4012204, 0)
 
 [node name="GameManager" type="Node3D" parent="." unique_id=1866445413]
+script = ExtResource("2_nde8p")
+atk_card = ExtResource("3_ph3jx")
+def_card = ExtResource("4_mq710")
+wild_card = ExtResource("5_jmiv1")

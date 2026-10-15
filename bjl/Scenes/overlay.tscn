@@ -1,5 +1,7 @@
 [gd_scene format=3 uid="uid://uq7yoqe11gls"]
 
+[ext_resource type="Script" uid="uid://djk3fus2jmdir" path="res://Scenes/readybutton.gd" id="1_mvb6l"]
+
 [node name="Overlay" type="Control" unique_id=1381323677]
 layout_mode = 3
 anchors_preset = 15
@@ -15,23 +17,39 @@ offset_bottom = 40.0
 text = "Build your crab!"
 fit_content = true
 
-[node name="TextEdit" type="TextEdit" parent="." unique_id=692285066]
+[node name="ATK" type="TextEdit" parent="." unique_id=692285066]
 layout_mode = 0
 offset_top = 104.88
 offset_right = 100.0
 offset_bottom = 204.88
 placeholder_text = "ATK: 5"
 
-[node name="TextEdit2" type="TextEdit" parent="." unique_id=1527566388]
+[node name="DEF" type="TextEdit" parent="." unique_id=1527566388]
 layout_mode = 0
 offset_top = 205.0
 offset_right = 100.0
 offset_bottom = 305.0
 placeholder_text = "DEF: 5"
 
-[node name="TextEdit3" type="TextEdit" parent="." unique_id=2011459143]
+[node name="WILD" type="TextEdit" parent="." unique_id=2011459143]
 layout_mode = 0
 offset_top = 305.0
 offset_right = 100.0
 offset_bottom = 405.0
 placeholder_text = "WILD: 5"
+
+[node name="Button" type="Button" parent="." unique_id=1180171306]
+layout_mode = 1
+anchors_preset = 3
+anchor_left = 1.0
+anchor_top = 1.0
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -8.0
+offset_top = -8.0
+grow_horizontal = 0
+grow_vertical = 0
+text = "Done!"
+script = ExtResource("1_mvb6l")
+
+[connection signal="button_down" from="Button" to="Button" method="_on_button_down"]

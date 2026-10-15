@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://dau183crrl66m"]
+
+[ext_resource type="PackedScene" uid="uid://1fdjthuv3hhx" path="res://Scenes/atk_card.tscn" id="1_2t7l1"]
+[ext_resource type="Texture2D" uid="uid://b88tskia7qnc1" path="res://Assets/Images/bocf_wild.png" id="2_kxrpi"]
+
+[node name="WILDCard" unique_id=982648061 instance=ExtResource("1_2t7l1")]
+transform = Transform3D(0.1, 0, 0, 0, 0.09999998, 0, 0, 0, 0.1, 0, 0, 0)
+
+[node name="Sprite3D" parent="." index="0" unique_id=410365834]
+texture = ExtResource("2_kxrpi")
