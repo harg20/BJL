@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://uq7yoqe11gls"]
 
 [ext_resource type="Script" uid="uid://djk3fus2jmdir" path="res://Scenes/readybutton.gd" id="1_mvb6l"]
+[ext_resource type="Script" uid="uid://dx2r0av5lr0d3" path="res://Scenes/flip_button.gd" id="2_267j7"]
 
 [node name="Overlay" type="Control" unique_id=1381323677]
 layout_mode = 3
@@ -52,4 +53,60 @@ grow_vertical = 0
 text = "Done!"
 script = ExtResource("1_mvb6l")
 
+[node name="HP_UI" type="ColorRect" parent="." unique_id=1143597388]
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -100.0
+offset_right = 100.0
+offset_bottom = 40.0
+grow_horizontal = 2
+color = Color(0.9490196, 0, 0.08235294, 1)
+
+[node name="HP_BAR" type="ColorRect" parent="HP_UI" unique_id=801748729]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_top = -20.0
+offset_right = 200.0
+offset_bottom = 20.0
+grow_vertical = 2
+color = Color(0.2932967, 0.70638734, 0, 1)
+
+[node name="HP_Label" type="RichTextLabel" parent="HP_UI" unique_id=1746496929]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+text = "HP:"
+
+[node name="HP_TEXT" type="RichTextLabel" parent="HP_UI" unique_id=88948628]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 28.48
+offset_top = -20.0
+offset_right = 101.999985
+offset_bottom = 20.0
+grow_vertical = 2
+text = "0"
+
+[node name="FlipButton" type="Button" parent="." unique_id=1004016864]
+layout_mode = 1
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -4.0
+offset_top = -8.0
+offset_right = 4.0
+grow_horizontal = 2
+grow_vertical = 0
+text = "Flip"
+script = ExtResource("2_267j7")
+
 [connection signal="button_down" from="Button" to="Button" method="_on_button_down"]
+[connection signal="button_down" from="FlipButton" to="FlipButton" method="_on_button_down"]

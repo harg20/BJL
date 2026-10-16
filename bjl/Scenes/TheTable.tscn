@@ -9,25 +9,38 @@
 [sub_resource type="CylinderMesh" id="CylinderMesh_367gk"]
 top_radius = 2.1132813
 bottom_radius = 2.1132813
-height = 1.0742188
+height = 0.34960938
 
 [node name="Node3D" type="Node3D" unique_id=2084030386]
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=242962224]
 transform = Transform3D(1, 0, 0, 0, 0.9661903, 0.25783, 0, -0.25783, 0.9661903, 0, 0.7219869, 2.7656856)
+fov = 88.0
 
 [node name="Overlay" parent="Camera3D" unique_id=1381323677 instance=ExtResource("1_65voa")]
 unique_name_in_owner = true
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1010363825]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.46289063, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.10058594, 0)
 mesh = SubResource("CylinderMesh_367gk")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1214678984]
 transform = Transform3D(1, 0, 0, 0, 0.05470186, 0.99850273, 0, -0.99850273, 0.05470186, 0, 1.4012204, 0)
+visible = false
 
 [node name="GameManager" type="Node3D" parent="." unique_id=1866445413]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.916916, 1.8766387)
 script = ExtResource("2_nde8p")
 atk_card = ExtResource("3_ph3jx")
 def_card = ExtResource("4_mq710")
 wild_card = ExtResource("5_jmiv1")
+
+[node name="DeckRest" type="MeshInstance3D" parent="." unique_id=504549475]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.97116816, 0.16401863, 0.86298287)
+
+[node name="SpotLight3D" type="SpotLight3D" parent="." unique_id=1658521074]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 2.105504, -0.006090641)
+light_color = Color(1, 1, 0.64705884, 1)
+light_energy = 3.0
+light_volumetric_fog_energy = 2.5
+spot_angle = 51.24

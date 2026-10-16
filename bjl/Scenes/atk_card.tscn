@@ -4,7 +4,7 @@
 [ext_resource type="Texture2D" uid="uid://g87icbfytftr" path="res://Assets/Images/bocf_Shell.png" id="2_kdo08"]
 
 [node name="ATKCard" type="Node3D" unique_id=982648061]
-transform = Transform3D(0.1, 0, 0, 0, 0.09999999, 0, 0, 0, 0.1, 0, 0, 0)
+transform = Transform3D(-0.099999994, -8.742276e-09, 3.8213706e-16, 0, -4.371138e-09, -0.099999994, 8.742277e-09, -0.09999998, 4.3711386e-09, 0, 0, 0)
 
 [node name="Sprite3D" type="Sprite3D" parent="." unique_id=410365834]
 transform = Transform3D(0.9998789, 0, 0.015566193, 0, 1, 0, -0.015566193, 0, 0.9998789, 0, 0, 0)
@@ -12,6 +12,7 @@ double_sided = false
 texture = ExtResource("1_8bvdu")
 
 [node name="Label3D" type="Label3D" parent="Sprite3D" unique_id=1506321429]
+sorting_offset = 0.1
 offset = Vector2(0, 100)
 double_sided = false
 text = "Bobo"
