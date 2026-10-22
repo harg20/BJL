@@ -1,0 +1,47 @@
+extends Node3D
+
+@export var speed: float = 3.0
+@export var angle_degrees: float = 65.0
+@export var gravity: float = 9.81
+@export var rot_speed: float = 400
+
+@export var card_to_flip: Node3D
+@export var opp_card_to_flip: Node3D
+
+var velocity: Vector3
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	set_velocities()
+
+
+func set_velocities() -> void:
+	var angle_rad = deg_to_rad(angle_degrees)
+	var horizontal_speed = speed * cos(angle_rad)
+	var vertical_speed = speed * sin(angle_rad)
+	
+	velocity = transform.basis.x * horizontal_speed
+	velocity.y = vertical_speed
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _physics_process(delta: float) -> void:
+	
+	if card_to_flip && card_to_flip.position.y > -0.8:
+		velocity.y -= gravity * delta
+		card_to_flip.position += velocity * delta
+		opp_card_to_flip.position += velocity * delta
+		
+		if card_to_flip.rotation_degrees.x >= -90:
+			card_to_flip.rotation_degrees.x -= rot_speed * delta
+			card_to_flip.rotation_degrees.y -= rot_speed * delta
+			
+			opp_card_to_flip.rotation_degrees.x -= rot_speed * delta
+			opp_card_to_flip.rotation_degrees.y -= rot_speed * delta
+			
+	else:
+		
+		if card_to_flip && card_to_flip.rotation_degrees.x <= -90:
+			EventBus.cards_flipped.emit()
+			print_debug("flipped")
+		card_to_flip = null
+		opp_card_to_flip = null
+		set_velocities()

@@ -1,27 +1,47 @@
 [gd_scene format=3 uid="uid://cgh2kroue5yyb"]
 
 [ext_resource type="PackedScene" uid="uid://uq7yoqe11gls" path="res://Scenes/overlay.tscn" id="1_65voa"]
+[ext_resource type="Texture2D" uid="uid://crce17ld0yjms" path="res://Assets/Images/icon.svg" id="1_mq710"]
 [ext_resource type="Script" uid="uid://8funbcbtndw2" path="res://Scenes/game_manager.gd" id="2_nde8p"]
 [ext_resource type="PackedScene" uid="uid://1fdjthuv3hhx" path="res://Scenes/atk_card.tscn" id="3_ph3jx"]
 [ext_resource type="PackedScene" uid="uid://ctaw6uw37eb2v" path="res://Scenes/def_card.tscn" id="4_mq710"]
 [ext_resource type="PackedScene" uid="uid://dau183crrl66m" path="res://Scenes/wild_card.tscn" id="5_jmiv1"]
+
+[sub_resource type="PrismMesh" id="PrismMesh_367gk"]
 
 [sub_resource type="CylinderMesh" id="CylinderMesh_367gk"]
 top_radius = 2.1132813
 bottom_radius = 2.1132813
 height = 0.34960938
 
+[sub_resource type="BoxMesh" id="BoxMesh_367gk"]
+size = Vector3(1, 1.8023071, 1)
+
 [node name="Node3D" type="Node3D" unique_id=2084030386]
 
+[node name="Opp_Fighter" type="MeshInstance3D" parent="." unique_id=401046510]
+transform = Transform3D(0.43810073, 0, 0.24097253, 0, 0.5, 0, -0.24097253, 0, 0.43810073, 0, 0.40115356, -0.36405945)
+mesh = SubResource("PrismMesh_367gk")
+
+[node name="Sprite3D" type="Sprite3D" parent="Opp_Fighter" unique_id=636226683]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.69424295, 0)
+modulate = Color(0.64705884, 1, 0, 1)
+texture = ExtResource("1_mq710")
+region_enabled = true
+region_rect = Rect2(20, 42.75, 100, 50)
+
+[node name="HP" type="Label3D" parent="Opp_Fighter/Sprite3D" unique_id=729784383]
+text = "Opponent HP:"
+
 [node name="Camera3D" type="Camera3D" parent="." unique_id=242962224]
-transform = Transform3D(1, 0, 0, 0, 0.9661903, 0.25783, 0, -0.25783, 0.9661903, 0, 0.7219869, 2.7656856)
+transform = Transform3D(1, 0, 0, 0, 0.88546234, 0.4647112, 0, -0.4647112, 0.88546234, 0, 0.7219869, 1.8559787)
 fov = 88.0
 
 [node name="Overlay" parent="Camera3D" unique_id=1381323677 instance=ExtResource("1_65voa")]
 unique_name_in_owner = true
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1010363825]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.10058594, 0)
+transform = Transform3D(0.75, 0, 0, 0, 0.75, 0, 0, 0, 0.75, 0, -0.10058594, 0)
 mesh = SubResource("CylinderMesh_367gk")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1214678984]
@@ -36,7 +56,7 @@ def_card = ExtResource("4_mq710")
 wild_card = ExtResource("5_jmiv1")
 
 [node name="DeckRest" type="MeshInstance3D" parent="." unique_id=504549475]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.97116816, 0.16401863, 0.86298287)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6, 0.15, 0.982)
 
 [node name="SpotLight3D" type="SpotLight3D" parent="." unique_id=1658521074]
 transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 2.105504, -0.006090641)
@@ -44,3 +64,10 @@ light_color = Color(1, 1, 0.64705884, 1)
 light_energy = 3.0
 light_volumetric_fog_energy = 2.5
 spot_angle = 51.24
+
+[node name="Opp" type="MeshInstance3D" parent="." unique_id=727533017]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.40115356, -2.9631302)
+mesh = SubResource("BoxMesh_367gk")
+
+[node name="opp_deck_origin" type="Node3D" parent="." unique_id=1357764432]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6, 0.15, 0.2)

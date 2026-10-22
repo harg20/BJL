@@ -2,23 +2,39 @@ extends Node3D
 
 var player_deck = []
 var opponent_deck = []
+var player_card_toflip = 0
+var opp_card_to_flip = 0
+
+@export var playerhealth = 10
+var currentHP
+@export var opphealth = 10
+
 @export var atk_card: PackedScene
 @export var def_card: PackedScene
 @export var wild_card: PackedScene
+
 @onready var deck_origin = $"../DeckRest"
+@onready var opp_deck_origin = $"../opp_deck_origin"
 @onready var overlay = %Overlay
+@onready var opp_fighter = $"../Opp_Fighter"
+
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	EventBus.crab_finalized.connect(_crab_finalized)
+	EventBus.flip_from_deck.connect(_flip_from_deck)
+	EventBus.cards_flipped.connect(_cards_flipped)
 	
 	
-	pass # Replace with function body.
 func _crab_finalized() -> void:
 	generate_player_deck()
+	generate_opponent_deck()
 	
 	overlay.get_node("ATK").visible = false
 	overlay.get_node("DEF").visible = false
 	overlay.get_node("WILD").visible = false
+	overlay.get_node("FlipButton").visible = true
+	
 
 func generate_player_deck() -> void:
 	if overlay.get_node("ATK").text:
@@ -52,13 +68,78 @@ func generate_player_deck() -> void:
 	for i in player_deck.size():
 		player_deck[i].global_position = deck_origin.global_position
 		
-	update_player_hp(10,10)
+	currentHP = playerhealth
+	update_player_hp(0)
+	player_deck.shuffle()
+	
 		
+func generate_opponent_deck() -> void:
+	
+	for i in int(overlay.get_node("ATK").text):
+		var card = atk_card.instantiate()
+		add_child(card)
+		card.name = str("ATK" + str(i))
+		var cardimpact = randi_range(1,6)
+		card.get_node("Sprite3D/Label3D").text = str(cardimpact)
+		opponent_deck.append(card)
 		
-func update_player_hp(currentHP: float, maxHP: float) -> void:
-	overlay.get_node("HP_UI/HP_TEXT").text = str(currentHP) + "/" + str(maxHP)
-	overlay.get_node("HP_UI/HP_BAR").scale.x = currentHP/maxHP
+	for i in int(overlay.get_node("DEF").text):
+		var card = def_card.instantiate()
+		add_child(card)
+		card.name = str("DEF" + str(i))
+		var cardimpact = randi_range(1,6)
+		card.get_node("Sprite3D/Label3D").text = str(cardimpact)
+		opponent_deck.append(card)
+		
+	for i in int(overlay.get_node("WILD").text):
+		var card = wild_card.instantiate()
+		add_child(card)
+		card.name = str("WILD" + str(i))
+		var cardimpact = randi_range(1,6)
+		card.get_node("Sprite3D/Label3D").text = str(cardimpact)
+		opponent_deck.append(card)
+		
+	for i in player_deck.size():
+		opponent_deck[i].global_position = opp_deck_origin.global_position
+		
+	update_player_hp(0)
+	player_deck.shuffle()
+	
+func update_player_hp(HP_change: float) -> void:
+	currentHP += HP_change
+	overlay.get_node("HP_UI/HP_TEXT").text = str(currentHP) + "/" + str(playerhealth)
+	overlay.get_node("HP_UI/HP_BAR").scale.x = currentHP/playerhealth
 
+func _flip_from_deck() -> void:
+	CardFlip.card_to_flip = player_deck[player_card_toflip]
+	player_card_toflip += 1
+	CardFlip.speed += 0.15
+	CardFlip.angle_degrees -= 7.0
+	
+	CardFlip.opp_card_to_flip = opponent_deck[opp_card_to_flip]
+	opp_card_to_flip += 1
+	
+func _cards_flipped() -> void:
+	var playercard = player_deck[player_card_toflip-1]
+	var oppcard = opponent_deck[opp_card_to_flip-1]
+	
+	
+	if playercard.name.contains("ATK") && oppcard.name.contains("DEF"):
+		var resolve = int(playercard.get_node("Sprite3D/Label3D").text) - int(oppcard.get_node("Sprite3D/Label3D").text)
+		if resolve > 0: 
+			opp_fighter.get_node("HP").text = opphealth
+			print_debug(resolve)
+		
+	if playercard.name.contains("DEF") && oppcard.name.contains("ATK"):
+		var resolve = int(playercard.get_node("Sprite3D/Label3D").text) - int(oppcard.get_node("Sprite3D/Label3D").text)
+		if resolve < 0:
+			update_player_hp(resolve)
+			print_debug(resolve)
+		
+	if playercard.name.contains("ATK") && oppcard.name.contains("ATK"):
+		update_player_hp(-int(oppcard.get_node("Sprite3D/Label3D").text))
+		opphealth -= int(playercard.get_node("Sprite3D/Label3D").text)
+		opp_fighter.get_node("Sprite3D/HP").text = str(opphealth)
+		print_debug("called")
+	
 # Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
