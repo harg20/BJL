@@ -4,8 +4,10 @@ var player_deck = []
 var opponent_deck = []
 var player_card_toflip = 0
 var opp_card_to_flip = 0
+var flips_this_battle = 0
 
 @export var playerhealth = 10
+#playerhealth is for initialization, actual player hp during battle is tracked with currentHP TODO: use the same pattern for opphealth
 var currentHP
 @export var opphealth = 10
 
@@ -24,11 +26,11 @@ func _ready() -> void:
 	EventBus.crab_finalized.connect(_crab_finalized)
 	EventBus.flip_from_deck.connect(_flip_from_deck)
 	EventBus.cards_flipped.connect(_cards_flipped)
-	
+	generate_opponent_deck()
 	
 func _crab_finalized() -> void:
 	generate_player_deck()
-	generate_opponent_deck()
+	#generate_opponent_deck()
 	
 	overlay.get_node("ATK").visible = false
 	overlay.get_node("DEF").visible = false
@@ -75,7 +77,7 @@ func generate_player_deck() -> void:
 		
 func generate_opponent_deck() -> void:
 	
-	for i in int(overlay.get_node("ATK").text):
+	for i in randi_range(1,10):
 		var card = atk_card.instantiate()
 		add_child(card)
 		card.name = str("ATK" + str(i))
@@ -83,7 +85,7 @@ func generate_opponent_deck() -> void:
 		card.get_node("Sprite3D/Label3D").text = str(cardimpact)
 		opponent_deck.append(card)
 		
-	for i in int(overlay.get_node("DEF").text):
+	for i in randi_range(1,10):
 		var card = def_card.instantiate()
 		add_child(card)
 		card.name = str("DEF" + str(i))
@@ -124,6 +126,7 @@ func _cards_flipped() -> void:
 	var oppcard = opponent_deck[opp_card_to_flip-1]
 	
 	
+	
 	if playercard.name.contains("ATK") && oppcard.name.contains("DEF"):
 		var resolve = int(playercard.get_node("Sprite3D/Label3D").text) - int(oppcard.get_node("Sprite3D/Label3D").text)
 		if resolve > 0: 
@@ -134,12 +137,28 @@ func _cards_flipped() -> void:
 		var resolve = int(playercard.get_node("Sprite3D/Label3D").text) - int(oppcard.get_node("Sprite3D/Label3D").text)
 		if resolve < 0:
 			update_player_hp(resolve)
-			print_debug(resolve)
+			
 		
 	if playercard.name.contains("ATK") && oppcard.name.contains("ATK"):
 		update_player_hp(-int(oppcard.get_node("Sprite3D/Label3D").text))
 		opphealth -= int(playercard.get_node("Sprite3D/Label3D").text)
 		opp_fighter.get_node("Sprite3D/HP").text = str(opphealth)
 		print_debug("called")
+		
+	flips_this_battle += 1
+	
+	if flips_this_battle == 3:
+		declare_winner()
+		
+func declare_winner() -> void:
+	print_debug(currentHP)
+	print_debug(opphealth)
+	if currentHP > opphealth:
+		print_debug("Player_Wins!")
+	if opphealth > currentHP:
+		print_debug("Opponent_Wins!")
+	if opphealth == currentHP:
+		print_debug("Tie")
+	
 	
 # Called every frame. 'delta' is the elapsed time since the previous frame.
