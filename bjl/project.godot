@@ -18,7 +18,7 @@ config/icon="res://Assets/Images/icon.svg"
 [autoload]
 
 EventBus="*uid://djsjkiqdbnnqa"
-CardFlip="*uid://e2dpbi0yx3df"
+BettingManager="*uid://bu0m1oh5ubfh2"
 
 [display]
 

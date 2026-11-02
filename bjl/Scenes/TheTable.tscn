@@ -2,10 +2,11 @@
 
 [ext_resource type="PackedScene" uid="uid://uq7yoqe11gls" path="res://Scenes/overlay.tscn" id="1_65voa"]
 [ext_resource type="Texture2D" uid="uid://crce17ld0yjms" path="res://Assets/Images/icon.svg" id="1_mq710"]
-[ext_resource type="Script" uid="uid://8funbcbtndw2" path="res://Scenes/game_manager.gd" id="2_nde8p"]
+[ext_resource type="Script" uid="uid://8funbcbtndw2" path="res://Assets/Scripts/game_manager.gd" id="2_nde8p"]
 [ext_resource type="PackedScene" uid="uid://1fdjthuv3hhx" path="res://Scenes/atk_card.tscn" id="3_ph3jx"]
 [ext_resource type="PackedScene" uid="uid://ctaw6uw37eb2v" path="res://Scenes/def_card.tscn" id="4_mq710"]
 [ext_resource type="PackedScene" uid="uid://dau183crrl66m" path="res://Scenes/wild_card.tscn" id="5_jmiv1"]
+[ext_resource type="Script" uid="uid://e2dpbi0yx3df" path="res://Assets/Scripts/CardFlip.gd" id="7_jmiv1"]
 
 [sub_resource type="PrismMesh" id="PrismMesh_367gk"]
 
@@ -54,6 +55,9 @@ script = ExtResource("2_nde8p")
 atk_card = ExtResource("3_ph3jx")
 def_card = ExtResource("4_mq710")
 wild_card = ExtResource("5_jmiv1")
+
+[node name="Cardflipper" type="Node3D" parent="GameManager" unique_id=258321523]
+script = ExtResource("7_jmiv1")
 
 [node name="DeckRest" type="MeshInstance3D" parent="." unique_id=504549475]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.6, 0.15, 0.982)

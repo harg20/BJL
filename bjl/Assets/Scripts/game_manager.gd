@@ -6,6 +6,8 @@ var player_card_toflip = 0
 var opp_card_to_flip = 0
 var flips_this_battle = 0
 
+@onready var cardflip = $Cardflipper
+
 var playercash = 5.00
 var bet_amount
 
@@ -29,6 +31,11 @@ func _ready() -> void:
 	EventBus.crab_finalized.connect(_crab_finalized)
 	EventBus.flip_from_deck.connect(_flip_from_deck)
 	EventBus.cards_flipped.connect(_cards_flipped)
+	EventBus.round_over.connect(_reset_table)
+	
+	BettingManager.cashui = overlay.get_node("CashCounter")
+	BettingManager.bet_entry = overlay.get_node("BetEntry")
+	BettingManager.cashui.text = str(BettingManager.player_cash)
 	
 	generate_opponent_deck()
 	
@@ -124,12 +131,12 @@ func update_player_hp(HP_change: float) -> void:
 	overlay.get_node("HP_UI/HP_BAR").scale.x = currentHP/playerhealth
 
 func _flip_from_deck() -> void:
-	CardFlip.card_to_flip = player_deck[player_card_toflip]
+	cardflip.card_to_flip = player_deck[player_card_toflip]
 	player_card_toflip += 1
-	CardFlip.speed += 0.15
-	CardFlip.angle_degrees -= 7.0
+	cardflip.speed += 0.15
+	cardflip.angle_degrees -= 7.0
 	
-	CardFlip.opp_card_to_flip = opponent_deck[opp_card_to_flip]
+	cardflip.opp_card_to_flip = opponent_deck[opp_card_to_flip]
 	opp_card_to_flip += 1
 	
 func _cards_flipped() -> void:
@@ -166,14 +173,26 @@ func declare_winner() -> void:
 		print_debug("Player_Wins!")
 		overlay.get_node("WinnerText").text = "Player Wins!"
 		overlay.get_node("WinnerText").visible = true
+		EventBus.player_wins.emit()
+		
 	if opphealth > currentHP:
 		print_debug("Opponent_Wins!")
 		overlay.get_node("WinnerText").text = "CPU Wins!"
 		overlay.get_node("WinnerText").visible = true
+		EventBus.player_loses.emit()
+		
 	if opphealth == currentHP:
 		print_debug("Tie")
 		overlay.get_node("WinnerText").text = "Tie :()"
 		overlay.get_node("WinnerText").visible = true
+		EventBus.draw.emit()
+		
+	overlay.get_node("DoneButton").visible = true
 	
+func _reset_table() -> void:
+	player_deck.clear()
+	opponent_deck.clear()
+	
+	get_tree().reload_current_scene()
 	
 # Called every frame. 'delta' is the elapsed time since the previous frame.

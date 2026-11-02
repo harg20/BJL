@@ -1,8 +1,9 @@
 [gd_scene format=3 uid="uid://uq7yoqe11gls"]
 
-[ext_resource type="Script" uid="uid://djk3fus2jmdir" path="res://Scenes/readybutton.gd" id="1_mvb6l"]
-[ext_resource type="Script" uid="uid://dx2r0av5lr0d3" path="res://Scenes/flip_button.gd" id="2_267j7"]
-[ext_resource type="Script" uid="uid://cy8mgia8tb2ur" path="res://Scenes/bet_button.gd" id="3_5lowh"]
+[ext_resource type="Script" uid="uid://djk3fus2jmdir" path="res://Assets/Scripts/readybutton.gd" id="1_mvb6l"]
+[ext_resource type="Script" uid="uid://dx2r0av5lr0d3" path="res://Assets/Scripts/flip_button.gd" id="2_267j7"]
+[ext_resource type="Script" uid="uid://cy8mgia8tb2ur" path="res://Assets/Scripts/bet_button.gd" id="3_5lowh"]
+[ext_resource type="Script" uid="uid://boxn5ua23bjjb" path="res://Scenes/done_button.gd" id="4_512xe"]
 
 [node name="Overlay" type="Control" unique_id=1381323677]
 layout_mode = 3
@@ -185,6 +186,23 @@ grow_vertical = 2
 text = "Bet!"
 script = ExtResource("3_5lowh")
 
+[node name="DoneButton" type="Button" parent="." unique_id=530045116]
+visible = false
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -22.5
+offset_top = 30.5
+offset_right = 22.5
+offset_bottom = 61.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "Back"
+script = ExtResource("4_512xe")
+
 [node name="CheckButton" type="CheckButton" parent="." unique_id=1892169245]
 layout_mode = 1
 anchors_preset = 6
@@ -203,3 +221,6 @@ text = "Opponent"
 [connection signal="button_down" from="Button" to="Button" method="_on_button_down"]
 [connection signal="button_down" from="FlipButton" to="FlipButton" method="_on_button_down"]
 [connection signal="button_down" from="BetButton" to="BetButton" method="_on_button_down"]
+[connection signal="button_down" from="DoneButton" to="Button" method="_on_done_button_button_down"]
+[connection signal="button_down" from="DoneButton" to="DoneButton" method="_on_button_down"]
+[connection signal="button_up" from="DoneButton" to="Button" method="_on_done_button_button_up"]
