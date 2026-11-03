@@ -146,6 +146,7 @@ func _cards_flipped() -> void:
 	if playercard.name.contains("ATK") && oppcard.name.contains("DEF"):
 		var resolve = int(playercard.get_node("Sprite3D/Label3D").text) - int(oppcard.get_node("Sprite3D/Label3D").text)
 		if resolve > 0: 
+			opphealth -= resolve
 			opp_fighter.get_node("Sprite3D/HP").text = str(opphealth)
 			print_debug(resolve)
 		

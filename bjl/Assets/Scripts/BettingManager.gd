@@ -32,13 +32,15 @@ func _bet_entered() -> void:
 func _settle_bet_win() -> void:
 	player_cash += bet_amount*cash_mult
 	cashui.text = str(player_cash)
+	bet_amount = 0
 	
 func _settle_bet_loss() -> void:
 	#player_cash -= bet_amount
 	cashui.text = str(player_cash)
+	bet_amount = 0
 	
 func _settle_bet_draw() -> void:
 	player_cash += bet_amount
 	cashui.text = str(player_cash)
-	
+	bet_amount = 0
 # Called every frame. 'delta' is the elapsed time since the previous frame.
