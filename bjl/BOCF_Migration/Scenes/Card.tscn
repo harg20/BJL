@@ -1,0 +1,36 @@
+[gd_scene format=3 uid="uid://c3qsbkem8xxhg"]
+
+[ext_resource type="Script" uid="uid://bh5whr0ico42m" path="res://Scripts/Card.gd" id="1_hael8"]
+[ext_resource type="Texture2D" uid="uid://bsqndvgnl5kpf" path="res://icon.svg" id="2_3p273"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hael8"]
+size = Vector2(169, 255)
+
+[node name="Card" type="Area2D" unique_id=892066496]
+script = ExtResource("1_hael8")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=715895348]
+position = Vector2(0.5, -1.5)
+shape = SubResource("RectangleShape2D_hael8")
+
+[node name="CardImage" type="Sprite2D" parent="." unique_id=1568053159]
+texture = ExtResource("2_3p273")
+
+[node name="Control" type="Control" parent="." unique_id=1908240032]
+layout_mode = 3
+anchors_preset = 0
+offset_left = -84.0
+offset_top = -128.0
+offset_right = 85.0
+offset_bottom = -54.0
+
+[node name="RichTextLabel" type="RichTextLabel" parent="Control" unique_id=1902583116]
+layout_mode = 0
+offset_right = 169.0
+offset_bottom = 81.0
+theme_override_colors/default_color = Color(0, 0, 0, 1)
+bbcode_enabled = true
+text = "gfdshffsgdf"
+
+[connection signal="mouse_entered" from="." to="." method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="." to="." method="_on_mouse_exited"]

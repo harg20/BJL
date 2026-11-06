@@ -1,0 +1,26 @@
+[gd_scene format=3 uid="uid://ccla4sukllrri"]
+
+[ext_resource type="Script" uid="uid://c3i2w5oxu2mbh" path="res://BOCF_Migration/Scenes/leg_card_slot.gd" id="1_62oes"]
+[ext_resource type="Texture2D" uid="uid://bb7rapnsxpw3r" path="res://Assets/Images/bocf_Leg.png" id="2_ow5na"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_rix3h"]
+size = Vector2(179, 267)
+
+[node name="LegCardSlot" type="Node2D" unique_id=807023254]
+script = ExtResource("1_62oes")
+slot_type = 1
+
+[node name="CardSlotImage" type="Sprite2D" parent="." unique_id=646808998]
+texture = ExtResource("2_ow5na")
+
+[node name="CardSlotImage2" type="Sprite2D" parent="." unique_id=1759547897]
+modulate = Color(1, 1, 1, 0.2784314)
+texture = ExtResource("2_ow5na")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=293067254]
+collision_layer = 2
+collision_mask = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=288179557]
+position = Vector2(-0.5, -1.5)
+shape = SubResource("RectangleShape2D_rix3h")

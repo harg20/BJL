@@ -1,0 +1,69 @@
+[gd_scene format=3 uid="uid://cjglrjlepjaxb"]
+
+[ext_resource type="Script" uid="uid://h6hx2qnr508q" path="res://BOCF_Migration/Scripts/card_manager.gd" id="1_idj7w"]
+[ext_resource type="PackedScene" uid="uid://cqlwxdo63dnyx" path="res://BOCF_Migration/Scenes/Shell_Card_Slot.tscn" id="3_kln2b"]
+[ext_resource type="Script" uid="uid://cqdq5ex16d4q6" path="res://BOCF_Migration/Scenes/player_hand.gd" id="3_rgh2o"]
+[ext_resource type="Script" uid="uid://bx5e61s8s3vvf" path="res://BOCF_Migration/Scenes/flip_deck.gd" id="3_v1gob"]
+[ext_resource type="Script" uid="uid://bet1jmclgwusf" path="res://BOCF_Migration/Scenes/hud.gd" id="4_rgh2o"]
+[ext_resource type="Texture2D" uid="uid://b88tskia7qnc1" path="res://Assets/Images/bocf_wild.png" id="4_tpkdh"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_50glp"]
+size = Vector2(178, 262)
+
+[node name="Main" type="Node2D" unique_id=1553545186]
+
+[node name="CardManager" type="Node2D" parent="." unique_id=696177966]
+script = ExtResource("1_idj7w")
+
+[node name="PlayerHand" type="Node2D" parent="." unique_id=1726553230]
+script = ExtResource("3_rgh2o")
+
+[node name="FlipDeck" type="Node2D" parent="." unique_id=548939575]
+position = Vector2(150, 890)
+script = ExtResource("3_v1gob")
+
+[node name="Sprite2D" type="Sprite2D" parent="FlipDeck" unique_id=236966931]
+texture = ExtResource("4_tpkdh")
+
+[node name="Area2D" type="Area2D" parent="FlipDeck" unique_id=356248486]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="FlipDeck/Area2D" unique_id=1212959058]
+position = Vector2(1, -2)
+shape = SubResource("RectangleShape2D_50glp")
+
+[node name="ShellCardSlot" parent="." unique_id=807023254 instance=ExtResource("3_kln2b")]
+position = Vector2(956, 220)
+
+[node name="HUD" type="Control" parent="." unique_id=873166716]
+layout_mode = 3
+anchors_preset = 0
+offset_right = 200.0
+offset_bottom = 200.0
+script = ExtResource("4_rgh2o")
+
+[node name="Crab stats Header" type="RichTextLabel" parent="HUD" unique_id=1485224873]
+layout_mode = 0
+offset_right = 200.0
+offset_bottom = 40.0
+text = "Crab Stats:"
+
+[node name="Crab stats ATK" type="RichTextLabel" parent="HUD" unique_id=948994422]
+layout_mode = 0
+offset_top = 47.0
+offset_right = 200.0
+offset_bottom = 87.0
+text = "Crab Stats:"
+
+[node name="Crab stats DEF" type="RichTextLabel" parent="HUD" unique_id=444431281]
+layout_mode = 0
+offset_top = 94.0
+offset_right = 200.0
+offset_bottom = 134.0
+text = "Crab Stats:"
+
+[node name="Crab stats HP" type="RichTextLabel" parent="HUD" unique_id=754604931]
+layout_mode = 0
+offset_top = 138.0
+offset_right = 200.0
+offset_bottom = 178.0
+text = "Crab Stats:"
