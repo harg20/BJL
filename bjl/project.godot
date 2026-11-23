@@ -19,9 +19,13 @@ config/icon="res://Assets/Images/icon.svg"
 
 EventBus="*uid://djsjkiqdbnnqa"
 BettingManager="*uid://bu0m1oh5ubfh2"
+PlayerInventory="*uid://jisboqst6gpy"
 
 [display]
 
+window/size/viewport_width=3400
+window/size/viewport_height=1912
+window/size/resizable=false
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"
 

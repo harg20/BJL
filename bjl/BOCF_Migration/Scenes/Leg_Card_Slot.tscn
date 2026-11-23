@@ -11,6 +11,8 @@ script = ExtResource("1_62oes")
 slot_type = 1
 
 [node name="CardSlotImage" type="Sprite2D" parent="." unique_id=646808998]
+modulate = Color(1, 1, 1, 0.5058824)
+self_modulate = Color(1, 1, 1, 0.53333336)
 texture = ExtResource("2_ow5na")
 
 [node name="CardSlotImage2" type="Sprite2D" parent="." unique_id=1759547897]

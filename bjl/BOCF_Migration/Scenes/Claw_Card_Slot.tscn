@@ -10,6 +10,8 @@ size = Vector2(179, 267)
 script = ExtResource("1_7et7p")
 
 [node name="CardSlotImage" type="Sprite2D" parent="." unique_id=646808998]
+modulate = Color(1, 1, 1, 0.54509807)
+self_modulate = Color(1, 1, 1, 0.50980395)
 texture = ExtResource("2_anijt")
 
 [node name="CardSlotImage2" type="Sprite2D" parent="." unique_id=1799023599]

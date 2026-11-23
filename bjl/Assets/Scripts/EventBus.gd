@@ -8,3 +8,5 @@ signal player_wins
 signal player_loses
 signal draw
 signal round_over
+signal update_crab
+signal activate_wildcard

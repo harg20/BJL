@@ -11,7 +11,7 @@ var flips_this_battle = 0
 var playercash = 5.00
 var bet_amount
 
-@export var playerhealth = 10
+var playerhealth = 10
 #playerhealth is for initialization, actual player hp during battle is tracked with currentHP TODO: use the same pattern for opphealth
 var currentHP
 @export var opphealth = 10
@@ -51,10 +51,13 @@ func _crab_finalized() -> void:
 	overlay.get_node("FlipButton").visible = true
 	overlay.get_node("Opponent_Deck_Info").visible = false
 	
+	opp_fighter.get_node("Sprite3D/HP").text = str(opphealth)
+	
 	
 	
 
 func generate_player_deck() -> void:
+	var possibleimpact = [1,2,3,4,5,6]
 	if overlay.get_node("ATK").text:
 		var totalcards = int(overlay.get_node("ATK").text) + int(overlay.get_node("DEF").text) + int(overlay.get_node("WILD").text)
 		print_debug(totalcards)
@@ -63,16 +66,19 @@ func generate_player_deck() -> void:
 		var card = atk_card.instantiate()
 		add_child(card)
 		card.name = str("ATK" + str(i))
-		var cardimpact = randi_range(1,6)
-		card.get_node("Sprite3D/Label3D").text = str(cardimpact)
+		var impactval = randi_range(0,possibleimpact.size()-1)
+		var cardimpact = possibleimpact[impactval]
+		possibleimpact.remove_at(impactval)
+		card.get_node("CardFace/Label3D").text = str(cardimpact)
 		player_deck.append(card)
 		
 	for i in int(overlay.get_node("DEF").text):
 		var card = def_card.instantiate()
 		add_child(card)
-		card.name = str("DEF" + str(i))
-		var cardimpact = randi_range(1,6)
-		card.get_node("Sprite3D/Label3D").text = str(cardimpact)
+		var impactval = randi_range(0,possibleimpact.size()-1)
+		var cardimpact = possibleimpact[impactval]
+		possibleimpact.remove_at(impactval)
+		card.get_node("CardFace/Label3D").text = str(cardimpact)
 		player_deck.append(card)
 		
 	for i in int(overlay.get_node("WILD").text):
@@ -80,7 +86,7 @@ func generate_player_deck() -> void:
 		add_child(card)
 		card.name = str("WILD" + str(i))
 		var cardimpact = randi_range(1,6)
-		card.get_node("Sprite3D/Label3D").text = str(cardimpact)
+		card.get_node("CardFace/Label3D").text = str(cardimpact)
 		player_deck.append(card)
 		
 	for i in player_deck.size():
@@ -100,7 +106,7 @@ func generate_opponent_deck() -> void:
 		add_child(card)
 		card.name = str("ATK" + str(i))
 		var cardimpact = randi_range(1,6)
-		card.get_node("Sprite3D/Label3D").text = str(cardimpact)
+		card.get_node("CardFace/Label3D").text = str(cardimpact)
 		opponent_deck.append(card)
 		
 	for i in opp_def:
@@ -108,7 +114,7 @@ func generate_opponent_deck() -> void:
 		add_child(card)
 		card.name = str("DEF" + str(i))
 		var cardimpact = randi_range(1,6)
-		card.get_node("Sprite3D/Label3D").text = str(cardimpact)
+		card.get_node("CardFace/Label3D").text = str(cardimpact)
 		opponent_deck.append(card)
 		
 	for i in int(overlay.get_node("WILD").text):
@@ -116,7 +122,7 @@ func generate_opponent_deck() -> void:
 		add_child(card)
 		card.name = str("WILD" + str(i))
 		var cardimpact = randi_range(1,6)
-		card.get_node("Sprite3D/Label3D").text = str(cardimpact)
+		card.get_node("CardFace/Label3D").text = str(cardimpact)
 		opponent_deck.append(card)
 		
 	for i in opponent_deck.size():
@@ -131,40 +137,53 @@ func update_player_hp(HP_change: float) -> void:
 	overlay.get_node("HP_UI/HP_BAR").scale.x = currentHP/playerhealth
 
 func _flip_from_deck() -> void:
-	cardflip.card_to_flip = player_deck[player_card_toflip]
-	player_card_toflip += 1
-	cardflip.speed += 0.15
-	cardflip.angle_degrees -= 7.0
-	
-	cardflip.opp_card_to_flip = opponent_deck[opp_card_to_flip]
-	opp_card_to_flip += 1
-	
-func _cards_flipped() -> void:
-	var playercard = player_deck[player_card_toflip-1]
-	var oppcard = opponent_deck[opp_card_to_flip-1]
-	
-	if playercard.name.contains("ATK") && oppcard.name.contains("DEF"):
-		var resolve = int(playercard.get_node("Sprite3D/Label3D").text) - int(oppcard.get_node("Sprite3D/Label3D").text)
-		if resolve > 0: 
-			opphealth -= resolve
-			opp_fighter.get_node("Sprite3D/HP").text = str(opphealth)
-			print_debug(resolve)
+	if player_card_toflip < player_deck.size():
+		cardflip.card_to_flip = player_deck[player_card_toflip]
+		player_card_toflip += 1
+		cardflip.speed += 0.2
+		cardflip.angle_degrees -= 1
 		
-	if playercard.name.contains("DEF") && oppcard.name.contains("ATK"):
-		var resolve = int(playercard.get_node("Sprite3D/Label3D").text) - int(oppcard.get_node("Sprite3D/Label3D").text)
-		if resolve < 0:
-			update_player_hp(resolve)
+	if opp_card_to_flip < opponent_deck.size():
+		cardflip.opp_card_to_flip = opponent_deck[opp_card_to_flip]
+		cardflip.speed += 0.2
+		cardflip.angle_degrees -= 1
+		opp_card_to_flip += 1
+	
+func _cards_flipped(playercard: Node3D, oppcard: Node3D) -> void:
+	
+	if playercard && oppcard:
+		#var playercard = player_deck[player_card_toflip-1]
+		#var oppcard = opponent_deck[opp_card_to_flip-1]
+	
+		if playercard.name.contains("ATK") && oppcard.name.contains("DEF"):
+			var resolve = int(playercard.get_node("CardFace/Label3D").text) - int(oppcard.get_node("CardFace/Label3D").text)
+			if resolve > 0: 
+				opphealth -= resolve
+				opp_fighter.get_node("Sprite3D/HP").text = str(opphealth)
+				
 			
-		
-	if playercard.name.contains("ATK") && oppcard.name.contains("ATK"):
-		update_player_hp(-int(oppcard.get_node("Sprite3D/Label3D").text))
-		opphealth -= int(playercard.get_node("Sprite3D/Label3D").text)
+		if playercard.name.contains("DEF") && oppcard.name.contains("ATK"):
+			var resolve = int(playercard.get_node("CardFace/Label3D").text) - int(oppcard.get_node("CardFace/Label3D").text)
+			if resolve < 0:
+				update_player_hp(resolve)
+				
+			
+		if playercard.name.contains("ATK") && oppcard.name.contains("ATK"):
+			update_player_hp(-int(oppcard.get_node("CardFace/Label3D").text))
+			opphealth -= int(playercard.get_node("CardFace/Label3D").text)
+			opp_fighter.get_node("Sprite3D/HP").text = str(opphealth)
+			
+			
+	if playercard && playercard.name.contains("ATK") && oppcard == null:
+		opphealth -= int(playercard.get_node("CardFace/Label3D").text)
 		opp_fighter.get_node("Sprite3D/HP").text = str(opphealth)
-		print_debug("called")
+		
+	if oppcard && oppcard.name.contains("ATK") && playercard == null:
+		update_player_hp(-int(oppcard.get_node("CardFace/Label3D").text))
 		
 	flips_this_battle += 1
 	
-	if flips_this_battle == 3:
+	if flips_this_battle == 5|| flips_this_battle >= player_deck.size() && flips_this_battle >= opponent_deck.size():
 		declare_winner()
 		
 func declare_winner() -> void:

@@ -4,15 +4,13 @@
 [ext_resource type="Script" uid="uid://c4da1femag3bi" path="res://BOCF_Migration/Cards/scuttler_leg.gd" id="2_v1j6c"]
 [ext_resource type="Texture2D" uid="uid://bb7rapnsxpw3r" path="res://Assets/Images/bocf_Leg.png" id="3_jiulk"]
 
-[sub_resource type="Resource" id="Resource_iqpjg"]
-metadata/__load_path__ = "res://Images/bocf_Leg.png"
-
 [node name="scuttler_leg" unique_id=892066496 instance=ExtResource("1_36mua")]
+scale = Vector2(1, 1)
 script = ExtResource("2_v1j6c")
 card_id = 1
 leg_type = 1
 display_text = "scuttlin"
-texture = SubResource("Resource_iqpjg")
+texture = ExtResource("3_jiulk")
 
 [node name="CardImage" parent="." index="1" unique_id=1568053159]
 texture = ExtResource("3_jiulk")

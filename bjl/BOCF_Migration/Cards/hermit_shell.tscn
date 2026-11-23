@@ -4,14 +4,12 @@
 [ext_resource type="Script" uid="uid://dmoevmw7pf88f" path="res://BOCF_Migration/Cards/hermit_shell.gd" id="2_m184s"]
 [ext_resource type="Texture2D" uid="uid://g87icbfytftr" path="res://Assets/Images/bocf_Shell.png" id="3_byi1i"]
 
-[sub_resource type="Resource" id="Resource_qe00g"]
-metadata/__load_path__ = "res://Images/bocf_Shell.png"
-
 [node name="hermit_shell" unique_id=892066496 instance=ExtResource("1_yyr2a")]
+scale = Vector2(1, 1)
 script = ExtResource("2_m184s")
 card_id = 2
 shell_type = 2
-texture = SubResource("Resource_qe00g")
+texture = ExtResource("3_byi1i")
 
 [node name="CardImage" parent="." index="1" unique_id=1568053159]
 texture = ExtResource("3_byi1i")

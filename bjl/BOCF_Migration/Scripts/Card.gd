@@ -23,8 +23,8 @@ func _ready() -> void:
 	var image = find_child("CardImage",true,false)
 	image.texture = texture
 	var displaytextui = find_child("RichTextLabel",true,false)
-	displaytextui.text = display_text
-	pass # Replace with function body.
+	displaytextui.text =  display_text
+	
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame

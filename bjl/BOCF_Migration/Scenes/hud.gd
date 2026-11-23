@@ -9,10 +9,8 @@ var def_ui
 var hp_ui
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	atk_ui = find_child("Crab stats ATK",true,false)
-	def_ui = find_child("Crab stats DEF",true,false)
-	hp_ui = find_child("Crab stats HP",true,false)
-	
+	atk_ui = get_parent().get_parent().get_node("ATK")
+	def_ui = get_parent().get_parent().get_node("DEF")
 	pass # Replace with function body.
 	
 func reset_stats():
@@ -31,8 +29,8 @@ func update_hud_ui(limbs):
 			total_def += limbs[i].card_in_slot.def_added
 			total_hp += limbs[i].card_in_slot.hp_added
 		
-	atk_ui.text = "ATK:"+ str(total_atk)
-	def_ui.text = "DEF" + str(total_def)
-	hp_ui.text = "HP:" + str(total_hp)
+	atk_ui.text = str(total_atk)
+	def_ui.text = str(total_def)
+	get_tree().get_current_scene().get_node("GameManager").playerhealth = total_hp
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.

@@ -25,22 +25,26 @@ func set_velocities() -> void:
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _physics_process(delta: float) -> void:
 	
-	if card_to_flip && card_to_flip.position.y > -0.8:
+	if card_to_flip && card_to_flip.position.y > -0.8|| opp_card_to_flip && opp_card_to_flip.position.y > -0.8:
 		velocity.y -= gravity * delta
-		card_to_flip.position += velocity * delta
-		opp_card_to_flip.position += velocity * delta
+		if card_to_flip:
+			card_to_flip.position += velocity * delta
+		if opp_card_to_flip:
+			opp_card_to_flip.position += velocity * delta
 		
-		if card_to_flip.rotation_degrees.x >= -90:
-			card_to_flip.rotation_degrees.x -= rot_speed * delta
-			card_to_flip.rotation_degrees.y -= rot_speed * delta
+		if card_to_flip && card_to_flip.rotation_degrees.x >= -90|| opp_card_to_flip &&opp_card_to_flip.rotation_degrees.x >= -90:
+			if card_to_flip:
+				card_to_flip.rotation_degrees.x -= rot_speed * delta
+				card_to_flip.rotation_degrees.y -= rot_speed * delta
 			
-			opp_card_to_flip.rotation_degrees.x -= rot_speed * delta
-			opp_card_to_flip.rotation_degrees.y -= rot_speed * delta
+			if opp_card_to_flip:
+				opp_card_to_flip.rotation_degrees.x -= rot_speed * delta
+				opp_card_to_flip.rotation_degrees.y -= rot_speed * delta
 			
 	else:
 		
-		if card_to_flip && card_to_flip.rotation_degrees.x <= -90:
-			EventBus.cards_flipped.emit()
+		if card_to_flip && card_to_flip.rotation_degrees.x <= -90 || opp_card_to_flip && opp_card_to_flip.rotation_degrees.x <= -90:
+			EventBus.cards_flipped.emit(card_to_flip,opp_card_to_flip)
 			print_debug("flipped")
 		card_to_flip = null
 		opp_card_to_flip = null

@@ -3,3 +3,9 @@ class_name CrusherClaw extends Card
 const atk_added = 1
 const def_added = 0
 const hp_added = 3
+
+func _ready() -> void:
+	var image = find_child("CardImage",true,false)
+	image.texture = texture
+	var displaytextui = find_child("RichTextLabel",true,false)
+	displaytextui.text = " ATK:" + str(atk_added) +" DEF:" + str(def_added) + " HP:" + str(hp_added)

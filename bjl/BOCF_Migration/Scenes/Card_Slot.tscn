@@ -1,7 +1,6 @@
 [gd_scene format=3 uid="uid://c508kua74aktd"]
 
-[ext_resource type="Texture2D" uid="uid://cobqeqrjbr225" path="res://Images/CardSlot.png" id="1_qm6t7"]
-[ext_resource type="Script" uid="uid://b3m33u54ikclg" path="res://Scripts/card_slot.gd" id="1_rix3h"]
+[ext_resource type="Script" uid="uid://b3m33u54ikclg" path="res://BOCF_Migration/Scripts/card_slot.gd" id="1_rix3h"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_rix3h"]
 size = Vector2(179, 267)
@@ -10,7 +9,6 @@ size = Vector2(179, 267)
 script = ExtResource("1_rix3h")
 
 [node name="CardSlotImage" type="Sprite2D" parent="." unique_id=646808998]
-texture = ExtResource("1_qm6t7")
 
 [node name="Area2D" type="Area2D" parent="." unique_id=293067254]
 collision_layer = 2

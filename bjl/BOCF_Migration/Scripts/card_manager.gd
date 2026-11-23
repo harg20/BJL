@@ -9,17 +9,19 @@ var hud_reference
 
 var player_hand_reference
 var limbs = []
-const claw_slot_reference = "res://Scenes/Claw_Card_Slot.tscn"
-const leg_slot_reference = "res://Scenes/Leg_Card_Slot.tscn"
+const claw_slot_reference = "res://BOCF_Migration/Scenes/Claw_Card_Slot.tscn"
+const leg_slot_reference = "res://BOCF_Migration/Scenes/Leg_Card_Slot.tscn"
 
 const COLLISION_MASK_CARD = 1
 const COLLISION_MASK_CARD_SLOT = 2
 
 func _ready() -> void:
 	screen_size = get_viewport_rect().size
+	print_debug(screen_size)
 	player_hand_reference = $"../PlayerHand"
 	center_screen_x = get_viewport().size.x / 2
 	hud_reference = $"../HUD"
+	EventBus.crab_finalized.connect(clear_limb_slots)
 
 func _process(delta: float) -> void:
 	if card_being_dragged:
@@ -52,7 +54,7 @@ func start_drag(card):
 		
 		if card_slot_found.slot_type == 2:
 			hud_reference.reset_stats()
-			clear_limb_slots(limbs)
+			clear_limb_slots()
 
 func finish_drag():
 	card_being_dragged.scale = Vector2(1.05,1.05)
@@ -161,7 +163,7 @@ func create_card_slots(card, cardslot):
 		slot.position = new_position
 		
 		
-func clear_limb_slots(limbs):
+func clear_limb_slots():
 	for i in range(limbs.size()):
 		if limbs[i].card_in_slot:
 			player_hand_reference.add_card_to_hand(limbs[i].card_in_slot)
