@@ -1,8 +1,9 @@
 class_name ScuttlerLeg extends Card
 
-const hp_added = 1
+const hp_added = 2
 const def_added = 1
 const atk_added = 0
+const wild_added = 0
 
 func _ready() -> void:
 	var image = find_child("CardImage",true,false)

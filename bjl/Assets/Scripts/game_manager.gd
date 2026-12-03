@@ -2,6 +2,8 @@ extends Node3D
 
 var player_deck = []
 var opponent_deck = []
+var crab_limbs = []
+var opp_limbs = []
 var player_card_toflip = 0
 var opp_card_to_flip = 0
 var flips_this_battle = 0
@@ -41,6 +43,8 @@ func _ready() -> void:
 	
 	overlay.get_node("WinnerText").visible = false
 	
+	crab_limbs = overlay.get_node("Crab_Builder").get_node("CardManager").limbcards
+	
 func _crab_finalized() -> void:
 	generate_player_deck()
 	#generate_opponent_deck()
@@ -57,10 +61,12 @@ func _crab_finalized() -> void:
 	
 
 func generate_player_deck() -> void:
+	crab_limbs = overlay.get_node("Crab_Builder").get_node("CardManager").limbcards
+	
 	var possibleimpact = [1,2,3,4,5,6]
 	if overlay.get_node("ATK").text:
 		var totalcards = int(overlay.get_node("ATK").text) + int(overlay.get_node("DEF").text) + int(overlay.get_node("WILD").text)
-		print_debug(totalcards)
+		#print_debug(totalcards)
 		
 	for i in int(overlay.get_node("ATK").text):
 		var card = atk_card.instantiate()
@@ -75,19 +81,21 @@ func generate_player_deck() -> void:
 	for i in int(overlay.get_node("DEF").text):
 		var card = def_card.instantiate()
 		add_child(card)
+		card.name = str("DEF" + str(i))
 		var impactval = randi_range(0,possibleimpact.size()-1)
 		var cardimpact = possibleimpact[impactval]
 		possibleimpact.remove_at(impactval)
 		card.get_node("CardFace/Label3D").text = str(cardimpact)
 		player_deck.append(card)
 		
-	for i in int(overlay.get_node("WILD").text):
-		var card = wild_card.instantiate()
-		add_child(card)
-		card.name = str("WILD" + str(i))
-		var cardimpact = randi_range(1,6)
-		card.get_node("CardFace/Label3D").text = str(cardimpact)
-		player_deck.append(card)
+	for i in crab_limbs.size():
+		if crab_limbs[i].wild_added:
+			var card = wild_card.instantiate()
+			add_child(card)
+			card.name = str("WILD" + str(i))
+		#var cardimpact = randi_range(1,6)
+		#card.get_node("CardFace/Label3D").text = str(cardimpact)
+			player_deck.append(card)
 		
 	for i in player_deck.size():
 		player_deck[i].global_position = deck_origin.global_position
@@ -98,13 +106,30 @@ func generate_player_deck() -> void:
 	
 		
 func generate_opponent_deck() -> void:
-	var opp_atk = randi_range(1,5)
-	var opp_def = randi_range(1,5)
+	var shell = PlayerInventory.Shells[randi_range(0,PlayerInventory.Shells.size()-1)]
+	opp_limbs.append(shell)
+	var legs = shell.legs
+	var claws = shell.claws
+	
+	for i in legs:
+		var leg = PlayerInventory.Legs[randi_range(0,PlayerInventory.Legs.size()-1)]
+		opp_limbs.append(leg)
+		
+	for i in claws:
+		var claw = PlayerInventory.Claws[randi_range(0,PlayerInventory.Claws.size()-1)]
+		opp_limbs.append(claw)
+		
+	var opp_atk = 0
+	var opp_def = 0
+	
+	for i in opp_limbs.size()-1:
+		opp_atk += opp_limbs[i].atk_added
+		opp_def += opp_limbs[i].def_added
 	
 	for i in opp_atk:
 		var card = atk_card.instantiate()
 		add_child(card)
-		card.name = str("ATK" + str(i))
+		card.name = str("O_ATK" + str(i))
 		var cardimpact = randi_range(1,6)
 		card.get_node("CardFace/Label3D").text = str(cardimpact)
 		opponent_deck.append(card)
@@ -112,7 +137,7 @@ func generate_opponent_deck() -> void:
 	for i in opp_def:
 		var card = def_card.instantiate()
 		add_child(card)
-		card.name = str("DEF" + str(i))
+		card.name = str("O_DEF" + str(i))
 		var cardimpact = randi_range(1,6)
 		card.get_node("CardFace/Label3D").text = str(cardimpact)
 		opponent_deck.append(card)
@@ -120,7 +145,7 @@ func generate_opponent_deck() -> void:
 	for i in int(overlay.get_node("WILD").text):
 		var card = wild_card.instantiate()
 		add_child(card)
-		card.name = str("WILD" + str(i))
+		card.name = str("O_WILD" + str(i))
 		var cardimpact = randi_range(1,6)
 		card.get_node("CardFace/Label3D").text = str(cardimpact)
 		opponent_deck.append(card)
@@ -173,7 +198,13 @@ func _cards_flipped(playercard: Node3D, oppcard: Node3D) -> void:
 			opphealth -= int(playercard.get_node("CardFace/Label3D").text)
 			opp_fighter.get_node("Sprite3D/HP").text = str(opphealth)
 			
+		if playercard.name.contains("WILD"):
+			EventBus.activate_wildcard.emit(playercard.Wildcardtype)
+			if playercard.Wildcardtype != 5 && oppcard.name.contains("ATK"):
+				update_player_hp(-int(oppcard.get_node("CardFace/Label3D").text)) 
+			playercard.Played = true
 			
+		
 	if playercard && playercard.name.contains("ATK") && oppcard == null:
 		opphealth -= int(playercard.get_node("CardFace/Label3D").text)
 		opp_fighter.get_node("Sprite3D/HP").text = str(opphealth)

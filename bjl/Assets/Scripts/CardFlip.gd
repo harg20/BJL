@@ -45,7 +45,14 @@ func _physics_process(delta: float) -> void:
 		
 		if card_to_flip && card_to_flip.rotation_degrees.x <= -90 || opp_card_to_flip && opp_card_to_flip.rotation_degrees.x <= -90:
 			EventBus.cards_flipped.emit(card_to_flip,opp_card_to_flip)
+			
+			if card_to_flip:
+				card_to_flip.Played = true
+			if opp_card_to_flip:
+				opp_card_to_flip.Played = true
 			print_debug("flipped")
+			
+			
 		card_to_flip = null
 		opp_card_to_flip = null
 		set_velocities()

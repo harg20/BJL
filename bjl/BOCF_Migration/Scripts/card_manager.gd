@@ -9,6 +9,7 @@ var hud_reference
 
 var player_hand_reference
 var limbs = []
+var limbcards = []
 const claw_slot_reference = "res://BOCF_Migration/Scenes/Claw_Card_Slot.tscn"
 const leg_slot_reference = "res://BOCF_Migration/Scenes/Leg_Card_Slot.tscn"
 
@@ -50,6 +51,8 @@ func start_drag(card):
 	if card_slot_found and card_slot_found.card_in_slot:
 		
 		card_slot_found.card_in_slot = null
+		if card_being_dragged in limbcards:
+			limbcards.erase(card_being_dragged)
 		print("removed from slot")
 		
 		if card_slot_found.slot_type == 2:
@@ -64,14 +67,17 @@ func finish_drag():
 		#Card dropped in slot
 			card_being_dragged.position = card_slot_found.position
 			card_slot_found.card_in_slot = card_being_dragged
+			limbcards.insert(0,card_being_dragged)
 			#print(card_slot_found.card_in_slot)
 			
 			if card_being_dragged.card_id == 2:
 				create_card_slots(card_being_dragged,card_slot_found)
 				limbs.insert(0,card_slot_found)
 				
+				
 	else:
 		player_hand_reference.add_card_to_hand(card_being_dragged)
+
 	card_being_dragged = null
 	hud_reference.update_hud_ui(limbs)
 	
@@ -172,4 +178,5 @@ func clear_limb_slots():
 			limbs[i].queue_free()
 		
 	limbs.clear()
+	#limbcards.clear()
 # Called every frame. 'delta' is the elapsed time since the previous frame.

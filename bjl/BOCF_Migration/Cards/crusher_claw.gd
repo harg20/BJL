@@ -3,6 +3,8 @@ class_name CrusherClaw extends Card
 const atk_added = 1
 const def_added = 0
 const hp_added = 3
+const wild_added = 1
+const wild_added_id = wildcard.wildType.SAUCE
 
 func _ready() -> void:
 	var image = find_child("CardImage",true,false)

@@ -1,16 +1,9 @@
-[gd_scene format=3 uid="uid://dau183crrl66m"]
+[gd_scene format=3 uid="uid://cvoohxpcim2d7"]
 
-[ext_resource type="PackedScene" uid="uid://1fdjthuv3hhx" path="res://Scenes/atk_card.tscn" id="1_2t7l1"]
-[ext_resource type="Texture2D" uid="uid://b88tskia7qnc1" path="res://Assets/Images/bocf_wild.png" id="2_kxrpi"]
+[ext_resource type="PackedScene" uid="uid://dau183crrl66m" path="res://Scenes/wild_card.tscn" id="1_r2063"]
 
-[node name="WILDCard_SAUCE" unique_id=982648061 instance=ExtResource("1_2t7l1")]
-transform = Transform3D(-0.1, -8.742276e-09, 3.821371e-16, 0, -4.371138e-09, -0.1, 8.742278e-09, -0.09999998, 4.371139e-09, 0, 0, 0)
+[node name="WILDCard_Sauce" unique_id=982648061 instance=ExtResource("1_r2063")]
+Wildcardtype = 1
 
-[node name="CardFace" parent="." index="0" unique_id=410365834]
-texture = ExtResource("2_kxrpi")
-
-[node name="Label3D" parent="CardFace" index="0" unique_id=1506321429]
-text = "Sauce:
-+1 Impact
-all cards
-this hand"
+[node name="Label3D" parent="CardFace" parent_id_path=PackedInt32Array(410365834) index="0" unique_id=1506321429]
+text = "+1 Bobo"

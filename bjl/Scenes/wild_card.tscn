@@ -1,0 +1,24 @@
+[gd_scene format=3 uid="uid://dau183crrl66m"]
+
+[ext_resource type="Script" uid="uid://wb8swm701unw" path="res://Scenes/wild_card.gd" id="1_kxrpi"]
+[ext_resource type="Texture2D" uid="uid://b88tskia7qnc1" path="res://Assets/Images/bocf_wild.png" id="2_kxrpi"]
+[ext_resource type="Texture2D" uid="uid://g87icbfytftr" path="res://Assets/Images/bocf_Shell.png" id="2_taac7"]
+
+[node name="WILDCard" type="Node3D" unique_id=982648061]
+transform = Transform3D(-0.1, -8.742276e-09, 3.821371e-16, 0, -4.371138e-09, -0.1, 8.742278e-09, -0.09999998, 4.371139e-09, 0, 0, 0)
+script = ExtResource("1_kxrpi")
+
+[node name="CardFace" type="Sprite3D" parent="." unique_id=410365834]
+transform = Transform3D(0.9998789, 0, 0.015566193, 0, 1, 0, -0.015566193, 0, 0.9998789, 0, 0, 0)
+double_sided = false
+texture = ExtResource("2_kxrpi")
+
+[node name="Label3D" type="Label3D" parent="CardFace" unique_id=1506321429]
+sorting_offset = 0.1
+offset = Vector2(0, 100)
+double_sided = false
+font_size = 75
+
+[node name="CardBack" type="Sprite3D" parent="CardFace" unique_id=300261596]
+transform = Transform3D(1.0000001, 0, -9.313226e-10, 0, 1, 0, 9.313226e-10, 0, 1.0000001, 0.00020931562, 0, -0.013445179)
+texture = ExtResource("2_taac7")

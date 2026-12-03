@@ -5,6 +5,7 @@ const legs = 2
 const claws = 2
 const atk_added = 1
 const def_added = 1
+const wild_added = 0
 
 func _ready() -> void:
 	var image = find_child("CardImage",true,false)

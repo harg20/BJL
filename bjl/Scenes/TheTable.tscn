@@ -4,7 +4,7 @@
 [ext_resource type="Script" uid="uid://8funbcbtndw2" path="res://Assets/Scripts/game_manager.gd" id="2_nde8p"]
 [ext_resource type="PackedScene" uid="uid://1fdjthuv3hhx" path="res://Scenes/atk_card.tscn" id="3_ph3jx"]
 [ext_resource type="PackedScene" uid="uid://ctaw6uw37eb2v" path="res://Scenes/def_card.tscn" id="4_mq710"]
-[ext_resource type="PackedScene" uid="uid://dau183crrl66m" path="res://Scenes/wild_card_sauce.tscn" id="5_jmiv1"]
+[ext_resource type="PackedScene" uid="uid://cvoohxpcim2d7" path="res://Scenes/wild_card_sauce.tscn" id="5_jmiv1"]
 [ext_resource type="Script" uid="uid://dpoadin00ceen" path="res://Scenes/wild_card_handler.gd" id="7_4u322"]
 [ext_resource type="Script" uid="uid://e2dpbi0yx3df" path="res://Assets/Scripts/CardFlip.gd" id="7_jmiv1"]
 
