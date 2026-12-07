@@ -34,6 +34,7 @@ func _ready() -> void:
 
 func _on_mouse_entered() -> void:
 	emit_signal("hovered",self)
+	
 	pass # Replace with function body.
 	
 	

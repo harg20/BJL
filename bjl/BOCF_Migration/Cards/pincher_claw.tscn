@@ -1,0 +1,13 @@
+[gd_scene format=3 uid="uid://cmc2mi6um6eql"]
+
+[ext_resource type="PackedScene" uid="uid://c3qsbkem8xxhg" path="res://BOCF_Migration/Scenes/Card.tscn" id="1_4dtr0"]
+[ext_resource type="Script" uid="uid://c0e8esue07ojy" path="res://BOCF_Migration/Cards/pincher_claw.gd" id="2_tsxga"]
+[ext_resource type="Texture2D" uid="uid://bnhv1v55b38ag" path="res://Assets/Images/bocf_Claw.png" id="3_tsxga"]
+
+[node name="pincher_claw" unique_id=892066496 instance=ExtResource("1_4dtr0")]
+script = ExtResource("2_tsxga")
+claw_type = 2
+texture = ExtResource("3_tsxga")
+
+[node name="wild_preview_hover" parent="." index="2" unique_id=1937646183]
+visible = false

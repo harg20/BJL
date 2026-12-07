@@ -1,12 +1,17 @@
 [gd_scene format=3 uid="uid://c3qsbkem8xxhg"]
 
 [ext_resource type="Script" uid="uid://bh5whr0ico42m" path="res://BOCF_Migration/Scripts/Card.gd" id="1_hael8"]
+[ext_resource type="Texture2D" uid="uid://crce17ld0yjms" path="res://Assets/Images/icon.svg" id="2_o8sc5"]
+[ext_resource type="PackedScene" uid="uid://trl224whqgkn" path="res://Scenes/wildcard_preview.tscn" id="3_4ln2a"]
+[ext_resource type="Script" uid="uid://1symuk656tkt" path="res://BOCF_Migration/Scenes/wild_preview_hover.gd" id="3_oqrgk"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_hael8"]
 size = Vector2(169, 255)
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_367gk"]
+size = Vector2(25, 26)
+
 [node name="Card" type="Area2D" unique_id=892066496]
-scale = Vector2(0.5, 0.5)
 script = ExtResource("1_hael8")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=715895348]
@@ -22,6 +27,7 @@ offset_left = -84.0
 offset_top = -128.0
 offset_right = 85.0
 offset_bottom = -54.0
+mouse_filter = 2
 
 [node name="RichTextLabel" type="RichTextLabel" parent="Control" unique_id=1902583116]
 layout_mode = 0
@@ -31,5 +37,30 @@ theme_override_colors/default_color = Color(0, 0, 0, 1)
 bbcode_enabled = true
 text = "gfdshffsgdf"
 
+[node name="wild_preview_hover" type="Area2D" parent="." unique_id=124785768]
+position = Vector2(0, 130)
+collision_layer = 4
+collision_mask = 4
+script = ExtResource("3_oqrgk")
+
+[node name="wild_preview_hover_image" type="Sprite2D" parent="wild_preview_hover" unique_id=1937646183]
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("2_o8sc5")
+centered = false
+
+[node name="WildcardPreview" parent="wild_preview_hover/wild_preview_hover_image" unique_id=2143605064 instance=ExtResource("3_4ln2a")]
+visible = false
+offset_left = 250.0
+offset_top = 250.0
+offset_right = 238.608
+offset_bottom = 229.264
+mouse_filter = 2
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="wild_preview_hover" unique_id=1135403523]
+position = Vector2(13.5, 13)
+shape = SubResource("RectangleShape2D_367gk")
+
 [connection signal="mouse_entered" from="." to="." method="_on_mouse_entered"]
 [connection signal="mouse_exited" from="." to="." method="_on_mouse_exited"]
+[connection signal="mouse_entered" from="wild_preview_hover" to="wild_preview_hover" method="_on_mouse_entered"]
+[connection signal="mouse_exited" from="wild_preview_hover" to="wild_preview_hover" method="_on_mouse_exited"]

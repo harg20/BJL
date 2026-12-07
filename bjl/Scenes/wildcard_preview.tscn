@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://trl224whqgkn"]
+
+[ext_resource type="Texture2D" uid="uid://bjjtpvvhf8vjb" path="res://Assets/Images/Screenshot 2026-12-05 at 10.55.52 AM.png" id="1_406nl"]
+
+[sub_resource type="SystemFont" id="SystemFont_406nl"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_367gk"]
+font = SubResource("SystemFont_406nl")
+font_size = 100
+
+[node name="WildcardPreview" type="Control" unique_id=2143605064]
+layout_mode = 3
+anchor_right = 0.089
+anchor_bottom = 0.162
+offset_right = -302.59998
+offset_bottom = -309.744
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1987204773]
+scale = Vector2(2, 2)
+texture = ExtResource("1_406nl")
+offset = Vector2(50, 50)
+
+[node name="Description" type="Label" parent="." unique_id=249533195]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -154.5
+offset_top = -150.0
+offset_right = 154.5
+offset_bottom = 150.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "bobob"
+label_settings = SubResource("LabelSettings_367gk")
+horizontal_alignment = 1

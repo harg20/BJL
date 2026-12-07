@@ -5,13 +5,15 @@
 [ext_resource type="Texture2D" uid="uid://bnhv1v55b38ag" path="res://Assets/Images/bocf_Claw.png" id="3_y1174"]
 
 [node name="CrusherClaw" unique_id=892066496 instance=ExtResource("1_wjg2p")]
-scale = Vector2(1, 1)
 script = ExtResource("2_1k5jq")
 claw_type = 1
 display_text = "crunch!"
 texture = ExtResource("3_y1174")
 
-[node name="Control" parent="." index="2" unique_id=1908240032]
+[node name="wild_preview_hover" parent="." index="2" unique_id=1937646183]
+visible = false
+
+[node name="Control" parent="." index="3" unique_id=1908240032]
 offset_left = 0.0
 offset_top = 0.0
 offset_right = 169.0

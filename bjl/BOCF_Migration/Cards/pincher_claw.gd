@@ -1,0 +1,16 @@
+class_name PincherClaw extends Card
+
+const atk_added = 2
+const def_added = 0
+const hp_added = 2
+const wild_added = 0
+const wild_added_id = wildcard.wildType.SAUCE
+
+func _ready() -> void:
+	if wild_added > 0:
+		find_child("wild_preview_hover").visible = true
+		
+	var image = find_child("CardImage",true,false)
+	image.texture = texture
+	var displaytextui = find_child("RichTextLabel",true,false)
+	displaytextui.text = " ATK:" + str(atk_added) +" DEF:" + str(def_added) + " HP:" + str(hp_added)

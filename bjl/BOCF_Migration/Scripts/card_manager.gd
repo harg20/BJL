@@ -89,7 +89,7 @@ func on_hovered_over_card(card):
 	if !is_hovering_on_card:
 		is_hovering_on_card = true
 		highlight_card(card, true)
-	#print("hovered")
+	print_debug("hovered")
 	
 func on_hovered_off_card(card):
 	if !card_being_dragged:

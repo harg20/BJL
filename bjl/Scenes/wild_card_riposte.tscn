@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://bjlgqrh6mayca"]
+
+[ext_resource type="PackedScene" uid="uid://dau183crrl66m" path="res://Scenes/wild_card.tscn" id="1_lxs7u"]
+
+[node name="wild_card_riposte" unique_id=982648061 instance=ExtResource("1_lxs7u")]
+Wildcardtype = 5
+DescriptionText = "Damage = missing HP"

@@ -1,5 +1,5 @@
 extends Node3D
-
+@export var wildcardscenes: Array[PackedScene] = []
 enum wildType {SEVER,SAUCE,BEEF,OOPS,SNOWBALL,RIPOSTE}
 var GameManager
 # Called when the node enters the scene tree for the first time.
@@ -8,8 +8,11 @@ func _ready() -> void:
 	GameManager = get_parent()
 	pass # Replace with function body.
 
-
-func _activate_wildcard(Type: wildType) -> void:
+func get_wildcard(Type:wildcard.wildType):
+	return(wildcardscenes[Type])
+			
+func _activate_wildcard(Card: wildcard, OppCard: Node3D) -> void:
+	var Type = Card.Wildcardtype
 	match Type:
 		wildType.SEVER:
 			
@@ -30,7 +33,21 @@ func _activate_wildcard(Type: wildType) -> void:
 		wildType.SNOWBALL:
 			pass
 		wildType.RIPOSTE:
-			pass
+			print_debug(wildType)
+			Card.Impact = GameManager.playerhealth - GameManager.currentHP
+			Card.get_node("CardFace/Label3D").text = "RIP:" + str(Card.Impact)
+			
+			if OppCard.name.contains("DEF"):
+				var resolve = Card.Impact - int(OppCard.get_node("CardFace/Label3D").text)
+				if resolve > 0: 
+					GameManager.opphealth -= resolve
+					GameManager.opp_fighter.get_node("Sprite3D/HP").text = str(GameManager.opphealth)
+					
+			if OppCard.name.contains("ATK"):
+				GameManager.opphealth -= int(Card.Impact)
+				GameManager.opp_fighter.get_node("Sprite3D/HP").text = str(GameManager.opphealth)
+			
+			
 	
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.

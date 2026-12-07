@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://dk8rqqqesl4c4"]
+
+[ext_resource type="PackedScene" uid="uid://c3qsbkem8xxhg" path="res://BOCF_Migration/Scenes/Card.tscn" id="1_xgcg4"]
+[ext_resource type="Script" uid="uid://ce3wuvms7nov3" path="res://BOCF_Migration/Cards/juggernaut_shell.gd" id="2_thlue"]
+[ext_resource type="Texture2D" uid="uid://g87icbfytftr" path="res://Assets/Images/bocf_Shell.png" id="3_thlue"]
+
+[node name="juggernaut_shell" unique_id=892066496 instance=ExtResource("1_xgcg4")]
+script = ExtResource("2_thlue")
+card_id = 2
+shell_type = 4
+texture = ExtResource("3_thlue")
+
+[node name="wild_preview_hover" parent="." index="2" unique_id=1937646183]
+visible = false

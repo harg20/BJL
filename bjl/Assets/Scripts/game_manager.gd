@@ -21,6 +21,7 @@ var currentHP
 @export var atk_card: PackedScene
 @export var def_card: PackedScene
 @export var wild_card: PackedScene
+@export var wild_card_riposte: PackedScene
 
 @onready var deck_origin = $"../DeckRest"
 @onready var opp_deck_origin = $"../opp_deck_origin"
@@ -90,7 +91,12 @@ func generate_player_deck() -> void:
 		
 	for i in crab_limbs.size():
 		if crab_limbs[i].wild_added:
-			var card = wild_card.instantiate()
+			var card
+			match  crab_limbs[i].wild_added_id:
+				wildcard.wildType.SAUCE:
+					card = wild_card.instantiate()
+				wildcard.wildType.RIPOSTE:
+					card = wild_card_riposte.instantiate()
 			add_child(card)
 			card.name = str("WILD" + str(i))
 		#var cardimpact = randi_range(1,6)
@@ -199,8 +205,8 @@ func _cards_flipped(playercard: Node3D, oppcard: Node3D) -> void:
 			opp_fighter.get_node("Sprite3D/HP").text = str(opphealth)
 			
 		if playercard.name.contains("WILD"):
-			EventBus.activate_wildcard.emit(playercard.Wildcardtype)
-			if playercard.Wildcardtype != 5 && oppcard.name.contains("ATK"):
+			EventBus.activate_wildcard.emit(playercard,oppcard)
+			if playercard.Wildcardtype != 3 && oppcard.name.contains("ATK"):
 				update_player_hp(-int(oppcard.get_node("CardFace/Label3D").text)) 
 			playercard.Played = true
 			

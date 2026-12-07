@@ -5,7 +5,8 @@
 [ext_resource type="PackedScene" uid="uid://1fdjthuv3hhx" path="res://Scenes/atk_card.tscn" id="3_ph3jx"]
 [ext_resource type="PackedScene" uid="uid://ctaw6uw37eb2v" path="res://Scenes/def_card.tscn" id="4_mq710"]
 [ext_resource type="PackedScene" uid="uid://cvoohxpcim2d7" path="res://Scenes/wild_card_sauce.tscn" id="5_jmiv1"]
-[ext_resource type="Script" uid="uid://dpoadin00ceen" path="res://Scenes/wild_card_handler.gd" id="7_4u322"]
+[ext_resource type="PackedScene" uid="uid://bjlgqrh6mayca" path="res://Scenes/wild_card_riposte.tscn" id="6_4u322"]
+[ext_resource type="Script" uid="uid://dpoadin00ceen" path="res://Assets/Scripts/wild_card_handler.gd" id="7_4u322"]
 [ext_resource type="Script" uid="uid://e2dpbi0yx3df" path="res://Assets/Scripts/CardFlip.gd" id="7_jmiv1"]
 
 [sub_resource type="PrismMesh" id="PrismMesh_367gk"]
@@ -19,6 +20,8 @@ height = 0.34960938
 
 [sub_resource type="BoxMesh" id="BoxMesh_367gk"]
 size = Vector3(1, 1.8023071, 1)
+
+[sub_resource type="PrismMesh" id="PrismMesh_lc7xj"]
 
 [node name="Node3D" type="Node3D" unique_id=2084030386]
 
@@ -57,12 +60,14 @@ script = ExtResource("2_nde8p")
 atk_card = ExtResource("3_ph3jx")
 def_card = ExtResource("4_mq710")
 wild_card = ExtResource("5_jmiv1")
+wild_card_riposte = ExtResource("6_4u322")
 
 [node name="Cardflipper" type="Node3D" parent="GameManager" unique_id=258321523]
 script = ExtResource("7_jmiv1")
 
 [node name="WildCardHandler" type="Node3D" parent="GameManager" unique_id=1971799256]
 script = ExtResource("7_4u322")
+wildcardscenes = Array[PackedScene]([null, ExtResource("5_jmiv1"), null, null, null, ExtResource("6_4u322")])
 
 [node name="DeckRest" type="MeshInstance3D" parent="." unique_id=504549475]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.984, 0.15, 0.982)
@@ -75,8 +80,21 @@ light_volumetric_fog_energy = 2.5
 spot_angle = 51.24
 
 [node name="Opp" type="MeshInstance3D" parent="." unique_id=727533017]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.40115356, -2.9631302)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.40115356, -2.4699633)
+mesh = SubResource("BoxMesh_367gk")
+
+[node name="Opp" type="MeshInstance3D" parent="Opp" unique_id=1113828128]
+transform = Transform3D(0.34980455, 0, -0.9368227, 0, 1, 0, 0.9368227, 0, 0.34980455, 2.5114896, -0.08575678, 2.3008087)
+mesh = SubResource("BoxMesh_367gk")
+
+[node name="Opp2" type="MeshInstance3D" parent="Opp" unique_id=588429059]
+transform = Transform3D(0.6051033, 0, 0.796147, 0, 1, 0, -0.796147, 0, 0.6051033, -2.3679895, -0.08575678, 1.9109018)
 mesh = SubResource("BoxMesh_367gk")
 
 [node name="opp_deck_origin" type="Node3D" parent="." unique_id=1357764432]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.9844736, 0.15, 0.5813578)
+
+[node name="Player_Fighter" type="MeshInstance3D" parent="." unique_id=795726324]
+transform = Transform3D(0.24024823, 0, 0.0691432, 0, 0.25, 0, -0.0691432, 0, 0.24024823, 0, 0.25, 1.3946671)
+visible = false
+mesh = SubResource("PrismMesh_lc7xj")

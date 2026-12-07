@@ -4,6 +4,7 @@
 
 [node name="WILDCard_Sauce" unique_id=982648061 instance=ExtResource("1_r2063")]
 Wildcardtype = 1
+DescriptionText = "+1 Impact all subsequent cards"
 
 [node name="Label3D" parent="CardFace" parent_id_path=PackedInt32Array(410365834) index="0" unique_id=1506321429]
 text = "+1 Bobo"

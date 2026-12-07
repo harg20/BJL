@@ -7,6 +7,9 @@ const wild_added = 1
 const wild_added_id = wildcard.wildType.SAUCE
 
 func _ready() -> void:
+	if wild_added > 0:
+		find_child("wild_preview_hover").visible = true
+		
 	var image = find_child("CardImage",true,false)
 	image.texture = texture
 	var displaytextui = find_child("RichTextLabel",true,false)
