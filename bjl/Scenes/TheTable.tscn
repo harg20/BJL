@@ -8,6 +8,7 @@
 [ext_resource type="PackedScene" uid="uid://bjlgqrh6mayca" path="res://Scenes/wild_card_riposte.tscn" id="6_4u322"]
 [ext_resource type="Script" uid="uid://dpoadin00ceen" path="res://Assets/Scripts/wild_card_handler.gd" id="7_4u322"]
 [ext_resource type="Script" uid="uid://e2dpbi0yx3df" path="res://Assets/Scripts/CardFlip.gd" id="7_jmiv1"]
+[ext_resource type="PackedScene" uid="uid://cf6ickht0swr8" path="res://Scenes/wild_card_sever.tscn" id="9_bv0ql"]
 
 [sub_resource type="PrismMesh" id="PrismMesh_367gk"]
 
@@ -67,7 +68,7 @@ script = ExtResource("7_jmiv1")
 
 [node name="WildCardHandler" type="Node3D" parent="GameManager" unique_id=1971799256]
 script = ExtResource("7_4u322")
-wildcardscenes = Array[PackedScene]([null, ExtResource("5_jmiv1"), null, null, null, ExtResource("6_4u322")])
+wildcardscenes = Array[PackedScene]([ExtResource("9_bv0ql"), ExtResource("5_jmiv1"), null, null, null, ExtResource("6_4u322")])
 
 [node name="DeckRest" type="MeshInstance3D" parent="." unique_id=504549475]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.984, 0.15, 0.982)

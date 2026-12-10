@@ -15,8 +15,9 @@ func _activate_wildcard(Card: wildcard, OppCard: Node3D) -> void:
 	var Type = Card.Wildcardtype
 	match Type:
 		wildType.SEVER:
-			
-			pass
+			for i in  GameManager.opp_limbs.size():
+				if GameManager.opp_limbs[i].card_id != 2:
+					print_debug(GameManager.opp_limbs[i])
 		wildType.SAUCE:
 			for i in GameManager.player_deck.size():
 				if !GameManager.player_deck[i].Played:

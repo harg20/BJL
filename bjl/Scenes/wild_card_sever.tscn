@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://cf6ickht0swr8"]
+
+[ext_resource type="PackedScene" uid="uid://dau183crrl66m" path="res://Scenes/wild_card.tscn" id="1_ft530"]
+
+[node name="wild_card_sever" unique_id=982648061 instance=ExtResource("1_ft530")]
+DescriptionText = "cut off an opponent leg, discard all cards it added"

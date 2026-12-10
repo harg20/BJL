@@ -10,5 +10,5 @@ card_id = 2
 shell_type = 4
 texture = ExtResource("3_thlue")
 
-[node name="wild_preview_hover" parent="." index="2" unique_id=1937646183]
+[node name="wild_preview_hover" parent="." index="3" unique_id=124785768]
 visible = false

@@ -13,6 +13,8 @@ var limbcards = []
 const claw_slot_reference = "res://BOCF_Migration/Scenes/Claw_Card_Slot.tscn"
 const leg_slot_reference = "res://BOCF_Migration/Scenes/Leg_Card_Slot.tscn"
 
+var slot_position_y = 1200
+
 const COLLISION_MASK_CARD = 1
 const COLLISION_MASK_CARD_SLOT = 2
 
@@ -164,7 +166,7 @@ func create_card_slots(card, cardslot):
 		
 		var total_width = (limbs.size() -1) * 250
 		var x_offset = center_screen_x + i * 250 - total_width / 2
-		var new_position = Vector2(x_offset, 500)
+		var new_position = Vector2(x_offset, slot_position_y)
 		var slot = limbs[i]
 		slot.position = new_position
 		

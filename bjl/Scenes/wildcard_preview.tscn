@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://trl224whqgkn"]
 
-[ext_resource type="Texture2D" uid="uid://bjjtpvvhf8vjb" path="res://Assets/Images/Screenshot 2026-12-05 at 10.55.52 AM.png" id="1_406nl"]
+[ext_resource type="Texture2D" uid="uid://b88tskia7qnc1" path="res://Assets/Images/bocf_wild.png" id="1_406nl"]
 
 [sub_resource type="SystemFont" id="SystemFont_406nl"]
 
@@ -21,6 +21,7 @@ texture = ExtResource("1_406nl")
 offset = Vector2(50, 50)
 
 [node name="Description" type="Label" parent="." unique_id=249533195]
+custom_maximum_size = Vector2(600, 600)
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -36,3 +37,4 @@ grow_vertical = 2
 text = "bobob"
 label_settings = SubResource("LabelSettings_367gk")
 horizontal_alignment = 1
+autowrap_mode = 2

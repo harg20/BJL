@@ -1,0 +1,11 @@
+[gd_scene format=3 uid="uid://cca2xinfu1yvw"]
+
+[ext_resource type="PackedScene" uid="uid://c3qsbkem8xxhg" path="res://BOCF_Migration/Scenes/Card.tscn" id="1_hbeb6"]
+[ext_resource type="Script" uid="uid://de5vriqovavxh" path="res://stabber_leg.gd" id="2_2h2eh"]
+[ext_resource type="Texture2D" uid="uid://bb7rapnsxpw3r" path="res://Assets/Images/bocf_Leg.png" id="3_2h2eh"]
+
+[node name="stabber_leg" unique_id=892066496 instance=ExtResource("1_hbeb6")]
+script = ExtResource("2_2h2eh")
+card_id = 1
+leg_type = 7
+texture = ExtResource("3_2h2eh")

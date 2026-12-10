@@ -90,13 +90,8 @@ func generate_player_deck() -> void:
 		player_deck.append(card)
 		
 	for i in crab_limbs.size():
-		if crab_limbs[i].wild_added:
-			var card
-			match  crab_limbs[i].wild_added_id:
-				wildcard.wildType.SAUCE:
-					card = wild_card.instantiate()
-				wildcard.wildType.RIPOSTE:
-					card = wild_card_riposte.instantiate()
+		if crab_limbs[i].wild_added > 0:
+			var card = get_node("WildCardHandler").get_wildcard(crab_limbs[i].wild_added_id).instantiate()
 			add_child(card)
 			card.name = str("WILD" + str(i))
 		#var cardimpact = randi_range(1,6)
@@ -112,23 +107,23 @@ func generate_player_deck() -> void:
 	
 		
 func generate_opponent_deck() -> void:
-	var shell = PlayerInventory.Shells[randi_range(0,PlayerInventory.Shells.size()-1)]
+	var shell = PlayerInventory.Shells[randi_range(0,PlayerInventory.Shells.size()-1)].instantiate()
 	opp_limbs.append(shell)
 	var legs = shell.legs
 	var claws = shell.claws
-	
+	#print_debug(shell.card_id)
 	for i in legs:
-		var leg = PlayerInventory.Legs[randi_range(0,PlayerInventory.Legs.size()-1)]
+		var leg = PlayerInventory.Legs[randi_range(0,PlayerInventory.Legs.size()-1)].instantiate()
 		opp_limbs.append(leg)
 		
 	for i in claws:
-		var claw = PlayerInventory.Claws[randi_range(0,PlayerInventory.Claws.size()-1)]
+		var claw = PlayerInventory.Claws[randi_range(0,PlayerInventory.Claws.size()-1)].instantiate()
 		opp_limbs.append(claw)
 		
 	var opp_atk = 0
 	var opp_def = 0
-	
-	for i in opp_limbs.size()-1:
+	print_debug(opp_limbs)
+	for i in opp_limbs.size():
 		opp_atk += opp_limbs[i].atk_added
 		opp_def += opp_limbs[i].def_added
 	
