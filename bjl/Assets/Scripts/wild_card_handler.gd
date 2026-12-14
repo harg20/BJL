@@ -11,21 +11,78 @@ func _ready() -> void:
 func get_wildcard(Type:wildcard.wildType):
 	return(wildcardscenes[Type])
 			
-func _activate_wildcard(Card: wildcard, OppCard: Node3D) -> void:
-	var Type = Card.Wildcardtype
+func _activate_wildcard(card: Node3D, OppCard: Node3D,IsNPC: bool) -> void:
+	var Type
+	if !IsNPC:
+		Type = card.Wildcardtype
+	if IsNPC:
+		Type = OppCard.Wildcardtype
+	var target_limbs
+	var target_deck
+		
 	match Type:
 		wildType.SEVER:
-			for i in  GameManager.opp_limbs.size():
-				if GameManager.opp_limbs[i].card_id != 2:
-					print_debug(GameManager.opp_limbs[i])
+			if !IsNPC:
+				target_limbs = GameManager.opp_limbs
+				target_deck = GameManager.opponent_deck
+			if IsNPC:
+				target_limbs = GameManager.crab_limbs
+				target_deck = GameManager.player_deck
+
+			var limbtocut
+			var limbs_minus_shell = target_limbs.filter(func(card): return card.card_id != 2)
+			print_debug(target_limbs)
+			
+			limbtocut = limbs_minus_shell.pick_random()
+			print_debug(limbs_minus_shell)
+			print_debug(limbtocut)
+			
+			var cards_to_discard = limbtocut.atk_added
+			var discarded = 0
+			for i in range(target_deck.size()-1,-1,-1):
+				if target_deck[i].name.contains("ATK")&& !target_deck[i].Played && discarded < cards_to_discard:
+					print_debug("discarding: " + str(target_deck[i]))
+					target_deck[i].queue_free()
+					target_deck.remove_at(i)
+					discarded += 1
+					
+						
+			cards_to_discard = limbtocut.def_added
+			discarded = 0
+			for i in range(target_deck.size()-1,-1,-1):
+				if target_deck[i].name.contains("DEF")&& !target_deck[i].Played && discarded < cards_to_discard:
+					print_debug("discarding: " + str(target_deck[i]))
+					target_deck[i].queue_free()
+					target_deck.remove_at(i)
+					discarded += 1
+					
+						
+			cards_to_discard = limbtocut.wild_added
+			discarded = 0
+			if  limbtocut.wild_added > 0:
+				for i in range(target_deck.size()-1,-1,-1):
+					if target_deck[i].name.contains("WILD") && target_deck[i].Wildcardtype == limbtocut.wild_added_id && !target_deck[i].Played && discarded < cards_to_discard:
+						print_debug("discarding: " + str(target_deck[i]))
+						target_deck[i].queue_free()					
+						target_deck.remove_at(i)
+						discarded += 1		
+					
+		
 		wildType.SAUCE:
-			for i in GameManager.player_deck.size():
-				if !GameManager.player_deck[i].Played:
-					if GameManager.player_deck[i].name.contains("ATK") || GameManager.player_deck[i].name.contains("DEF"):
-						var impact = GameManager.player_deck[i].get_node("CardFace/Label3D").text
+			if IsNPC:
+				target_limbs = GameManager.opp_limbs
+				target_deck = GameManager.opponent_deck
+			if !IsNPC:
+				target_limbs = GameManager.crab_limbs
+				target_deck = GameManager.player_deck
+			
+			for i in target_deck.size():
+				if !target_deck[i].Played:
+					if target_deck[i].name.contains("ATK") || target_deck[i].name.contains("DEF"):
+						var impact = target_deck[i].get_node("CardFace/Label3D").text
 						impact = int(impact) + 1
 						print_debug(impact)
-						GameManager.player_deck[i].get_node("CardFace/Label3D").text = str(impact)
+						target_deck[i].get_node("CardFace/Label3D").text = str(impact)
 			
 		wildType.BEEF:
 			pass
@@ -34,18 +91,26 @@ func _activate_wildcard(Card: wildcard, OppCard: Node3D) -> void:
 		wildType.SNOWBALL:
 			pass
 		wildType.RIPOSTE:
-			print_debug(wildType)
-			Card.Impact = GameManager.playerhealth - GameManager.currentHP
-			Card.get_node("CardFace/Label3D").text = "RIP:" + str(Card.Impact)
+			var other_card
+			
+			if !IsNPC:
+				
+				card.Impact = GameManager.playerhealth - GameManager.currentHP
+				card.get_node("CardFace/Label3D").text = "RIP:" + str(card.Impact)
+				other_card = OppCard
+			if IsNPC:
+				OppCard.Impact = GameManager.playerhealth - GameManager.currentHP
+				OppCard.get_node("CardFace/Label3D").text = "RIP:" + str(OppCard.Impact)
+				other_card = Card
 			
 			if OppCard.name.contains("DEF"):
-				var resolve = Card.Impact - int(OppCard.get_node("CardFace/Label3D").text)
+				var resolve = card.Impact - int(OppCard.get_node("CardFace/Label3D").text)
 				if resolve > 0: 
 					GameManager.opphealth -= resolve
 					GameManager.opp_fighter.get_node("Sprite3D/HP").text = str(GameManager.opphealth)
 					
 			if OppCard.name.contains("ATK"):
-				GameManager.opphealth -= int(Card.Impact)
+				GameManager.opphealth -= int(card.Impact)
 				GameManager.opp_fighter.get_node("Sprite3D/HP").text = str(GameManager.opphealth)
 			
 			

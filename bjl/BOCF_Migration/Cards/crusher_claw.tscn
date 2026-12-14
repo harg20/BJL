@@ -10,10 +10,7 @@ claw_type = 1
 display_text = "crunch!"
 texture = ExtResource("3_y1174")
 
-[node name="wild_preview_hover" parent="." index="2" unique_id=1937646183]
-visible = false
-
-[node name="Control" parent="." index="3" unique_id=1908240032]
+[node name="Control" parent="." index="2" unique_id=1908240032]
 offset_left = 0.0
 offset_top = 0.0
 offset_right = 169.0
@@ -31,3 +28,6 @@ offset_top = -0.9419937
 offset_right = 166.30301
 offset_bottom = 80.058014
 fit_content = true
+
+[node name="wild_preview_hover" parent="." index="3" unique_id=124785768]
+visible = false

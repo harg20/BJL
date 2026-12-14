@@ -27,6 +27,7 @@ var currentHP
 @onready var opp_deck_origin = $"../opp_deck_origin"
 @onready var overlay = %Overlay
 @onready var opp_fighter = $"../Opp_Fighter"
+@onready var WildCardHandler = $WildCardHandler
 
 
 # Called when the node enters the scene tree for the first time.
@@ -63,8 +64,8 @@ func _crab_finalized() -> void:
 
 func generate_player_deck() -> void:
 	crab_limbs = overlay.get_node("Crab_Builder").get_node("CardManager").limbcards
-	
-	var possibleimpact = [1,2,3,4,5,6]
+	print_debug(crab_limbs)
+	var possibleimpact = [1,1,2,2,3,3,4,4,5,5,6,6]
 	if overlay.get_node("ATK").text:
 		var totalcards = int(overlay.get_node("ATK").text) + int(overlay.get_node("DEF").text) + int(overlay.get_node("WILD").text)
 		#print_debug(totalcards)
@@ -94,8 +95,6 @@ func generate_player_deck() -> void:
 			var card = get_node("WildCardHandler").get_wildcard(crab_limbs[i].wild_added_id).instantiate()
 			add_child(card)
 			card.name = str("WILD" + str(i))
-		#var cardimpact = randi_range(1,6)
-		#card.get_node("CardFace/Label3D").text = str(cardimpact)
 			player_deck.append(card)
 		
 	for i in player_deck.size():
@@ -111,7 +110,7 @@ func generate_opponent_deck() -> void:
 	opp_limbs.append(shell)
 	var legs = shell.legs
 	var claws = shell.claws
-	#print_debug(shell.card_id)
+	#print_debug(opp_limbs)
 	for i in legs:
 		var leg = PlayerInventory.Legs[randi_range(0,PlayerInventory.Legs.size()-1)].instantiate()
 		opp_limbs.append(leg)
@@ -122,10 +121,13 @@ func generate_opponent_deck() -> void:
 		
 	var opp_atk = 0
 	var opp_def = 0
+	var opp_wild = []
 	print_debug(opp_limbs)
 	for i in opp_limbs.size():
 		opp_atk += opp_limbs[i].atk_added
 		opp_def += opp_limbs[i].def_added
+		if opp_limbs[i].wild_added:
+			opp_wild.append(opp_limbs[i].wild_added_id)
 	
 	for i in opp_atk:
 		var card = atk_card.instantiate()
@@ -143,19 +145,19 @@ func generate_opponent_deck() -> void:
 		card.get_node("CardFace/Label3D").text = str(cardimpact)
 		opponent_deck.append(card)
 		
-	for i in int(overlay.get_node("WILD").text):
-		var card = wild_card.instantiate()
+	for i in opp_wild.size()-1:
+		var card = WildCardHandler.get_wildcard(opp_wild[i]).instantiate()
 		add_child(card)
 		card.name = str("O_WILD" + str(i))
 		var cardimpact = randi_range(1,6)
-		card.get_node("CardFace/Label3D").text = str(cardimpact)
+		#card.get_node("CardFace/Label3D").text = str(cardimpact)
 		opponent_deck.append(card)
 		
 	for i in opponent_deck.size():
 		opponent_deck[i].global_position = opp_deck_origin.global_position
 		
 	opponent_deck.shuffle()
-	overlay.get_node("Opponent_Deck_Info").text = "Opponent attack: " + str(opp_atk)  + " Opponent defense: " + str(opp_def)
+	overlay.get_node("Opponent_Deck_Info").text = "Opponent attack: " + str(opp_atk)  + " Opponent defense: " + str(opp_def)  + " Opponent WILD: " + str(opp_wild.size())
 	
 func update_player_hp(HP_change: float) -> void:
 	currentHP += HP_change
@@ -188,6 +190,14 @@ func _cards_flipped(playercard: Node3D, oppcard: Node3D) -> void:
 				opp_fighter.get_node("Sprite3D/HP").text = str(opphealth)
 				
 			
+		if playercard.name.contains("DEF") && oppcard.name.contains("DEF"):
+			var resolve = int(playercard.get_node("CardFace/Label3D").text) - int(oppcard.get_node("CardFace/Label3D").text)
+			if resolve < 0: 
+				opphealth += abs(resolve)
+				opp_fighter.get_node("Sprite3D/HP").text = str(opphealth)
+			if resolve > 0:
+				update_player_hp(resolve)
+			
 		if playercard.name.contains("DEF") && oppcard.name.contains("ATK"):
 			var resolve = int(playercard.get_node("CardFace/Label3D").text) - int(oppcard.get_node("CardFace/Label3D").text)
 			if resolve < 0:
@@ -200,11 +210,17 @@ func _cards_flipped(playercard: Node3D, oppcard: Node3D) -> void:
 			opp_fighter.get_node("Sprite3D/HP").text = str(opphealth)
 			
 		if playercard.name.contains("WILD"):
-			EventBus.activate_wildcard.emit(playercard,oppcard)
+			EventBus.activate_wildcard.emit(playercard,oppcard,false)
 			if playercard.Wildcardtype != 3 && oppcard.name.contains("ATK"):
 				update_player_hp(-int(oppcard.get_node("CardFace/Label3D").text)) 
 			playercard.Played = true
 			
+		if oppcard.name.contains("WILD"):
+			EventBus.activate_wildcard.emit(playercard,oppcard,true)
+			if oppcard.Wildcardtype != 3 && playercard.name.contains("ATK"):
+				opphealth -= int(playercard.get_node("CardFace/Label3D").text)
+				opp_fighter.get_node("Sprite3D/HP").text = str(opphealth)
+			oppcard.Played = true
 		
 	if playercard && playercard.name.contains("ATK") && oppcard == null:
 		opphealth -= int(playercard.get_node("CardFace/Label3D").text)

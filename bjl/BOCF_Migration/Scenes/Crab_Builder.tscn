@@ -33,7 +33,7 @@ position = Vector2(1, -2)
 shape = SubResource("RectangleShape2D_50glp")
 
 [node name="ShellCardSlot" parent="." unique_id=807023254 instance=ExtResource("3_kln2b")]
-position = Vector2(900, 500)
+position = Vector2(1650, 900)
 
 [node name="HUD" type="Control" parent="." unique_id=873166716]
 layout_mode = 3

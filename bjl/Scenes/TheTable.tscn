@@ -14,6 +14,10 @@
 
 [sub_resource type="CanvasTexture" id="CanvasTexture_jmiv1"]
 
+[sub_resource type="SphereMesh" id="SphereMesh_5j4vq"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_lxs7u"]
+
 [sub_resource type="CylinderMesh" id="CylinderMesh_367gk"]
 top_radius = 2.1132813
 bottom_radius = 2.1132813
@@ -23,6 +27,8 @@ height = 0.34960938
 size = Vector3(1, 1.8023071, 1)
 
 [sub_resource type="PrismMesh" id="PrismMesh_lc7xj"]
+
+[sub_resource type="PlaneMesh" id="PlaneMesh_367gk"]
 
 [node name="Node3D" type="Node3D" unique_id=2084030386]
 
@@ -40,6 +46,34 @@ region_rect = Rect2(20, 42.75, 100, 50)
 [node name="HP" type="Label3D" parent="Opp_Fighter/Sprite3D" unique_id=729784383]
 text = "Opponent HP:"
 
+[node name="Opp_Fighter3" type="MeshInstance3D" parent="." unique_id=2106571604]
+transform = Transform3D(0.43810073, 0, 0.24097253, 0, 0.5, 0, -0.24097253, 0, 0.43810073, -1.052307, 0.40115356, -0.07236886)
+mesh = SubResource("SphereMesh_5j4vq")
+
+[node name="Sprite3D" type="Sprite3D" parent="Opp_Fighter3" unique_id=47727255]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.69424295, 0)
+modulate = Color(0.19215687, 0.6862745, 0, 1)
+texture = SubResource("CanvasTexture_jmiv1")
+region_enabled = true
+region_rect = Rect2(20, 42.75, 100, 50)
+
+[node name="HP" type="Label3D" parent="Opp_Fighter3/Sprite3D" unique_id=1168401405]
+text = "Opponent HP:"
+
+[node name="Opp_Fighter2" type="MeshInstance3D" parent="." unique_id=1549040445]
+transform = Transform3D(0.30809748, 0, -0.39379683, 0, 0.5, 0, 0.39379683, 0, 0.30809748, 1.0233049, 0.40115356, -0.24817073)
+mesh = SubResource("BoxMesh_lxs7u")
+
+[node name="Sprite3D" type="Sprite3D" parent="Opp_Fighter2" unique_id=1515056620]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.69424295, 0)
+modulate = Color(0.19215687, 0.6862745, 0, 1)
+texture = SubResource("CanvasTexture_jmiv1")
+region_enabled = true
+region_rect = Rect2(20, 42.75, 100, 50)
+
+[node name="HP" type="Label3D" parent="Opp_Fighter2/Sprite3D" unique_id=1816556857]
+text = "Opponent HP:"
+
 [node name="Camera3D" type="Camera3D" parent="." unique_id=242962224]
 transform = Transform3D(1, 0, 0, 0, 0.88546234, 0.4647112, 0, -0.4647112, 0.88546234, 0, 0.7219869, 1.8559787)
 fov = 88.0
@@ -54,6 +88,11 @@ mesh = SubResource("CylinderMesh_367gk")
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1214678984]
 transform = Transform3D(1, 0, 0, 0, 0.05470186, 0.99850273, 0, -0.99850273, 0.05470186, 0, 1.4012204, 0)
 visible = false
+light_color = Color(0.55070174, 0.54859406, 0, 1)
+light_energy = 0.5
+light_bake_mode = 1
+shadow_enabled = true
+sky_mode = 1
 
 [node name="GameManager" type="Node3D" parent="." unique_id=1866445413]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.916916, 1.8766387)
@@ -99,3 +138,7 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.9844736, 0.15, 0.5813578)
 transform = Transform3D(0.24024823, 0, 0.0691432, 0, 0.25, 0, -0.0691432, 0, 0.24024823, 0, 0.25, 1.3946671)
 visible = false
 mesh = SubResource("PrismMesh_lc7xj")
+
+[node name="MeshInstance3D2" type="MeshInstance3D" parent="." unique_id=1388494990]
+transform = Transform3D(10, 0, 0, 0, 10, 0, 0, 0, 10, 0, -1.4410625, 0)
+mesh = SubResource("PlaneMesh_367gk")
