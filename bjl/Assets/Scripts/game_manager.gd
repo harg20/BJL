@@ -7,6 +7,7 @@ var opp_limbs = []
 var player_card_toflip = 0
 var opp_card_to_flip = 0
 var flips_this_battle = 0
+var Npcs_at_table
 
 @onready var cardflip = $Cardflipper
 
@@ -61,6 +62,20 @@ func _crab_finalized() -> void:
 	
 	
 	
+func generate_opponent_crab() -> Array:
+	var shell = PlayerInventory.Shells[randi_range(0,PlayerInventory.Shells.size()-1)].instantiate()
+	opp_limbs.append(shell)
+	var legs = shell.legs
+	var claws = shell.claws
+	#print_debug(opp_limbs)
+	for i in legs:
+		var leg = PlayerInventory.Legs[randi_range(0,PlayerInventory.Legs.size()-1)].instantiate()
+		opp_limbs.append(leg)
+		
+	for i in claws:
+		var claw = PlayerInventory.Claws[randi_range(0,PlayerInventory.Claws.size()-1)].instantiate()
+		opp_limbs.append(claw)
+	return(opp_limbs)
 
 func generate_player_deck() -> void:
 	crab_limbs = overlay.get_node("Crab_Builder").get_node("CardManager").limbcards
@@ -106,28 +121,17 @@ func generate_player_deck() -> void:
 	
 		
 func generate_opponent_deck() -> void:
-	var shell = PlayerInventory.Shells[randi_range(0,PlayerInventory.Shells.size()-1)].instantiate()
-	opp_limbs.append(shell)
-	var legs = shell.legs
-	var claws = shell.claws
-	#print_debug(opp_limbs)
-	for i in legs:
-		var leg = PlayerInventory.Legs[randi_range(0,PlayerInventory.Legs.size()-1)].instantiate()
-		opp_limbs.append(leg)
-		
-	for i in claws:
-		var claw = PlayerInventory.Claws[randi_range(0,PlayerInventory.Claws.size()-1)].instantiate()
-		opp_limbs.append(claw)
+	var crab = generate_opponent_crab()
 		
 	var opp_atk = 0
 	var opp_def = 0
 	var opp_wild = []
-	print_debug(opp_limbs)
-	for i in opp_limbs.size():
-		opp_atk += opp_limbs[i].atk_added
-		opp_def += opp_limbs[i].def_added
-		if opp_limbs[i].wild_added:
-			opp_wild.append(opp_limbs[i].wild_added_id)
+	print_debug(crab)
+	for i in crab.size():
+		opp_atk += crab[i].atk_added
+		opp_def += crab[i].def_added
+		if crab[i].wild_added:
+			opp_wild.append(crab[i].wild_added_id)
 	
 	for i in opp_atk:
 		var card = atk_card.instantiate()

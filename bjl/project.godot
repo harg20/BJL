@@ -20,6 +20,7 @@ config/icon="res://Assets/Images/icon.svg"
 EventBus="*uid://djsjkiqdbnnqa"
 BettingManager="*uid://bu0m1oh5ubfh2"
 PlayerInventory="*uid://jisboqst6gpy"
+GameStateManager="*uid://osjtvh48ayds"
 
 [display]
 
