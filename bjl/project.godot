@@ -26,6 +26,7 @@ GameStateManager="*uid://osjtvh48ayds"
 
 window/size/viewport_width=3400
 window/size/viewport_height=1912
+window/size/mode=1
 window/size/resizable=false
 window/stretch/mode="canvas_items"
 window/stretch/aspect="expand"

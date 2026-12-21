@@ -107,11 +107,11 @@ func _activate_wildcard(card: Node3D, OppCard: Node3D,IsNPC: bool) -> void:
 				var resolve = card.Impact - int(OppCard.get_node("CardFace/Label3D").text)
 				if resolve > 0: 
 					GameManager.opphealth -= resolve
-					GameManager.opp_fighter.get_node("Sprite3D/HP").text = str(GameManager.opphealth)
+					GameManager.opp_fighter.get_node("Opp_Fighter/Sprite3D/HP").text = str(GameManager.opphealth)
 					
 			if OppCard.name.contains("ATK"):
 				GameManager.opphealth -= int(card.Impact)
-				GameManager.opp_fighter.get_node("Sprite3D/HP").text = str(GameManager.opphealth)
+				GameManager.opp_fighter.get_node("Opp_Fighter/Sprite3D/HP").text = str(GameManager.opphealth)
 			
 			
 	

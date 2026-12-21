@@ -10,5 +10,5 @@ var opp_name: String
 	
 func _ready() -> void:
 	get_node("NameTag").text = opp_name
-	
+	get_node("Opp_Fighter/Sprite3D").look_at(get_viewport().get_camera_3d().position,Vector3.UP,true)
 # Called every frame. 'delta' is the elapsed time since the previous frame.

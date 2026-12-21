@@ -25,6 +25,8 @@ region_enabled = true
 region_rect = Rect2(20, 42.75, 100, 50)
 
 [node name="HP" type="Label3D" parent="Opp_Fighter/Sprite3D" unique_id=1227684918]
+sorting_offset = 0.1
+sorting_use_aabb_center = false
 text = "Opponent HP:"
 
 [node name="NameTag" type="Label3D" parent="." unique_id=822627443]
@@ -34,4 +36,5 @@ text = "bobobo"
 [node name="CrabParts" type="Label3D" parent="." unique_id=1824678865]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1274383, 0.56872225)
 text = "bobobo"
-font_size = 24
+font_size = 20
+autowrap_mode = 3

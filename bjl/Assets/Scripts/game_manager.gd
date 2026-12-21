@@ -19,7 +19,7 @@ var opp_fighter
 var playerhealth = 10
 #playerhealth is for initialization, actual player hp during battle is tracked with currentHP TODO: use the same pattern for opphealth
 var currentHP
-@export var opphealth = 10
+@export var opphealth = 0
 
 @export var atk_card: PackedScene
 @export var def_card: PackedScene
@@ -53,16 +53,16 @@ func _ready() -> void:
 	
 func _crab_finalized() -> void:
 	generate_player_deck()
-	#generate_opponent_deck()
 	
-
-	
-	opp_fighter.get_node("Sprite3D/HP").text = str(opphealth)
+	opp_fighter.get_node("Opp_Fighter/Sprite3D/HP").text = str(opphealth)
 	
 	
 
 	
 func generate_opponent_crabs(opp: String) -> Array:
+	#Called on table initialization for each opponent at the table, builds a randomized crab based on opponent inventories defined in PlayerInventory
+	#Crab is generated as an array and stored as fighter on each opponent scene
+	
 	var opp_crab = []
 	var npc_shells = PlayerInventory.Table_NPC_Inventories[opp].filter(func(part): return part.get_state().get_node_name(0).containsn("shell"))
 	var npc_legs = PlayerInventory.Table_NPC_Inventories[opp].filter(func(part): return part.get_state().get_node_name(0).containsn("leg"))
@@ -80,10 +80,13 @@ func generate_opponent_crabs(opp: String) -> Array:
 	for i in claws:
 		var claw = npc_claws[randi_range(0,npc_claws.size()-1)].instantiate()
 		opp_crab.append(claw)
-		PlayerInventory.Table_NPC_Inventories[opp] = opp_crab
+		
 	return(opp_crab)
 
 func generate_player_deck() -> void:
+	#Generates the players flipdeck based on their constructed crab
+	#Called when the player selects the "Done" button during the build phase
+	
 	crab_limbs = overlay.get_node("Crab_Builder").get_node("CardManager").limbcards
 	print_debug(crab_limbs)
 	var possibleimpact = [1,1,2,2,3,3,4,4,5,5,6,6]
@@ -130,6 +133,7 @@ func generate_opponent_deck(oppname:String) -> void:
 	#opp_limbs = generate_opponent_crabs()
 	var oppman = get_node("TableHandler").find_child(oppname,true,false)
 	opp_limbs = oppman.fighter
+	opp_fighter = oppman
 	var crab = opp_limbs
 		
 	var opp_atk = 0
@@ -139,6 +143,7 @@ func generate_opponent_deck(oppname:String) -> void:
 	for i in crab.size():
 		opp_atk += crab[i].atk_added
 		opp_def += crab[i].def_added
+		opphealth += crab[i].hp_added
 		if crab[i].wild_added:
 			opp_wild.append(crab[i].wild_added_id)
 	
@@ -178,6 +183,9 @@ func update_player_hp(HP_change: float) -> void:
 	overlay.get_node("HP_UI/HP_BAR").scale.x = currentHP/playerhealth
 
 func _flip_from_deck() -> void:
+	#Called to initate a card flip
+	#sends card information to the CardFlip script
+	
 	if player_card_toflip < player_deck.size():
 		cardflip.card_to_flip = player_deck[player_card_toflip]
 		player_card_toflip += 1
@@ -191,6 +199,8 @@ func _flip_from_deck() -> void:
 		opp_card_to_flip += 1
 	
 func _cards_flipped(playercard: Node3D, oppcard: Node3D) -> void:
+	#Called after a flip is completed
+	#All combat resolution happens here, including making calls to the wild_card_handler
 	
 	if playercard && oppcard:
 		#var playercard = player_deck[player_card_toflip-1]
@@ -200,14 +210,14 @@ func _cards_flipped(playercard: Node3D, oppcard: Node3D) -> void:
 			var resolve = int(playercard.get_node("CardFace/Label3D").text) - int(oppcard.get_node("CardFace/Label3D").text)
 			if resolve > 0: 
 				opphealth -= resolve
-				opp_fighter.get_node("Sprite3D/HP").text = str(opphealth)
+				opp_fighter.get_node("Opp_Fighter/Sprite3D/HP").text = str(opphealth)
 				
 			
 		if playercard.name.contains("DEF") && oppcard.name.contains("DEF"):
 			var resolve = int(playercard.get_node("CardFace/Label3D").text) - int(oppcard.get_node("CardFace/Label3D").text)
 			if resolve < 0: 
 				opphealth += abs(resolve)
-				opp_fighter.get_node("Sprite3D/HP").text = str(opphealth)
+				opp_fighter.get_node("Opp_Fighter/Sprite3D/HP").text = str(opphealth)
 			if resolve > 0:
 				update_player_hp(resolve)
 			
@@ -220,7 +230,7 @@ func _cards_flipped(playercard: Node3D, oppcard: Node3D) -> void:
 		if playercard.name.contains("ATK") && oppcard.name.contains("ATK"):
 			update_player_hp(-int(oppcard.get_node("CardFace/Label3D").text))
 			opphealth -= int(playercard.get_node("CardFace/Label3D").text)
-			opp_fighter.get_node("Sprite3D/HP").text = str(opphealth)
+			opp_fighter.get_node("Opp_Fighter/Sprite3D/HP").text = str(opphealth)
 			
 		if playercard.name.contains("WILD"):
 			EventBus.activate_wildcard.emit(playercard,oppcard,false)
@@ -232,12 +242,12 @@ func _cards_flipped(playercard: Node3D, oppcard: Node3D) -> void:
 			EventBus.activate_wildcard.emit(playercard,oppcard,true)
 			if oppcard.Wildcardtype != 3 && playercard.name.contains("ATK"):
 				opphealth -= int(playercard.get_node("CardFace/Label3D").text)
-				opp_fighter.get_node("Sprite3D/HP").text = str(opphealth)
+				opp_fighter.get_node("Opp_Fighter/Sprite3D/HP").text = str(opphealth)
 			oppcard.Played = true
 		
 	if playercard && playercard.name.contains("ATK") && oppcard == null:
 		opphealth -= int(playercard.get_node("CardFace/Label3D").text)
-		opp_fighter.get_node("Sprite3D/HP").text = str(opphealth)
+		opp_fighter.get_node("Opp_Fighter/Sprite3D/HP").text = str(opphealth)
 		
 	if oppcard && oppcard.name.contains("ATK") && playercard == null:
 		update_player_hp(-int(oppcard.get_node("CardFace/Label3D").text))
@@ -273,6 +283,7 @@ func declare_winner() -> void:
 func _reset_table() -> void:
 	player_deck.clear()
 	opponent_deck.clear()
+	
 	
 	get_tree().reload_current_scene()
 	
