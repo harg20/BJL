@@ -7,7 +7,6 @@ extends Node
 
 func _on_mouse_entered() -> void:
 	var wildcardo = wildcardManager.get_wildcard(get_parent().wild_added_id).instantiate()
-	print_debug(wildcardManager)
 	var preview = get_node("wild_preview_hover_image/WildcardPreview")
 	preview.visible = true
 	preview.get_node("Description").text = wildcardo.DescriptionText

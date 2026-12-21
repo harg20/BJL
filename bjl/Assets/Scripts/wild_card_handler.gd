@@ -7,8 +7,8 @@ enum wildType {SEVER,SAUCE,BEEF,OOPS,SNOWBALL,RIPOSTE}
 #3. In the scene, define its description text and set its wildType
 #4. In this script, in the _activate_wildcard function, define what should happen when that card is played
 #5. Add the scene to the wildcardscenes packed scene array, at the position in the array corresponding to its index in the enum (SEVER scene is at index 0, etc)
+#6. Add the wildcard to a limb. This can be done by creating or modifying a claw, leg or shell to have its wild_added value = 1 and its wild_added_id set to the new wildcards wildType
 var GameManager
-# Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	EventBus.activate_wildcard.connect(_activate_wildcard)
 	GameManager = get_parent()
