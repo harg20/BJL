@@ -11,3 +11,8 @@ signal round_over
 signal update_crab
 signal activate_wildcard
 signal update_wildcard_preview
+signal game_state_table
+signal game_state_combat
+signal game_state_build
+signal game_state_spectate
+signal game_state_freeroam

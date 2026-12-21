@@ -7,12 +7,14 @@ var opp_limbs = []
 var player_card_toflip = 0
 var opp_card_to_flip = 0
 var flips_this_battle = 0
-var Npcs_at_table
+var Npcs_At_Table = 3
 
 @onready var cardflip = $Cardflipper
 
 var playercash = 5.00
 var bet_amount
+
+var opp_fighter
 
 var playerhealth = 10
 #playerhealth is for initialization, actual player hp during battle is tracked with currentHP TODO: use the same pattern for opphealth
@@ -27,13 +29,12 @@ var currentHP
 @onready var deck_origin = $"../DeckRest"
 @onready var opp_deck_origin = $"../opp_deck_origin"
 @onready var overlay = %Overlay
-@onready var opp_fighter = $"../Opp_Fighter"
 @onready var WildCardHandler = $WildCardHandler
 
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	EventBus.crab_finalized.connect(_crab_finalized)
+	EventBus.game_state_combat.connect(_crab_finalized)
 	EventBus.flip_from_deck.connect(_flip_from_deck)
 	EventBus.cards_flipped.connect(_cards_flipped)
 	EventBus.round_over.connect(_reset_table)
@@ -42,7 +43,9 @@ func _ready() -> void:
 	BettingManager.bet_entry = overlay.get_node("BetEntry")
 	BettingManager.cashui.text = str(BettingManager.player_cash)
 	
-	generate_opponent_deck()
+	
+	GameStateManager.set_game_state(0)
+	
 	
 	overlay.get_node("WinnerText").visible = false
 	
@@ -52,30 +55,33 @@ func _crab_finalized() -> void:
 	generate_player_deck()
 	#generate_opponent_deck()
 	
-	overlay.get_node("ATK").visible = false
-	overlay.get_node("DEF").visible = false
-	overlay.get_node("WILD").visible = false
-	overlay.get_node("FlipButton").visible = true
-	overlay.get_node("Opponent_Deck_Info").visible = false
+
 	
 	opp_fighter.get_node("Sprite3D/HP").text = str(opphealth)
 	
 	
+
 	
-func generate_opponent_crab() -> Array:
-	var shell = PlayerInventory.Shells[randi_range(0,PlayerInventory.Shells.size()-1)].instantiate()
-	opp_limbs.append(shell)
+func generate_opponent_crabs(opp: String) -> Array:
+	var opp_crab = []
+	var npc_shells = PlayerInventory.Table_NPC_Inventories[opp].filter(func(part): return part.get_state().get_node_name(0).containsn("shell"))
+	var npc_legs = PlayerInventory.Table_NPC_Inventories[opp].filter(func(part): return part.get_state().get_node_name(0).containsn("leg"))
+	var npc_claws = PlayerInventory.Table_NPC_Inventories[opp].filter(func(part): return part.get_state().get_node_name(0).containsn("claw"))
+	
+	var shell = npc_shells[randi_range(0,npc_shells.size()-1)].instantiate()
+	opp_crab.append(shell)
 	var legs = shell.legs
 	var claws = shell.claws
 	#print_debug(opp_limbs)
 	for i in legs:
-		var leg = PlayerInventory.Legs[randi_range(0,PlayerInventory.Legs.size()-1)].instantiate()
-		opp_limbs.append(leg)
+		var leg = npc_legs[randi_range(0,npc_legs.size()-1)].instantiate()
+		opp_crab.append(leg)
 		
 	for i in claws:
-		var claw = PlayerInventory.Claws[randi_range(0,PlayerInventory.Claws.size()-1)].instantiate()
-		opp_limbs.append(claw)
-	return(opp_limbs)
+		var claw = npc_claws[randi_range(0,npc_claws.size()-1)].instantiate()
+		opp_crab.append(claw)
+		PlayerInventory.Table_NPC_Inventories[opp] = opp_crab
+	return(opp_crab)
 
 func generate_player_deck() -> void:
 	crab_limbs = overlay.get_node("Crab_Builder").get_node("CardManager").limbcards
@@ -120,13 +126,16 @@ func generate_player_deck() -> void:
 	player_deck.shuffle()
 	
 		
-func generate_opponent_deck() -> void:
-	var crab = generate_opponent_crab()
+func generate_opponent_deck(oppname:String) -> void:
+	#opp_limbs = generate_opponent_crabs()
+	var oppman = get_node("TableHandler").find_child(oppname,true,false)
+	opp_limbs = oppman.fighter
+	var crab = opp_limbs
 		
 	var opp_atk = 0
 	var opp_def = 0
 	var opp_wild = []
-	print_debug(crab)
+	print_debug(oppman)
 	for i in crab.size():
 		opp_atk += crab[i].atk_added
 		opp_def += crab[i].def_added

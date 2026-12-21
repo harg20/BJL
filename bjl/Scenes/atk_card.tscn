@@ -1,7 +1,7 @@
 [gd_scene format=3 uid="uid://1fdjthuv3hhx"]
 
 [ext_resource type="Texture2D" uid="uid://c7c055s1trkq1" path="res://Assets/Images/bocf_atk.png" id="1_8bvdu"]
-[ext_resource type="Script" uid="uid://dooahn50au481" path="res://Scenes/basecard.gd" id="1_buylp"]
+[ext_resource type="Script" uid="uid://dooahn50au481" path="res://Assets/Scripts/basecard.gd" id="1_buylp"]
 [ext_resource type="Texture2D" uid="uid://g87icbfytftr" path="res://Assets/Images/bocf_Shell.png" id="2_kdo08"]
 
 [node name="ATKCard" type="Node3D" unique_id=982648061]

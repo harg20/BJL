@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://dau183crrl66m"]
 
-[ext_resource type="Script" uid="uid://wb8swm701unw" path="res://Scenes/wild_card.gd" id="1_kxrpi"]
+[ext_resource type="Script" uid="uid://wb8swm701unw" path="res://Assets/Scripts/wild_card.gd" id="1_kxrpi"]
 [ext_resource type="Texture2D" uid="uid://b88tskia7qnc1" path="res://Assets/Images/bocf_wild.png" id="2_kxrpi"]
 [ext_resource type="Texture2D" uid="uid://g87icbfytftr" path="res://Assets/Images/bocf_Shell.png" id="2_taac7"]
 

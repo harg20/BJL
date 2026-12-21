@@ -1,0 +1,50 @@
+extends Control
+
+
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	EventBus.game_state_table.connect(_table_ui)
+	EventBus.game_state_build.connect(_build_ui)
+	EventBus.game_state_combat.connect(_combat_ui)
+	EventBus.game_state_spectate.connect(_spectate_ui)
+	EventBus.game_state_freeroam.connect(_freeroam_ui)
+	
+	
+func _table_ui() -> void:
+	var buttons = get_node("PickOpp").get_children()
+	for button in buttons:
+		button.text = PlayerInventory.Table_NPC_Inventories.keys()[buttons.find(button)]
+		
+	
+	get_node("ATK").visible = false
+	get_node("DEF").visible = false
+	get_node("WILD").visible = false
+	get_node("FlipButton").visible = false
+	get_node("Opponent_Deck_Info").visible = false
+	get_node("Crab_Builder/ShellCardSlot").visible = false
+	get_node("HP_UI").visible = false
+	
+func _build_ui() -> void:
+	get_node("ATK").visible = true
+	get_node("DEF").visible = true
+	get_node("WILD").visible = true
+	get_node("Opponent_Deck_Info").visible = true
+	get_node("Crab_Builder/ShellCardSlot").visible = true
+	get_node("HP_UI").visible = true
+	get_node("PickOpp").visible = false
+	
+func _combat_ui() -> void:
+	get_node("ATK").visible = false
+	get_node("DEF").visible = false
+	get_node("WILD").visible = false
+	get_node("FlipButton").visible = true
+	get_node("Opponent_Deck_Info").visible = false
+	
+func _spectate_ui() -> void:
+	pass
+func _freeroam_ui() -> void:
+	pass
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta: float) -> void:
+	pass

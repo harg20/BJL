@@ -2,9 +2,11 @@
 
 [ext_resource type="PackedScene" uid="uid://cjglrjlepjaxb" path="res://BOCF_Migration/Scenes/Crab_Builder.tscn" id="1_0if5p"]
 [ext_resource type="Script" uid="uid://djk3fus2jmdir" path="res://Assets/Scripts/readybutton.gd" id="1_mvb6l"]
+[ext_resource type="Script" uid="uid://bfn5uvpx2p3rd" path="res://Assets/Scripts/overlay.gd" id="1_wvihi"]
 [ext_resource type="Script" uid="uid://dx2r0av5lr0d3" path="res://Assets/Scripts/flip_button.gd" id="2_267j7"]
 [ext_resource type="Script" uid="uid://cy8mgia8tb2ur" path="res://Assets/Scripts/bet_button.gd" id="3_5lowh"]
-[ext_resource type="Script" uid="uid://boxn5ua23bjjb" path="res://Scenes/done_button.gd" id="4_512xe"]
+[ext_resource type="Script" uid="uid://boxn5ua23bjjb" path="res://Assets/Scripts/done_button.gd" id="4_512xe"]
+[ext_resource type="Script" uid="uid://dxyaq7j8o82oc" path="res://Assets/Scripts/pick_opp.gd" id="7_mh5fl"]
 
 [node name="Overlay" type="Control" unique_id=1381323677]
 layout_mode = 3
@@ -14,6 +16,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
+script = ExtResource("1_wvihi")
 
 [node name="Crab_Builder" parent="." unique_id=1553545186 instance=ExtResource("1_0if5p")]
 
@@ -219,9 +222,49 @@ grow_horizontal = 0
 grow_vertical = 2
 text = "Opponent"
 
+[node name="PickOpp" type="Control" parent="." unique_id=371347322]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PickOpp1" type="Button" parent="PickOpp" unique_id=121073384]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 0
+offset_left = -113.0
+offset_right = -13.0
+offset_bottom = 100.0
+script = ExtResource("7_mh5fl")
+
+[node name="PickOpp2" type="Button" parent="PickOpp" unique_id=1153992872]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 0
+offset_right = 8.0
+offset_bottom = 8.0
+script = ExtResource("7_mh5fl")
+
+[node name="PickOpp3" type="Button" parent="PickOpp" unique_id=332322221]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 0
+offset_left = 117.0
+offset_right = 217.0
+offset_bottom = 100.0
+script = ExtResource("7_mh5fl")
+
 [connection signal="button_down" from="Button" to="Button" method="_on_button_down"]
 [connection signal="button_down" from="FlipButton" to="FlipButton" method="_on_button_down"]
 [connection signal="button_down" from="BetButton" to="BetButton" method="_on_button_down"]
 [connection signal="button_down" from="DoneButton" to="Button" method="_on_done_button_button_down"]
 [connection signal="button_down" from="DoneButton" to="DoneButton" method="_on_button_down"]
 [connection signal="button_up" from="DoneButton" to="Button" method="_on_done_button_button_up"]
+[connection signal="button_down" from="PickOpp/PickOpp1" to="PickOpp/PickOpp1" method="_on_button_down"]
+[connection signal="button_down" from="PickOpp/PickOpp2" to="PickOpp/PickOpp2" method="_on_button_down"]
+[connection signal="button_down" from="PickOpp/PickOpp3" to="PickOpp/PickOpp3" method="_on_button_down"]
