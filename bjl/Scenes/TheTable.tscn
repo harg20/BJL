@@ -31,7 +31,7 @@ fov = 88.0
 [node name="Overlay" parent="Camera3D" unique_id=1381323677 instance=ExtResource("1_65voa")]
 unique_name_in_owner = true
 
-[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1010363825]
+[node name="TableMesh" type="MeshInstance3D" parent="." unique_id=1010363825]
 transform = Transform3D(0.75, 0, 0, 0, 0.75, 0, 0, 0, 0.75, 0, -0.10058594, 0)
 mesh = SubResource("CylinderMesh_367gk")
 
@@ -93,6 +93,6 @@ transform = Transform3D(0.24024823, 0, 0.0691432, 0, 0.25, 0, -0.0691432, 0, 0.2
 visible = false
 mesh = SubResource("PrismMesh_lc7xj")
 
-[node name="MeshInstance3D2" type="MeshInstance3D" parent="." unique_id=1388494990]
+[node name="FloorMesh" type="MeshInstance3D" parent="." unique_id=1388494990]
 transform = Transform3D(10, 0, 0, 0, 10, 0, 0, 0, 10, 0, -1.4410625, 0)
 mesh = SubResource("PlaneMesh_367gk")

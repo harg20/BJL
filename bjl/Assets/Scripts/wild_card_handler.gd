@@ -1,6 +1,12 @@
 extends Node3D
 @export var wildcardscenes: Array[PackedScene] = []
 enum wildType {SEVER,SAUCE,BEEF,OOPS,SNOWBALL,RIPOSTE}
+#HOW TO add a wildcard:
+#1. Add it to the WildType enum
+#2. Create an inherited scene of the wild_card.tscn with the name wild_card_(wildType).tscn
+#3. In the scene, define its description text and set its wildType
+#4. In this script, in the _activate_wildcard function, define what should happen when that card is played
+#5. Add the scene to the wildcardscenes packed scene array, at the position in the array corresponding to its index in the enum (SEVER scene is at index 0, etc)
 var GameManager
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -46,7 +52,6 @@ func _activate_wildcard(card: Node3D, OppCard: Node3D,IsNPC: bool) -> void:
 					target_deck.remove_at(i)
 					discarded += 1
 					
-						
 			cards_to_discard = limbtocut.def_added
 			discarded = 0
 			for i in range(target_deck.size()-1,-1,-1):
@@ -55,7 +60,6 @@ func _activate_wildcard(card: Node3D, OppCard: Node3D,IsNPC: bool) -> void:
 					target_deck[i].queue_free()
 					target_deck.remove_at(i)
 					discarded += 1
-					
 						
 			cards_to_discard = limbtocut.wild_added
 			discarded = 0
@@ -67,7 +71,6 @@ func _activate_wildcard(card: Node3D, OppCard: Node3D,IsNPC: bool) -> void:
 						target_deck.remove_at(i)
 						discarded += 1		
 					
-		
 		wildType.SAUCE:
 			if IsNPC:
 				target_limbs = GameManager.opp_limbs
