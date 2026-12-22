@@ -288,3 +288,9 @@ func _reset_table() -> void:
 	get_tree().reload_current_scene()
 	
 # Called every frame. 'delta' is the elapsed time since the previous frame.
+func _process(delta: float) -> void:
+	if Input.is_action_just_pressed("flip_card"):
+		EventBus.flip_from_deck.emit()
+
+	if Input.is_action_just_pressed("confirm_crab"):
+		EventBus.crab_finalized.emit()
