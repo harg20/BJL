@@ -1,6 +1,6 @@
 extends Node3D
 @export var wildcardscenes: Array[PackedScene] = []
-enum wildType {SEVER,SAUCE,BEEF,OOPS,SNOWBALL,RIPOSTE}
+enum wildType {SEVER,SAUCE,BEEF,OOPS,SNOWBALL,RIPOSTE, DOUBLE_DOWN}
 #HOW TO add a wildcard:
 #1. Add it to the WildType enum
 #2. Create an inherited scene of the wild_card.tscn with the name wild_card_(wildType).tscn
@@ -116,7 +116,17 @@ func _activate_wildcard(card: Node3D, OppCard: Node3D,IsNPC: bool) -> void:
 				GameManager.opphealth -= int(card.Impact)
 				GameManager.opp_fighter.get_node("Opp_Fighter/Sprite3D/HP").text = str(GameManager.opphealth)
 			
-			
+		# replay the last card flip
+		wildType.DOUBLE_DOWN:
+			# there must have been at least 1 card flip prior to this...
+			if GameManager.flips_this_battle > 0:
+				var last_flip_index = GameManager.flips_this_battle - 1
+				var last_flip = GameManager.card_flips[last_flip_index]
+				GameManager.resolve_card_flip(last_flip.player_card, last_flip.opp_card)
+
+				# animation feedback
+				GameManager.cardflip.punch_scale(last_flip.player_card)
+				GameManager.cardflip.punch_scale(last_flip.opp_card)
 	
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.

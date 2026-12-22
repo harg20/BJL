@@ -3,7 +3,8 @@ class_name ScuttlerLeg extends Card
 const hp_added = 2
 const def_added = 1
 const atk_added = 0
-const wild_added = 0
+const wild_added = 1
+const wild_added_id = wildcard.wildType.DOUBLE_DOWN
 
 func _ready() -> void:
 	if wild_added > 0:

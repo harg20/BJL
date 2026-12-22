@@ -10,6 +10,7 @@
 [ext_resource type="Script" uid="uid://e2dpbi0yx3df" path="res://Assets/Scripts/CardFlip.gd" id="7_jmiv1"]
 [ext_resource type="PackedScene" uid="uid://cf6ickht0swr8" path="res://Scenes/wild_card_sever.tscn" id="9_bv0ql"]
 [ext_resource type="Script" uid="uid://cutfqkrwil1j1" path="res://Assets/Scripts/seat.gd" id="10_5j4vq"]
+[ext_resource type="PackedScene" uid="uid://yhohu12p85as" path="res://Scenes/wild_card_double_down.tscn" id="10_fs8it"]
 [ext_resource type="Script" uid="uid://ch5wwl55fjsdf" path="res://Assets/Scripts/table_handler.gd" id="10_xl104"]
 [ext_resource type="PackedScene" uid="uid://8uov1wgihsuy" path="res://Scenes/opponent.tscn" id="11_can7i"]
 
@@ -57,7 +58,7 @@ script = ExtResource("7_jmiv1")
 
 [node name="WildCardHandler" type="Node3D" parent="GameManager" unique_id=1971799256]
 script = ExtResource("7_4u322")
-wildcardscenes = Array[PackedScene]([ExtResource("9_bv0ql"), ExtResource("5_jmiv1"), null, null, null, ExtResource("6_4u322")])
+wildcardscenes = Array[PackedScene]([ExtResource("9_bv0ql"), ExtResource("5_jmiv1"), null, null, null, ExtResource("6_4u322"), ExtResource("10_fs8it")])
 
 [node name="TableHandler" type="Node3D" parent="GameManager" unique_id=1250020022]
 script = ExtResource("10_xl104")

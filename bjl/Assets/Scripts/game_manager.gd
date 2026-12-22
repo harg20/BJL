@@ -200,10 +200,7 @@ func _flip_from_deck() -> void:
 		cardflip.begin_flip_opp(opponent_deck[opp_card_to_flip])
 		opp_card_to_flip += 1
 	
-func _cards_flipped(playercard: Node3D, oppcard: Node3D) -> void:
-	#Called after a flip is completed
-	#All combat resolution happens here, including making calls to the wild_card_handler
-	
+func resolve_card_flip(playercard: Node3D, oppcard: Node3D) -> void:
 	if playercard && oppcard:
 		#var playercard = player_deck[player_card_toflip-1]
 		#var oppcard = opponent_deck[opp_card_to_flip-1]
@@ -252,7 +249,10 @@ func _cards_flipped(playercard: Node3D, oppcard: Node3D) -> void:
 		opp_fighter.get_node("Opp_Fighter/Sprite3D/HP").text = str(opphealth)
 		
 	if oppcard && oppcard.name.contains("ATK") && playercard == null:
-		update_player_hp(-int(oppcard.get_node("CardFace/Label3D").text))
+		update_player_hp(-int(oppcard.get_node("CardFace/Label3D").text))		
+	
+func _cards_flipped(playercard: Node3D, oppcard: Node3D) -> void:
+	resolve_card_flip(playercard, oppcard)
 		
 	# update flip state
 	flips_this_battle += 1
@@ -261,7 +261,7 @@ func _cards_flipped(playercard: Node3D, oppcard: Node3D) -> void:
 	flip.opp_card = oppcard
 	card_flips.append(flip)
 	
-	if flips_this_battle == 5|| flips_this_battle >= player_deck.size() && flips_this_battle >= opponent_deck.size():
+	if flips_this_battle == 5 || flips_this_battle >= player_deck.size() && flips_this_battle >= opponent_deck.size():
 		declare_winner()
 		
 func declare_winner() -> void:

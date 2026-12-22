@@ -72,3 +72,10 @@ func _physics_process(delta: float) -> void:
 		card_to_flip = null
 		opp_card_to_flip = null
 		set_velocities()
+
+
+func punch_scale(card: Node3D) -> void:
+	var tween = get_tree().create_tween()
+	var orig_scale = card.scale
+	tween.tween_property(card, "scale", orig_scale*2.0, 0.2).set_trans(Tween.TRANS_EXPO).set_ease(Tween.EASE_IN)
+	tween.chain().tween_property(card, "scale", orig_scale, 0.2).set_trans(Tween.TRANS_EXPO).set_ease(Tween.EASE_OUT)

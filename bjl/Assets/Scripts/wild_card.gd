@@ -1,6 +1,6 @@
 class_name wildcard extends Node3D
 
-enum wildType {SEVER,SAUCE,BEEF,OOPS,SNOWBALL,RIPOSTE}
+enum wildType {SEVER,SAUCE,BEEF,OOPS,SNOWBALL,RIPOSTE, DOUBLE_DOWN}
 
 @export var Wildcardtype: wildType
 @export var Played: bool

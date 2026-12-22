@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://yhohu12p85as"]
+
+[ext_resource type="PackedScene" uid="uid://dau183crrl66m" path="res://Scenes/wild_card.tscn" id="1_r1p2o"]
+
+[node name="wild_card_double_down" unique_id=982648061 instance=ExtResource("1_r1p2o")]
+Wildcardtype = 6
+DescriptionText = "Replay the last card flip"
