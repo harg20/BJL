@@ -6,8 +6,11 @@ var crab_limbs = []
 var opp_limbs = []
 var player_card_toflip = 0
 var opp_card_to_flip = 0
-var flips_this_battle = 0
 var Npcs_At_Table = 3
+
+# battle flip history
+var flips_this_battle = 0
+var card_flips : Array[FlipData]
 
 @onready var cardflip = $Cardflipper
 
@@ -52,6 +55,9 @@ func _ready() -> void:
 	crab_limbs = overlay.get_node("Crab_Builder").get_node("CardManager").limbcards
 	
 func _crab_finalized() -> void:
+	# reset flip state
+	flips_this_battle = 0
+	card_flips.clear() 
 	generate_player_deck()
 	
 	opp_fighter.get_node("Opp_Fighter/Sprite3D/HP").text = str(opphealth)
@@ -248,7 +254,12 @@ func _cards_flipped(playercard: Node3D, oppcard: Node3D) -> void:
 	if oppcard && oppcard.name.contains("ATK") && playercard == null:
 		update_player_hp(-int(oppcard.get_node("CardFace/Label3D").text))
 		
+	# update flip state
 	flips_this_battle += 1
+	var flip := FlipData.new()
+	flip.player_card = playercard
+	flip.opp_card = oppcard
+	card_flips.append(flip)
 	
 	if flips_this_battle == 5|| flips_this_battle >= player_deck.size() && flips_this_battle >= opponent_deck.size():
 		declare_winner()
