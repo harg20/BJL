@@ -187,15 +187,11 @@ func _flip_from_deck() -> void:
 	#sends card information to the CardFlip script
 	
 	if player_card_toflip < player_deck.size():
-		cardflip.card_to_flip = player_deck[player_card_toflip]
+		cardflip.begin_flip(player_deck[player_card_toflip])
 		player_card_toflip += 1
-		cardflip.speed += 0.2
-		cardflip.angle_degrees -= 1
 		
 	if opp_card_to_flip < opponent_deck.size():
-		cardflip.opp_card_to_flip = opponent_deck[opp_card_to_flip]
-		cardflip.speed += 0.2
-		cardflip.angle_degrees -= 1
+		cardflip.begin_flip_opp(opponent_deck[opp_card_to_flip])
 		opp_card_to_flip += 1
 	
 func _cards_flipped(playercard: Node3D, oppcard: Node3D) -> void:
@@ -289,8 +285,9 @@ func _reset_table() -> void:
 	
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	if Input.is_action_just_pressed("flip_card"):
-		EventBus.flip_from_deck.emit()
-
+	# input processing
 	if Input.is_action_just_pressed("confirm_crab"):
 		EventBus.crab_finalized.emit()
+
+	if !cardflip.is_flipping && Input.is_action_just_pressed("flip_card"):
+		EventBus.flip_from_deck.emit()

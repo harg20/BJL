@@ -8,6 +8,8 @@ extends Node3D
 @export var card_to_flip: Node3D
 @export var opp_card_to_flip: Node3D
 
+var is_flipping := false # flip animation state
+
 var velocity: Vector3
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -22,6 +24,19 @@ func set_velocities() -> void:
 	velocity = transform.basis.x * horizontal_speed
 	velocity.y = vertical_speed
 
+func begin_flip(card: Node3D) -> void:
+	is_flipping = true
+	card_to_flip = card
+	speed += 0.2
+	angle_degrees -= 1
+
+func begin_flip_opp(card: Node3D) -> void:
+	is_flipping = true
+	opp_card_to_flip = card
+	speed += 0.2
+	angle_degrees -= 1
+	
+	
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _physics_process(delta: float) -> void:
 	
@@ -51,6 +66,7 @@ func _physics_process(delta: float) -> void:
 			if opp_card_to_flip:
 				opp_card_to_flip.Played = true
 			print_debug("flipped")
+			is_flipping = false
 			EventBus.cards_flipped.emit(card_to_flip,opp_card_to_flip)
 			
 		card_to_flip = null
