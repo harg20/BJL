@@ -79,3 +79,11 @@ func punch_scale(card: Node3D) -> void:
 	var orig_scale = card.scale
 	tween.tween_property(card, "scale", orig_scale*2.0, 0.2).set_trans(Tween.TRANS_EXPO).set_ease(Tween.EASE_IN)
 	tween.chain().tween_property(card, "scale", orig_scale, 0.2).set_trans(Tween.TRANS_EXPO).set_ease(Tween.EASE_OUT)
+	
+func punch_attack(card: Node3D, is_opp: bool) -> void:
+	var distance = .3
+	var tween = get_tree().create_tween()
+	var orig_position = card.position.z
+	var target_z = orig_position + distance if is_opp else orig_position - distance
+	tween.tween_property(card, "position:z", target_z, 0.7).set_trans(Tween.TRANS_EXPO).set_ease(Tween.EASE_IN)
+	tween.chain().tween_property(card, "position:z", orig_position, 0.4).set_trans(Tween.TRANS_EXPO).set_ease(Tween.EASE_OUT)

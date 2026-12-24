@@ -210,6 +210,7 @@ func resolve_card_flip(playercard: Node3D, oppcard: Node3D) -> void:
 			if resolve > 0: 
 				opphealth -= resolve
 				opp_fighter.get_node("Opp_Fighter/Sprite3D/HP").text = str(opphealth)
+			cardflip.punch_attack(playercard,false)
 				
 			
 		if playercard.name.contains("DEF") && oppcard.name.contains("DEF"):
@@ -224,12 +225,15 @@ func resolve_card_flip(playercard: Node3D, oppcard: Node3D) -> void:
 			var resolve = int(playercard.get_node("CardFace/Label3D").text) - int(oppcard.get_node("CardFace/Label3D").text)
 			if resolve < 0:
 				update_player_hp(resolve)
-				
+			cardflip.punch_attack(oppcard,true)
+			
 			
 		if playercard.name.contains("ATK") && oppcard.name.contains("ATK"):
 			update_player_hp(-int(oppcard.get_node("CardFace/Label3D").text))
 			opphealth -= int(playercard.get_node("CardFace/Label3D").text)
 			opp_fighter.get_node("Opp_Fighter/Sprite3D/HP").text = str(opphealth)
+			cardflip.punch_attack(playercard,false)
+			cardflip.punch_attack(oppcard,true)
 			
 		if playercard.name.contains("WILD"):
 			EventBus.activate_wildcard.emit(playercard,oppcard,false)
@@ -247,9 +251,11 @@ func resolve_card_flip(playercard: Node3D, oppcard: Node3D) -> void:
 	if playercard && playercard.name.contains("ATK") && oppcard == null:
 		opphealth -= int(playercard.get_node("CardFace/Label3D").text)
 		opp_fighter.get_node("Opp_Fighter/Sprite3D/HP").text = str(opphealth)
+		cardflip.punch_attack(playercard,false)
 		
 	if oppcard && oppcard.name.contains("ATK") && playercard == null:
-		update_player_hp(-int(oppcard.get_node("CardFace/Label3D").text))		
+		update_player_hp(-int(oppcard.get_node("CardFace/Label3D").text))	
+		cardflip.punch_attack(oppcard,true)	
 	
 func _cards_flipped(playercard: Node3D, oppcard: Node3D) -> void:
 	resolve_card_flip(playercard, oppcard)
