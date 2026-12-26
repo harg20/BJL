@@ -1,11 +1,11 @@
 extends Node3D
 
 @export var opponent: PackedScene
+var opps_seated: Array[Node3D] =  []
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	#for players in PlayerInventory.Table_NPC_Inventories:
-		#var crab =	get_parent().generate_opponent_crabs(players)
+	EventBus.opponent_chosen.connect(_opponent_chosen)
 		
 		
 	_make_opponents()
@@ -25,7 +25,9 @@ func _make_opponents() -> void:
 			new_opp.fighter = get_parent().generate_opponent_crabs(new_opp.name)
 			
 			new_opp.get_node("NameTag").text = new_opp.name
-			print_debug(new_opp.name,new_opp.fighter)
+			
+			opps_seated.append(new_opp)
+			
 			for parts in new_opp.fighter:
 				opp_atk += parts.atk_added
 				opp_def += parts.def_added
@@ -35,6 +37,11 @@ func _make_opponents() -> void:
 			new_opp.get_node("CrabParts").text = " ATK:" + str(opp_atk) + " DEF:" + str(opp_def) + " WILD:"+ str(opp_wild) + " HP:"+ str(opp_health)
 			#new_opp.get_node("CrabParts").text = str(new_opp.fighter)
 
+func _opponent_chosen(name: String) -> void:
+	for opp in opps_seated:
+		if opp.name != name:
+			opp.get_node("Opp_Fighter/Sprite3D").visible = false
+		
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:

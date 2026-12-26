@@ -138,6 +138,7 @@ func generate_player_deck() -> void:
 func generate_opponent_deck(oppname:String) -> void:
 	#opp_limbs = generate_opponent_crabs()
 	var oppman = get_node("TableHandler").find_child(oppname,true,false)
+	
 	opp_limbs = oppman.fighter
 	opp_fighter = oppman
 	var crab = opp_limbs

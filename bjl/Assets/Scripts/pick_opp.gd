@@ -13,3 +13,4 @@ extends Button
 func _on_button_down() -> void:
 	gamemanager.generate_opponent_deck(text)
 	GameStateManager.set_game_state(1)
+	EventBus.opponent_chosen.emit(text)
