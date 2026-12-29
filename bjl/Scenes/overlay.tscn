@@ -265,17 +265,13 @@ script = ExtResource("7_mh5fl")
 [node name="ShopButton" type="Button" parent="." unique_id=1106419854]
 custom_minimum_size = Vector2(100, 100)
 layout_mode = 1
-anchors_preset = 8
+anchors_preset = 5
 anchor_left = 0.5
-anchor_top = 0.5
 anchor_right = 0.5
-anchor_bottom = 0.5
 offset_left = -50.0
-offset_top = -656.0
 offset_right = 50.0
-offset_bottom = -556.0
+offset_bottom = 100.0
 grow_horizontal = 2
-grow_vertical = 2
 text = "Shop"
 script = ExtResource("8_y5lgo")
 
