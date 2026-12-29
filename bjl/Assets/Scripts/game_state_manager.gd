@@ -1,6 +1,6 @@
 extends Node
 
-enum GameState {Table,Build,Combat,Spectate,FreeRoam}
+enum GameState {Table,Build,Combat,Spectate,FreeRoam,Shop}
 @export var CurrentState: GameState
 
 var overlay
@@ -39,4 +39,8 @@ func set_game_state(state: GameState) -> void:
 		GameState.FreeRoam:
 			CurrentState = 4
 			EventBus.game_state_freeroam.emit()
+			pass
+		GameState.Shop:
+			CurrentState = 5
+			EventBus.game_state_shop.emit()
 			pass

@@ -94,7 +94,7 @@ func generate_player_deck() -> void:
 	#Called when the player selects the "Done" button during the build phase
 	
 	crab_limbs = overlay.get_node("Crab_Builder").get_node("CardManager").limbcards
-	print_debug(crab_limbs)
+	
 	var possibleimpact = [1,1,2,2,3,3,4,4,5,5,6,6]
 	if overlay.get_node("ATK").text:
 		var totalcards = int(overlay.get_node("ATK").text) + int(overlay.get_node("DEF").text) + int(overlay.get_node("WILD").text)

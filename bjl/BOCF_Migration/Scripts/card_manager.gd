@@ -37,8 +37,13 @@ func _input(event):
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
 		if event.pressed:
 			var card = raycast_check_for_card()
-			if card:
+			if card && GameStateManager.CurrentState != 5:
 				start_drag(card)
+			if card && GameStateManager.CurrentState == 5:
+				PlayerInventory.purchase_from_shop(card)
+				card.get_parent().remove_child(card)
+				add_child(card)
+				player_hand_reference.add_card_to_hand(card)
 		else:
 			if card_being_dragged:
 				finish_drag()

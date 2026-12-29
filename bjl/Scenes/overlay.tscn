@@ -7,6 +7,7 @@
 [ext_resource type="Script" uid="uid://cy8mgia8tb2ur" path="res://Assets/Scripts/bet_button.gd" id="3_5lowh"]
 [ext_resource type="Script" uid="uid://boxn5ua23bjjb" path="res://Assets/Scripts/done_button.gd" id="4_512xe"]
 [ext_resource type="Script" uid="uid://dxyaq7j8o82oc" path="res://Assets/Scripts/pick_opp.gd" id="7_mh5fl"]
+[ext_resource type="Script" uid="uid://braqsv74eahs1" path="res://Assets/Scripts/shop_button.gd" id="8_y5lgo"]
 
 [node name="Overlay" type="Control" unique_id=1381323677]
 layout_mode = 3
@@ -70,13 +71,15 @@ text = "bebobo"
 fit_content = true
 
 [node name="ATK" type="TextEdit" parent="." unique_id=692285066]
+custom_minimum_size = Vector2(200, 0)
 layout_mode = 0
 offset_top = 104.88
 offset_right = 100.0
 offset_bottom = 204.88
-placeholder_text = "ATK: 5"
+placeholder_text = "ATK:"
 
 [node name="DEF" type="TextEdit" parent="." unique_id=1527566388]
+custom_minimum_size = Vector2(200, 0)
 layout_mode = 0
 offset_top = 205.0
 offset_right = 100.0
@@ -102,7 +105,7 @@ layout_mode = 0
 offset_top = 305.0
 offset_right = 100.0
 offset_bottom = 405.0
-placeholder_text = "WILD: 5"
+placeholder_text = "WILD:"
 
 [node name="Button" type="Button" parent="." unique_id=1180171306]
 layout_mode = 1
@@ -254,10 +257,41 @@ script = ExtResource("7_mh5fl")
 [node name="PickOpp3" type="Button" parent="PickOpp" unique_id=332322221]
 custom_minimum_size = Vector2(100, 100)
 layout_mode = 0
-offset_left = 117.0
-offset_right = 217.0
+offset_left = 125.0
+offset_right = 225.0
 offset_bottom = 100.0
 script = ExtResource("7_mh5fl")
+
+[node name="ShopButton" type="Button" parent="." unique_id=1106419854]
+custom_minimum_size = Vector2(100, 100)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -50.0
+offset_top = -656.0
+offset_right = 50.0
+offset_bottom = -556.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Shop"
+script = ExtResource("8_y5lgo")
+
+[node name="Panel" type="Panel" parent="ShopButton" unique_id=934036095]
+visible = false
+custom_minimum_size = Vector2(1000, 1000)
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -500.0
+offset_top = 100.0
+offset_right = 500.0
+offset_bottom = 1100.0
+grow_horizontal = 2
+mouse_filter = 2
 
 [connection signal="button_down" from="Button" to="Button" method="_on_button_down"]
 [connection signal="button_down" from="FlipButton" to="FlipButton" method="_on_button_down"]
@@ -268,3 +302,4 @@ script = ExtResource("7_mh5fl")
 [connection signal="button_down" from="PickOpp/PickOpp1" to="PickOpp/PickOpp1" method="_on_button_down"]
 [connection signal="button_down" from="PickOpp/PickOpp2" to="PickOpp/PickOpp2" method="_on_button_down"]
 [connection signal="button_down" from="PickOpp/PickOpp3" to="PickOpp/PickOpp3" method="_on_button_down"]
+[connection signal="button_down" from="ShopButton" to="ShopButton" method="_on_button_down"]

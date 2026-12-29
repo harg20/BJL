@@ -11,6 +11,8 @@ enum ShellType {NONE,BLUE,HERMIT,SODA,JUGGERNAUT,SPIDER,VETERAN,MUTANT}
 @export var shell_type: ShellType
 @export var display_text: String
 @export var texture: Texture2D
+@export var shop_price: int
+@export var owned: bool
 
 signal hovered
 signal hovered_off
@@ -24,6 +26,8 @@ func _ready() -> void:
 	image.texture = texture
 	var displaytextui = find_child("RichTextLabel",true,false)
 	displaytextui.text =  display_text
+	if !owned:
+		get_node("ShopPrice").text = str(shop_price)
 	
 
 

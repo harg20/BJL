@@ -1,0 +1,68 @@
+extends Button
+
+var shop_panel
+const CARD_WIDTH = 180
+const HAND_Y_POSITION = 150
+
+var player_hand = []
+var center_screen_x
+# Called when the node enters the scene tree for the first time.
+func _ready() -> void:
+	shop_panel = get_node("Panel")
+	pass # Replace with function body.
+
+
+	center_screen_x = get_viewport().size.x / 2
+	
+	var cards = PlayerInventory.ShopInventory
+	
+	for i in cards.size():
+		
+		var new_card = cards[i].instantiate()
+		shop_panel.add_child(new_card)
+		new_card.name = "Card"
+		add_card_to_shop(new_card)
+
+
+func add_card_to_shop(card):
+	if card not in player_hand:
+		player_hand.insert(0,card)
+		update_shop_positions()
+	else:
+		animate_card_to_position(card,card.hand_position)
+		
+func update_shop_positions():
+	for i in range(player_hand.size()):
+		var new_position = Vector2(calculate_card_position(i), HAND_Y_POSITION)
+		var card = player_hand[i]
+		card.hand_position = new_position
+		animate_card_to_position(card,new_position)
+	
+func calculate_card_position(index):
+	var total_width = (player_hand.size() -1) * CARD_WIDTH
+	var x_offset = -(shop_panel.position.x + index * CARD_WIDTH)
+	return x_offset
+	
+func animate_card_to_position(card,new_position):
+	var tween = get_tree().create_tween()
+	tween.tween_property(card, "position", new_position, 0.1)
+
+func remove_card_from_hand(card):
+	if card in player_hand:
+		player_hand.erase(card)
+		update_shop_positions()
+
+
+
+func _on_button_down() -> void:
+	
+	if !shop_panel.visible:
+		shop_panel.visible = true
+		GameStateManager.set_game_state(5)
+		return
+		
+	if shop_panel.visible:
+		shop_panel.visible = false
+		GameStateManager.set_game_state(0)
+		return
+	

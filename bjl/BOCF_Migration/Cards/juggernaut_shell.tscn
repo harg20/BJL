@@ -9,6 +9,7 @@ script = ExtResource("2_thlue")
 card_id = 2
 shell_type = 4
 texture = ExtResource("3_thlue")
+shop_price = 6
 
 [node name="wild_preview_hover" parent="." index="3" unique_id=124785768]
 visible = false

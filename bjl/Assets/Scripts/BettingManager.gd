@@ -21,7 +21,11 @@ func _ready() -> void:
 	player_cash = player_start_cash
 	
 	
-
+func update_cash(cash_change: float) -> void:
+	player_cash += cash_change
+	cashui.text = str(player_cash)
+	
+	
 func _bet_entered() -> void:
 	bet_amount = float(bet_entry.text)
 	if bet_amount > player_cash:

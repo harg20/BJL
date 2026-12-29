@@ -34,13 +34,14 @@ func _make_opponents() -> void:
 				opp_health += parts.hp_added
 				if parts.wild_added:
 					opp_wild += parts.wild_added
+					new_opp.get_node("Opp_Fighter/Sprite3D").visible = false
 			new_opp.get_node("CrabParts").text = " ATK:" + str(opp_atk) + " DEF:" + str(opp_def) + " WILD:"+ str(opp_wild) + " HP:"+ str(opp_health)
 			#new_opp.get_node("CrabParts").text = str(new_opp.fighter)
 
 func _opponent_chosen(name: String) -> void:
 	for opp in opps_seated:
-		if opp.name != name:
-			opp.get_node("Opp_Fighter/Sprite3D").visible = false
+		if opp.name == name:
+			opp.get_node("Opp_Fighter/Sprite3D").visible = true
 		
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.

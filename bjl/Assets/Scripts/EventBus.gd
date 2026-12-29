@@ -15,4 +15,5 @@ signal game_state_combat
 signal game_state_build
 signal game_state_spectate
 signal game_state_freeroam
+signal game_state_shop
 signal opponent_chosen

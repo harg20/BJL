@@ -19,6 +19,7 @@ func _ready() -> void:
 		$"../CardManager".add_child(new_card)
 		new_card.name = "Card"
 		add_card_to_hand(new_card)
+		new_card.owned = true
 
 
 func add_card_to_hand(card):

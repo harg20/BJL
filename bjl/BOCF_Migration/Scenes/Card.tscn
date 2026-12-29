@@ -60,6 +60,15 @@ mouse_filter = 2
 position = Vector2(13.5, 13)
 shape = SubResource("RectangleShape2D_367gk")
 
+[node name="ShopPrice" type="RichTextLabel" parent="." unique_id=971353958]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -40.0
+offset_top = 130.0
+offset_bottom = 170.0
+grow_horizontal = 2
+
 [connection signal="mouse_entered" from="." to="." method="_on_mouse_entered"]
 [connection signal="mouse_exited" from="." to="." method="_on_mouse_exited"]
 [connection signal="mouse_entered" from="wild_preview_hover" to="wild_preview_hover" method="_on_mouse_entered"]
