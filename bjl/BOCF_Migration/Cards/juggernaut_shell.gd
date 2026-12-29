@@ -17,5 +17,5 @@ func _ready() -> void:
 	var displaytextui = find_child("RichTextLabel",true,false)
 	displaytextui.text = " ATK:" + str(atk_added) +" DEF:" + str(def_added) + " HP:" + str(hp_added) + " claws:" + str(claws) + " legs:" + str(legs) + " WILD: " + str(wild_added)
 	if !owned:
-		get_node("ShopPrice").text = str(shop_price) 
+		get_node("ShopPrice").text = "$" + str(shop_price) 
 # Called when the node enters the scene tree for the first time.

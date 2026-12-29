@@ -14,5 +14,4 @@ func _ready() -> void:
 	image.texture = texture
 	var displaytextui = find_child("RichTextLabel",true,false)
 	displaytextui.text = " ATK:" + str(atk_added) +" DEF:" + str(def_added) + " HP:" + str(hp_added) + " WILD: " + str(wild_added)
-	if !owned:
-		get_node("ShopPrice").text = str(shop_price)
+	get_node("ShopPrice").text = "$" + str(shop_price)

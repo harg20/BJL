@@ -3,7 +3,7 @@
 [ext_resource type="Script" uid="uid://h6hx2qnr508q" path="res://BOCF_Migration/Scripts/card_manager.gd" id="1_idj7w"]
 [ext_resource type="Script" uid="uid://d1uh85t2puihh" path="res://BOCF_Migration/Scenes/crab_builder.gd" id="1_olrxp"]
 [ext_resource type="PackedScene" uid="uid://cqlwxdo63dnyx" path="res://BOCF_Migration/Scenes/Shell_Card_Slot.tscn" id="3_kln2b"]
-[ext_resource type="Script" uid="uid://cqdq5ex16d4q6" path="res://BOCF_Migration/Scenes/player_hand.gd" id="3_rgh2o"]
+[ext_resource type="Script" uid="uid://cqdq5ex16d4q6" path="res://BOCF_Migration/Scripts/player_hand.gd" id="3_rgh2o"]
 [ext_resource type="Script" uid="uid://bet1jmclgwusf" path="res://BOCF_Migration/Scenes/hud.gd" id="4_rgh2o"]
 
 [node name="Crab_Builder" type="Node2D" unique_id=1553545186]

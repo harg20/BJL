@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://bhwiwakn1mh5p"]
+
+[ext_resource type="PackedScene" uid="uid://c3qsbkem8xxhg" path="res://BOCF_Migration/Scenes/Card.tscn" id="1_4k3sy"]
+[ext_resource type="Script" uid="uid://c2tqc0x811kkg" path="res://BOCF_Migration/Cards/spider_shell.gd" id="2_05rxd"]
+[ext_resource type="Texture2D" uid="uid://g87icbfytftr" path="res://Assets/Images/bocf_Shell.png" id="3_vg01d"]
+
+[node name="spider_shell" unique_id=892066496 instance=ExtResource("1_4k3sy")]
+script = ExtResource("2_05rxd")
+card_id = 2
+shell_type = 5
+texture = ExtResource("3_vg01d")
+shop_price = 5.0
+
+[node name="wild_preview_hover" parent="." index="3" unique_id=124785768]
+visible = false

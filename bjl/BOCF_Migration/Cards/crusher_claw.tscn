@@ -9,7 +9,7 @@ script = ExtResource("2_1k5jq")
 claw_type = 1
 display_text = "crunch!"
 texture = ExtResource("3_y1174")
-shop_price = 5
+shop_price = 5.0
 
 [node name="Control" parent="." index="2" unique_id=1908240032]
 offset_left = 0.0

@@ -44,7 +44,7 @@ func _ready() -> void:
 	
 	BettingManager.cashui = overlay.get_node("CashCounter")
 	BettingManager.bet_entry = overlay.get_node("BetEntry")
-	BettingManager.cashui.text = str(BettingManager.player_cash)
+	BettingManager.cashui.text = "$" + str(BettingManager.player_cash)
 	
 	
 	GameStateManager.set_game_state(0)

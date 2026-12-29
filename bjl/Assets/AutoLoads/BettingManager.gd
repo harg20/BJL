@@ -23,7 +23,7 @@ func _ready() -> void:
 	
 func update_cash(cash_change: float) -> void:
 	player_cash += cash_change
-	cashui.text = str(player_cash)
+	cashui.text = "$" + str(player_cash)
 	
 	
 func _bet_entered() -> void:
@@ -31,18 +31,18 @@ func _bet_entered() -> void:
 	if bet_amount > player_cash:
 		bet_amount = player_cash
 	player_cash -= bet_amount
-	cashui.text = str(player_cash)
+	cashui.text = "$" + str(player_cash)
 		
 func _settle_bet_win() -> void:
 	if bet_amount:
 		player_cash += bet_amount*cash_mult
-		cashui.text = str(player_cash)
+		cashui.text = "$" + str(player_cash)
 	bet_amount = 0
 	
 func _settle_bet_loss() -> void:
 	#player_cash -= bet_amount
 	if bet_amount:
-		cashui.text = str(player_cash)
+		cashui.text = "$" + str(player_cash)
 	bet_amount = 0
 	
 func _settle_bet_draw() -> void:

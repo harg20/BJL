@@ -11,7 +11,7 @@ enum ShellType {NONE,BLUE,HERMIT,SODA,JUGGERNAUT,SPIDER,VETERAN,MUTANT}
 @export var shell_type: ShellType
 @export var display_text: String
 @export var texture: Texture2D
-@export var shop_price: int
+@export var shop_price: float
 @export var owned: bool
 
 signal hovered

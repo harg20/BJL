@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://c60w5x2tv1mp1"]
+
+[ext_resource type="PackedScene" uid="uid://c3qsbkem8xxhg" path="res://BOCF_Migration/Scenes/Card.tscn" id="1_wdp7c"]
+[ext_resource type="Script" uid="uid://od81xxbn54ob" path="res://BOCF_Migration/Cards/soda_shell.gd" id="2_2keu8"]
+[ext_resource type="Texture2D" uid="uid://g87icbfytftr" path="res://Assets/Images/bocf_Shell.png" id="3_awfdw"]
+
+[node name="soda_shell" unique_id=892066496 instance=ExtResource("1_wdp7c")]
+script = ExtResource("2_2keu8")
+card_id = 2
+shell_type = 3
+texture = ExtResource("3_awfdw")
+shop_price = 5.0
+
+[node name="wild_preview_hover" parent="." index="3" unique_id=124785768]
+visible = false

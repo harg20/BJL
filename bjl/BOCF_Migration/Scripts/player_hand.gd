@@ -20,6 +20,7 @@ func _ready() -> void:
 		new_card.name = "Card"
 		add_card_to_hand(new_card)
 		new_card.owned = true
+		new_card.get_node("ShopPrice").visible = false
 
 
 func add_card_to_hand(card):

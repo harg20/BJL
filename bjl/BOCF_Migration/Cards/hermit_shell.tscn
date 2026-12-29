@@ -9,7 +9,7 @@ script = ExtResource("2_m184s")
 card_id = 2
 shell_type = 2
 texture = ExtResource("3_byi1i")
-shop_price = 6
+shop_price = 6.0
 
 [node name="CardImage" parent="." index="1" unique_id=1568053159]
 texture = ExtResource("3_byi1i")

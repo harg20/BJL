@@ -17,10 +17,10 @@ config/icon="res://Assets/Images/icon.svg"
 
 [autoload]
 
-EventBus="*uid://djsjkiqdbnnqa"
 BettingManager="*uid://bu0m1oh5ubfh2"
-PlayerInventory="*uid://jisboqst6gpy"
+EventBus="*uid://djsjkiqdbnnqa"
 GameStateManager="*uid://osjtvh48ayds"
+PlayerInventory="*uid://jisboqst6gpy"
 
 [display]
 

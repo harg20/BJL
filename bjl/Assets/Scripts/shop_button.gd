@@ -33,15 +33,23 @@ func add_card_to_shop(card):
 		
 func update_shop_positions():
 	for i in range(player_hand.size()):
-		var new_position = Vector2(calculate_card_position(i), HAND_Y_POSITION)
+		var new_position = calculate_card_position(i)
 		var card = player_hand[i]
 		card.hand_position = new_position
 		animate_card_to_position(card,new_position)
 	
 func calculate_card_position(index):
 	var total_width = (player_hand.size() -1) * CARD_WIDTH
-	var x_offset = -(shop_panel.position.x + index * CARD_WIDTH)
-	return x_offset
+	var x_offset
+	var card_y
+	
+	if index > 3:
+		card_y = HAND_Y_POSITION*2 + CARD_WIDTH
+		x_offset = -((shop_panel.position.x/2) - (index-4) * CARD_WIDTH)
+	else:
+		card_y = HAND_Y_POSITION
+		x_offset = -((shop_panel.position.x/2) - index * CARD_WIDTH)
+	return Vector2(x_offset,card_y)
 	
 func animate_card_to_position(card,new_position):
 	var tween = get_tree().create_tween()

@@ -9,4 +9,4 @@ script = ExtResource("2_2h2eh")
 card_id = 1
 leg_type = 7
 texture = ExtResource("3_2h2eh")
-shop_price = 4
+shop_price = 3.0
