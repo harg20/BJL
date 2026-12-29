@@ -5,7 +5,7 @@ const legs = 1
 const claws = 1
 const atk_added = 1
 const def_added = 4
-const wild_added = 0
+const wild_added = 1
 const wild_added_id = wildcard.wildType.RIPOSTE
 
 func _ready() -> void:

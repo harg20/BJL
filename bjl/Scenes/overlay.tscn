@@ -281,7 +281,7 @@ script = ExtResource("8_y5lgo")
 
 [node name="Panel" type="Panel" parent="ShopButton" unique_id=934036095]
 visible = false
-custom_minimum_size = Vector2(1000, 1000)
+custom_minimum_size = Vector2(1000, 500)
 layout_mode = 1
 anchors_preset = 5
 anchor_left = 0.5
@@ -289,7 +289,7 @@ anchor_right = 0.5
 offset_left = -500.0
 offset_top = 100.0
 offset_right = 500.0
-offset_bottom = 1100.0
+offset_bottom = 750.0
 grow_horizontal = 2
 mouse_filter = 2
 

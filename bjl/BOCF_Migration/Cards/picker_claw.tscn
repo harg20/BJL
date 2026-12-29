@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://b3jls41bplglm"]
+
+[ext_resource type="PackedScene" uid="uid://c3qsbkem8xxhg" path="res://BOCF_Migration/Scenes/Card.tscn" id="1_tjlpv"]
+[ext_resource type="Script" uid="uid://c5ymtx7e8d51c" path="res://BOCF_Migration/Cards/picker_claw.gd" id="2_gpfy6"]
+[ext_resource type="Texture2D" uid="uid://bnhv1v55b38ag" path="res://Assets/Images/bocf_Claw.png" id="3_gpfy6"]
+
+[node name="picker_claw" unique_id=892066496 instance=ExtResource("1_tjlpv")]
+script = ExtResource("2_gpfy6")
+claw_type = 6
+texture = ExtResource("3_gpfy6")
+shop_price = 3.0
+
+[node name="wild_preview_hover" parent="." index="3" unique_id=124785768]
+visible = false

@@ -6,6 +6,7 @@ const HAND_Y_POSITION = 150
 
 var player_hand = []
 var center_screen_x
+var shop_size = 8
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	shop_panel = get_node("Panel")
@@ -15,8 +16,8 @@ func _ready() -> void:
 	center_screen_x = get_viewport().size.x / 2
 	
 	var cards = PlayerInventory.ShopInventory
-	
-	for i in cards.size():
+	cards.shuffle()
+	for i in shop_size:
 		
 		var new_card = cards[i].instantiate()
 		shop_panel.add_child(new_card)

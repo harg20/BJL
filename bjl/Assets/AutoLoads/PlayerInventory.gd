@@ -1,11 +1,18 @@
 extends Node
 
 const CRUSHER_CLAW_CARD_SCENE_PATH = "res://BOCF_Migration/Cards/crusher_claw.tscn"
-const HERMIT_SHELL_CARD_SCENE_PATH = "res://BOCF_Migration/Cards/hermit_shell.tscn"
-const SCUTTLER_LEG_CARD_SCENE_PATH = "res://BOCF_Migration/Cards/scuttler_leg.tscn"
 const PINCHER_CLAW_CARD_SCENE_PATH = "res://BOCF_Migration/Cards/pincher_claw.tscn"
-const JUGGERNAUT_SHELL_CARD_SCENE_PATH = "res://BOCF_Migration/Cards/juggernaut_shell.tscn"
+const GRABBER_CLAW_CARD_SCENE_PATH = "res://BOCF_Migration/Cards/grabber_claw.tscn"
+const GARDNER_CLAW_CARD_SCENE_PATH = "res://BOCF_Migration/Cards/gardner_claw.tscn"
+const FIDDLER_CLAW_CARD_SCENE_PATH = "res://BOCF_Migration/Cards/fiddler_claw.tscn"
+const PICKER_CLAW_CARD_SCENE_PATH = "res://BOCF_Migration/Cards/picker_claw.tscn"
+const PISTOL_CLAW_CARD_SCENE_PATH = "res://BOCF_Migration/Cards/pistol_claw.tscn"
+
+const SCUTTLER_LEG_CARD_SCENE_PATH = "res://BOCF_Migration/Cards/scuttler_leg.tscn"
 const STABBER_LEG_CARD_SCENE_PATH = "res://BOCF_Migration/Cards/stabber_leg.tscn"
+
+const HERMIT_SHELL_CARD_SCENE_PATH = "res://BOCF_Migration/Cards/hermit_shell.tscn"
+const JUGGERNAUT_SHELL_CARD_SCENE_PATH = "res://BOCF_Migration/Cards/juggernaut_shell.tscn"
 const MUTANT_SHELL_CARD_SCENE_PATH = "res://BOCF_Migration/Cards/mutant_shell.tscn"
 const BLUE_SHELL_CARD_SCENE_PATH = "res://BOCF_Migration/Cards/blue_shell.tscn"
 const SPIDER_SHELL_CARD_SCENE_PATH = "res://BOCF_Migration/Cards/spider_shell.tscn"
@@ -15,14 +22,21 @@ const SODA_SHELL_CARD_SCENE_PATH = "res://BOCF_Migration/Cards/soda_shell.tscn"
 
 var PartsInventory = []
 var ShopInventory = []
-var Table_NPC_Inventories: Dictionary [String,Array] = {"Jeff":[],"Jeff2":[],"Fronk":[]}
+var Table_NPC_Inventories: Dictionary [String,Array] = {"Jeff":[],"Larry":[],"Fronk":[]}
 
 var crusher_claw_scene = preload(CRUSHER_CLAW_CARD_SCENE_PATH)
-var hermit_shell_scene = preload(HERMIT_SHELL_CARD_SCENE_PATH)
-var scuttler_leg_scene = preload(SCUTTLER_LEG_CARD_SCENE_PATH)
 var pincher_claw_scene = preload(PINCHER_CLAW_CARD_SCENE_PATH)
-var juggernaut_shell_scene = preload(JUGGERNAUT_SHELL_CARD_SCENE_PATH)
+var fiddler_claw_scene = preload(FIDDLER_CLAW_CARD_SCENE_PATH)
+var pistol_claw_scene = preload(PISTOL_CLAW_CARD_SCENE_PATH)
+var gardner_claw_scene = preload(GARDNER_CLAW_CARD_SCENE_PATH)
+var picker_claw_scene = preload(PICKER_CLAW_CARD_SCENE_PATH)
+var grabber_claw_scene = preload(GRABBER_CLAW_CARD_SCENE_PATH)
+
 var stabber_leg_scene = preload(STABBER_LEG_CARD_SCENE_PATH)
+var scuttler_leg_scene = preload(SCUTTLER_LEG_CARD_SCENE_PATH)
+
+var juggernaut_shell_scene = preload(JUGGERNAUT_SHELL_CARD_SCENE_PATH)
+var hermit_shell_scene = preload(HERMIT_SHELL_CARD_SCENE_PATH)
 var mutant_shell_scene = preload(MUTANT_SHELL_CARD_SCENE_PATH)
 var blue_shell_scene = preload(BLUE_SHELL_CARD_SCENE_PATH)
 var spider_shell_scene = preload(SPIDER_SHELL_CARD_SCENE_PATH)
@@ -32,7 +46,7 @@ var soda_shell_scene = preload(SODA_SHELL_CARD_SCENE_PATH)
 
 
 var Legs = [scuttler_leg_scene,stabber_leg_scene]
-var Claws = [crusher_claw_scene,pincher_claw_scene]
+var Claws = [crusher_claw_scene,pincher_claw_scene,fiddler_claw_scene,pistol_claw_scene,gardner_claw_scene,picker_claw_scene,grabber_claw_scene]
 var Shells = [hermit_shell_scene,juggernaut_shell_scene,mutant_shell_scene,blue_shell_scene,spider_shell_scene,veteran_shell_scene,soda_shell_scene]
 
 
@@ -47,6 +61,12 @@ func _ready() -> void:
 	ShopInventory.append(veteran_shell_scene)
 	ShopInventory.append(soda_shell_scene)
 	
+	ShopInventory.append(fiddler_claw_scene)
+	ShopInventory.append(pistol_claw_scene)
+	ShopInventory.append(gardner_claw_scene)
+	ShopInventory.append(picker_claw_scene)
+	ShopInventory.append(grabber_claw_scene)
+	
 	
 	PartsInventory.append(hermit_shell_scene)
 	PartsInventory.append(scuttler_leg_scene)
@@ -57,7 +77,7 @@ func _ready() -> void:
 	
 	Table_NPC_Inventories["Fronk"] = PartsInventory
 	Table_NPC_Inventories["Jeff"] = [juggernaut_shell_scene,crusher_claw_scene,stabber_leg_scene,stabber_leg_scene,stabber_leg_scene]
-	Table_NPC_Inventories["Jeff2"] = [hermit_shell_scene, crusher_claw_scene,crusher_claw_scene,scuttler_leg_scene]
+	Table_NPC_Inventories["Larry"] = [hermit_shell_scene, crusher_claw_scene,crusher_claw_scene,scuttler_leg_scene]
 	
 func purchase_from_shop(card: Node2D) -> void:
 	var scene_to_add

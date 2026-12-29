@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://to0qw1uptykx"]
+
+[ext_resource type="PackedScene" uid="uid://c3qsbkem8xxhg" path="res://BOCF_Migration/Scenes/Card.tscn" id="1_3mi8i"]
+[ext_resource type="Script" uid="uid://c8mgcvkub28qv" path="res://BOCF_Migration/Cards/fiddler_claw.gd" id="2_iqp6s"]
+[ext_resource type="Texture2D" uid="uid://bnhv1v55b38ag" path="res://Assets/Images/bocf_Claw.png" id="3_tuisc"]
+
+[node name="fiddler_claw" unique_id=892066496 instance=ExtResource("1_3mi8i")]
+script = ExtResource("2_iqp6s")
+claw_type = 3
+texture = ExtResource("3_tuisc")
+shop_price = 4.0
+
+[node name="wild_preview_hover" parent="." index="3" unique_id=124785768]
+visible = false
