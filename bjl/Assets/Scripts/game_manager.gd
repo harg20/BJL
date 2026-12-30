@@ -201,7 +201,10 @@ func _flip_from_deck() -> void:
 		cardflip.begin_flip_opp(opponent_deck[opp_card_to_flip])
 		opp_card_to_flip += 1
 	
-func resolve_card_flip(playercard: Node3D, oppcard: Node3D) -> void:
+func resolve_card_flip(flip: FlipData) -> void:
+	var playercard = flip.player_card
+	var oppcard = flip.opp_card
+	
 	if playercard && oppcard:
 		#var playercard = player_deck[player_card_toflip-1]
 		#var oppcard = opponent_deck[opp_card_to_flip-1]
@@ -237,13 +240,13 @@ func resolve_card_flip(playercard: Node3D, oppcard: Node3D) -> void:
 			cardflip.punch_attack(oppcard,true)
 			
 		if playercard.name.contains("WILD"):
-			EventBus.activate_wildcard.emit(playercard,oppcard,false)
+			EventBus.activate_wildcard.emit(flip,false)
 			if playercard.Wildcardtype != 3 && oppcard.name.contains("ATK"):
 				update_player_hp(-int(oppcard.get_node("CardFace/Label3D").text)) 
 			playercard.Played = true
 			
 		if oppcard.name.contains("WILD"):
-			EventBus.activate_wildcard.emit(playercard,oppcard,true)
+			EventBus.activate_wildcard.emit(flip,true)
 			if oppcard.Wildcardtype != 3 && playercard.name.contains("ATK"):
 				opphealth -= int(playercard.get_node("CardFace/Label3D").text)
 				opp_fighter.get_node("Opp_Fighter/Sprite3D/HP").text = str(opphealth)
@@ -259,14 +262,15 @@ func resolve_card_flip(playercard: Node3D, oppcard: Node3D) -> void:
 		cardflip.punch_attack(oppcard,true)	
 	
 func _cards_flipped(playercard: Node3D, oppcard: Node3D) -> void:
-	resolve_card_flip(playercard, oppcard)
-		
-	# update flip state
-	flips_this_battle += 1
 	var flip := FlipData.new()
+	flip.flip_index = flips_this_battle
 	flip.player_card = playercard
 	flip.opp_card = oppcard
+	resolve_card_flip(flip)
+		
+	# update flip state
 	card_flips.append(flip)
+	flips_this_battle += 1
 	
 	if flips_this_battle == 5 || flips_this_battle >= player_deck.size() && flips_this_battle >= opponent_deck.size():
 		declare_winner()

@@ -17,7 +17,13 @@ func _ready() -> void:
 func get_wildcard(Type:wildcard.wildType):
 	return(wildcardscenes[Type])
 			
-func _activate_wildcard(card: Node3D, OppCard: Node3D,IsNPC: bool) -> void:
+func _activate_wildcard(flip: FlipData, IsNPC: bool) -> void:
+
+	assert(flip.flip_index != FlipData.UNSET_INDEX, "Unset flip index, this breaks wildcards")
+
+	var card = flip.player_card
+	var OppCard = flip.opp_card
+
 	var Type
 	if !IsNPC:
 		Type = card.Wildcardtype
@@ -118,15 +124,16 @@ func _activate_wildcard(card: Node3D, OppCard: Node3D,IsNPC: bool) -> void:
 			
 		# replay the last card flip
 		wildType.DOUBLE_DOWN:
+			var index := flip.flip_index
 			# there must have been at least 1 card flip prior to this...
-			if GameManager.flips_this_battle > 0:
-				var last_flip_index = GameManager.flips_this_battle - 1
-				var last_flip = GameManager.card_flips[last_flip_index]
-				GameManager.resolve_card_flip(last_flip.player_card, last_flip.opp_card)
+			if index > 0:
+				var prev_flip_index = index - 1
+				var prev_flip = GameManager.card_flips[prev_flip_index]
+				GameManager.resolve_card_flip(prev_flip)
 
 				# animation feedback
-				GameManager.cardflip.punch_scale(last_flip.player_card)
-				GameManager.cardflip.punch_scale(last_flip.opp_card)
+				GameManager.cardflip.punch_scale(prev_flip.player_card)
+				GameManager.cardflip.punch_scale(prev_flip.opp_card)
 	
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
