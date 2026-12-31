@@ -1,12 +1,12 @@
 class_name SodaShell extends Card
 
-const hp_added = 6
-const legs = 3
+const hp_added = 7
+const legs = 1
 const claws = 1
-const atk_added = 1
-const def_added = 2
-const wild_added = 0
-const wild_added_id = wildcard.wildType.RIPOSTE
+const atk_added = 0
+const def_added = 0
+const wild_added = 1
+const wild_added_id = wildcard.wildType.BEEF
 
 func _ready() -> void:
 	if wild_added > 0:

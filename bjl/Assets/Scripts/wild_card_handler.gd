@@ -95,6 +95,17 @@ func _activate_wildcard(flip: FlipData, IsNPC: bool) -> void:
 						target_deck[i].set_impact_label(str(impact)) # update UI
 			
 		wildcard.wildType.BEEF:
+			var new_hp = 20
+			if IsNPC:
+				for cards in GameManager.opponent_deck:
+						new_hp -= 7
+				if new_hp > 0:
+					GameManager.opp_fighter.get_node("Opp_Fighter/Sprite3D/HP").text = str(GameManager.opp_health + new_hp)
+			if !IsNPC:
+				for cards in GameManager.player_deck:
+					new_hp -= 7
+				if new_hp > 0:
+					GameManager.update_player_hp(new_hp)
 			pass
 		wildcard.wildType.OOPS:
 			pass
