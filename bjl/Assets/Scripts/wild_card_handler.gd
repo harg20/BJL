@@ -42,39 +42,39 @@ func _activate_wildcard(flip: FlipData, IsNPC: bool) -> void:
 
 			var limbtocut
 			var limbs_minus_shell = target_limbs.filter(func(card): return card.card_id != 2)
-			print_debug(target_limbs)
 			
-			limbtocut = limbs_minus_shell.pick_random()
-			print_debug(limbs_minus_shell)
-			print_debug(limbtocut)
-			
-			var cards_to_discard = limbtocut.atk_added
-			var discarded = 0
-			for i in range(target_deck.size()-1,-1,-1):
-				if target_deck[i].Effect == Card.Effect.ATTACK && !target_deck[i].Played && discarded < cards_to_discard:
-					print_debug("discarding: " + str(target_deck[i]))
-					target_deck[i].queue_free()
-					target_deck.remove_at(i)
-					discarded += 1
-					
-			cards_to_discard = limbtocut.def_added
-			discarded = 0
-			for i in range(target_deck.size()-1,-1,-1):
-				if target_deck[i].Effect == Card.Effect.DEFEND && !target_deck[i].Played && discarded < cards_to_discard:
-					print_debug("discarding: " + str(target_deck[i]))
-					target_deck[i].queue_free()
-					target_deck.remove_at(i)
-					discarded += 1
-						
-			cards_to_discard = limbtocut.wild_added
-			discarded = 0
-			if  limbtocut.wild_added > 0:
+			if limbs_minus_shell.size() > 0:
+				limbtocut = limbs_minus_shell.pick_random()
+				print_debug(limbs_minus_shell)
+				print_debug(limbtocut)
+				
+				var cards_to_discard = limbtocut.atk_added
+				var discarded = 0
 				for i in range(target_deck.size()-1,-1,-1):
-					if target_deck[i].Effect == Card.Effect.WILD && target_deck[i].Wildcardtype == limbtocut.wild_added_id && !target_deck[i].Played && discarded < cards_to_discard:
+					if target_deck[i].Effect == Card.Effect.ATTACK && !target_deck[i].Played && discarded < cards_to_discard:
 						print_debug("discarding: " + str(target_deck[i]))
-						target_deck[i].queue_free()					
+						target_deck[i].queue_free()
 						target_deck.remove_at(i)
-						discarded += 1		
+						discarded += 1
+						
+				cards_to_discard = limbtocut.def_added
+				discarded = 0
+				for i in range(target_deck.size()-1,-1,-1):
+					if target_deck[i].Effect == Card.Effect.DEFEND && !target_deck[i].Played && discarded < cards_to_discard:
+						print_debug("discarding: " + str(target_deck[i]))
+						target_deck[i].queue_free()
+						target_deck.remove_at(i)
+						discarded += 1
+							
+				cards_to_discard = limbtocut.wild_added
+				discarded = 0
+				if  limbtocut.wild_added > 0:
+					for i in range(target_deck.size()-1,-1,-1):
+						if target_deck[i].Effect == Card.Effect.WILD && target_deck[i].Wildcardtype == limbtocut.wild_added_id && !target_deck[i].Played && discarded < cards_to_discard:
+							print_debug("discarding: " + str(target_deck[i]))
+							target_deck[i].queue_free()					
+							target_deck.remove_at(i)
+							discarded += 1		
 					
 		# +1 impact on all atk/def cards after this
 		wildcard.wildType.SAUCE:
