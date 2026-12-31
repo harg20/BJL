@@ -92,7 +92,7 @@ func _activate_wildcard(flip: FlipData, IsNPC: bool) -> void:
 						impact = impact + 1
 						target_deck[i].Impact = impact
 						# print_debug(impact)
-						target_deck[i].get_node("CardFace/Label3D").text = str(impact) # update UI
+						target_deck[i].set_impact_label(str(impact)) # update UI
 			
 		wildcard.wildType.BEEF:
 			pass
@@ -109,11 +109,11 @@ func _activate_wildcard(flip: FlipData, IsNPC: bool) -> void:
 			if !IsNPC:
 				
 				card.Impact = GameManager.playerhealth - GameManager.currentHP
-				card.get_node("CardFace/Label3D").text = "RIP:" + str(card.Impact)
+				card.set_impact_label("RIP:" + str(card.Impact))
 				other_card = OppCard
 			if IsNPC:
 				OppCard.Impact = GameManager.playerhealth - GameManager.currentHP
-				OppCard.get_node("CardFace/Label3D").text = "RIP:" + str(OppCard.Impact)
+				card.set_impact_label("RIP:" + str(OppCard.Impact))
 				other_card = Card
 			
 			if OppCard.Effect == Card.Effect.DEFEND:

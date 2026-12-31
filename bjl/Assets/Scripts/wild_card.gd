@@ -7,4 +7,9 @@ enum wildType {SEVER,SAUCE,BEEF,OOPS,SNOWBALL,RIPOSTE,DOUBLE_DOWN}
 @export var Impact: int
 @export var DescriptionText: String
 @export var Effect: Card.Effect = Card.Effect.WILD
-# Called when the node enters the scene tree for the first time.
+
+
+
+# text helper functions
+func set_impact_label(text: String) -> void:
+	get_node("CardFace/Label3D").text = text # TODO(chris): cache

@@ -109,7 +109,7 @@ func generate_player_deck() -> void:
 		possibleimpact.remove_at(impactval)
 		card.Effect = Card.Effect.ATTACK
 		card.Impact = cardimpact
-		card.get_node("CardFace/Label3D").text = str(cardimpact)
+		card.set_impact_label(str(cardimpact))
 		player_deck.append(card)
 		
 	for i in int(overlay.get_node("DEF").text):
@@ -121,7 +121,7 @@ func generate_player_deck() -> void:
 		card.Effect = Card.Effect.DEFEND
 		card.Impact = cardimpact
 		possibleimpact.remove_at(impactval)
-		card.get_node("CardFace/Label3D").text = str(cardimpact)
+		card.set_impact_label(str(cardimpact))
 		player_deck.append(card)
 		
 	for i in crab_limbs.size():
@@ -167,7 +167,7 @@ func generate_opponent_deck(oppname:String) -> void:
 		var cardimpact = randi_range(1,6)
 		card.Effect = Card.Effect.ATTACK
 		card.Impact = cardimpact
-		card.get_node("CardFace/Label3D").text = str(cardimpact)
+		card.set_impact_label(str(cardimpact))
 		opponent_deck.append(card)
 		
 	for i in opp_def:
@@ -177,7 +177,7 @@ func generate_opponent_deck(oppname:String) -> void:
 		var cardimpact = randi_range(1,6)
 		card.Effect = Card.Effect.DEFEND
 		card.Impact = cardimpact
-		card.get_node("CardFace/Label3D").text = str(cardimpact)
+		card.set_impact_label(str(cardimpact))
 		opponent_deck.append(card)
 		
 	for i in opp_wild.size()-1:
