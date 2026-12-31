@@ -107,6 +107,8 @@ func generate_player_deck() -> void:
 		var impactval = randi_range(0,possibleimpact.size()-1)
 		var cardimpact = possibleimpact[impactval]
 		possibleimpact.remove_at(impactval)
+		card.Effect = Card.Effect.ATTACK
+		card.Impact = cardimpact
 		card.get_node("CardFace/Label3D").text = str(cardimpact)
 		player_deck.append(card)
 		
@@ -116,6 +118,8 @@ func generate_player_deck() -> void:
 		card.name = str("DEF" + str(i))
 		var impactval = randi_range(0,possibleimpact.size()-1)
 		var cardimpact = possibleimpact[impactval]
+		card.Effect = Card.Effect.DEFEND
+		card.Impact = cardimpact
 		possibleimpact.remove_at(impactval)
 		card.get_node("CardFace/Label3D").text = str(cardimpact)
 		player_deck.append(card)
@@ -125,9 +129,11 @@ func generate_player_deck() -> void:
 			var card = get_node("WildCardHandler").get_wildcard(crab_limbs[i].wild_added_id).instantiate()
 			add_child(card)
 			card.name = str("WILD" + str(i))
+			card.Effect = Card.Effect.WILD
 			player_deck.append(card)
 		
 	for i in player_deck.size():
+		assert(player_deck[i].Effect != Card.Effect.NONE)
 		player_deck[i].global_position = deck_origin.global_position
 		
 	currentHP = playerhealth
@@ -159,6 +165,8 @@ func generate_opponent_deck(oppname:String) -> void:
 		add_child(card)
 		card.name = str("O_ATK" + str(i))
 		var cardimpact = randi_range(1,6)
+		card.Effect = Card.Effect.ATTACK
+		card.Impact = cardimpact
 		card.get_node("CardFace/Label3D").text = str(cardimpact)
 		opponent_deck.append(card)
 		
@@ -167,6 +175,8 @@ func generate_opponent_deck(oppname:String) -> void:
 		add_child(card)
 		card.name = str("O_DEF" + str(i))
 		var cardimpact = randi_range(1,6)
+		card.Effect = Card.Effect.DEFEND
+		card.Impact = cardimpact
 		card.get_node("CardFace/Label3D").text = str(cardimpact)
 		opponent_deck.append(card)
 		
@@ -175,10 +185,13 @@ func generate_opponent_deck(oppname:String) -> void:
 		add_child(card)
 		card.name = str("O_WILD" + str(i))
 		var cardimpact = randi_range(1,6)
+		card.Effect = Card.Effect.WILD
+		card.Impact = cardimpact
 		#card.get_node("CardFace/Label3D").text = str(cardimpact)
 		opponent_deck.append(card)
 		
 	for i in opponent_deck.size():
+		assert(opponent_deck[i].Effect != Card.Effect.NONE)
 		opponent_deck[i].global_position = opp_deck_origin.global_position
 		
 	opponent_deck.shuffle()
@@ -209,56 +222,56 @@ func resolve_card_flip(flip: FlipData) -> void:
 		#var playercard = player_deck[player_card_toflip-1]
 		#var oppcard = opponent_deck[opp_card_to_flip-1]
 	
-		if playercard.name.contains("ATK") && oppcard.name.contains("DEF"):
-			var resolve = int(playercard.get_node("CardFace/Label3D").text) - int(oppcard.get_node("CardFace/Label3D").text)
+		if playercard.Effect == Card.Effect.ATTACK && oppcard.Effect == Card.Effect.DEFEND:
+			var resolve = playercard.Impact - oppcard.Impact
 			if resolve > 0: 
 				opphealth -= resolve
 				opp_fighter.get_node("Opp_Fighter/Sprite3D/HP").text = str(opphealth)
 			cardflip.punch_attack(playercard,false)
 				
 			
-		if playercard.name.contains("DEF") && oppcard.name.contains("DEF"):
-			var resolve = int(playercard.get_node("CardFace/Label3D").text) - int(oppcard.get_node("CardFace/Label3D").text)
+		if playercard.Effect == Card.Effect.DEFEND && oppcard.Effect == Card.Effect.DEFEND:
+			var resolve = playercard.Impact - oppcard.Impact
 			if resolve < 0: 
 				opphealth += abs(resolve)
 				opp_fighter.get_node("Opp_Fighter/Sprite3D/HP").text = str(opphealth)
 			if resolve > 0:
 				update_player_hp(resolve)
 			
-		if playercard.name.contains("DEF") && oppcard.name.contains("ATK"):
-			var resolve = int(playercard.get_node("CardFace/Label3D").text) - int(oppcard.get_node("CardFace/Label3D").text)
+		if playercard.Effect == Card.Effect.DEFEND && oppcard.Effect == Card.Effect.ATTACK:
+			var resolve = playercard.Impact - oppcard.Impact
 			if resolve < 0:
 				update_player_hp(resolve)
 			cardflip.punch_attack(oppcard,true)
 			
 			
-		if playercard.name.contains("ATK") && oppcard.name.contains("ATK"):
-			update_player_hp(-int(oppcard.get_node("CardFace/Label3D").text))
-			opphealth -= int(playercard.get_node("CardFace/Label3D").text)
+		if playercard.Effect == Card.Effect.ATTACK && oppcard.Effect == Card.Effect.ATTACK:
+			update_player_hp(-oppcard.Impact)
+			opphealth -= playercard.Impact
 			opp_fighter.get_node("Opp_Fighter/Sprite3D/HP").text = str(opphealth)
 			cardflip.punch_attack(playercard,false)
 			cardflip.punch_attack(oppcard,true)
 			
-		if playercard.name.contains("WILD"):
+		if playercard.Effect == Card.Effect.WILD:
 			EventBus.activate_wildcard.emit(flip,false)
-			if playercard.Wildcardtype != 3 && oppcard.name.contains("ATK"):
-				update_player_hp(-int(oppcard.get_node("CardFace/Label3D").text)) 
+			if playercard.Wildcardtype != 3 && oppcard.Effect == Card.Effect.ATTACK:
+				update_player_hp(-oppcard.Impact)
 			playercard.Played = true
 			
-		if oppcard.name.contains("WILD"):
+		if oppcard.Effect == Card.Effect.WILD:
 			EventBus.activate_wildcard.emit(flip,true)
-			if oppcard.Wildcardtype != 3 && playercard.name.contains("ATK"):
-				opphealth -= int(playercard.get_node("CardFace/Label3D").text)
+			if oppcard.Wildcardtype != 3 && playercard.Effect == Card.Effect.ATTACK:
+				opphealth -= playercard.Impact
 				opp_fighter.get_node("Opp_Fighter/Sprite3D/HP").text = str(opphealth)
 			oppcard.Played = true
 		
-	if playercard && playercard.name.contains("ATK") && oppcard == null:
-		opphealth -= int(playercard.get_node("CardFace/Label3D").text)
+	if playercard && playercard.Effect == Card.Effect.ATTACK && oppcard == null:
+		opphealth -= playercard.Impact
 		opp_fighter.get_node("Opp_Fighter/Sprite3D/HP").text = str(opphealth)
 		cardflip.punch_attack(playercard,false)
 		
-	if oppcard && oppcard.name.contains("ATK") && playercard == null:
-		update_player_hp(-int(oppcard.get_node("CardFace/Label3D").text))	
+	if oppcard && oppcard.Effect == Card.Effect.ATTACK && playercard == null:
+		update_player_hp(-oppcard.Impact)
 		cardflip.punch_attack(oppcard,true)	
 	
 func _cards_flipped(playercard: Node3D, oppcard: Node3D) -> void:

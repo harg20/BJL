@@ -51,7 +51,7 @@ func _activate_wildcard(flip: FlipData, IsNPC: bool) -> void:
 			var cards_to_discard = limbtocut.atk_added
 			var discarded = 0
 			for i in range(target_deck.size()-1,-1,-1):
-				if target_deck[i].name.contains("ATK")&& !target_deck[i].Played && discarded < cards_to_discard:
+				if target_deck[i].Effect == Card.Effect.ATTACK && !target_deck[i].Played && discarded < cards_to_discard:
 					print_debug("discarding: " + str(target_deck[i]))
 					target_deck[i].queue_free()
 					target_deck.remove_at(i)
@@ -60,7 +60,7 @@ func _activate_wildcard(flip: FlipData, IsNPC: bool) -> void:
 			cards_to_discard = limbtocut.def_added
 			discarded = 0
 			for i in range(target_deck.size()-1,-1,-1):
-				if target_deck[i].name.contains("DEF")&& !target_deck[i].Played && discarded < cards_to_discard:
+				if target_deck[i].Effect == Card.Effect.DEFEND && !target_deck[i].Played && discarded < cards_to_discard:
 					print_debug("discarding: " + str(target_deck[i]))
 					target_deck[i].queue_free()
 					target_deck.remove_at(i)
@@ -70,12 +70,13 @@ func _activate_wildcard(flip: FlipData, IsNPC: bool) -> void:
 			discarded = 0
 			if  limbtocut.wild_added > 0:
 				for i in range(target_deck.size()-1,-1,-1):
-					if target_deck[i].name.contains("WILD") && target_deck[i].Wildcardtype == limbtocut.wild_added_id && !target_deck[i].Played && discarded < cards_to_discard:
+					if target_deck[i].Effect == Card.Effect.WILD && target_deck[i].Wildcardtype == limbtocut.wild_added_id && !target_deck[i].Played && discarded < cards_to_discard:
 						print_debug("discarding: " + str(target_deck[i]))
 						target_deck[i].queue_free()					
 						target_deck.remove_at(i)
 						discarded += 1		
 					
+		# +1 impact on all atk/def cards after this
 		wildcard.wildType.SAUCE:
 			if IsNPC:
 				target_limbs = GameManager.opp_limbs
@@ -86,18 +87,22 @@ func _activate_wildcard(flip: FlipData, IsNPC: bool) -> void:
 			
 			for i in target_deck.size():
 				if !target_deck[i].Played:
-					if target_deck[i].name.contains("ATK") || target_deck[i].name.contains("DEF"):
-						var impact = target_deck[i].get_node("CardFace/Label3D").text
-						impact = int(impact) + 1
-						print_debug(impact)
-						target_deck[i].get_node("CardFace/Label3D").text = str(impact)
+					if target_deck[i].Effect == Card.Effect.ATTACK || target_deck[i].Effect == Card.Effect.DEFEND:
+						var impact = target_deck[i].Impact
+						impact = impact + 1
+						target_deck[i].Impact = impact
+						# print_debug(impact)
+						target_deck[i].get_node("CardFace/Label3D").text = str(impact) # update UI
 			
 		wildcard.wildType.BEEF:
 			pass
 		wildcard.wildType.OOPS:
 			pass
+
+		# each consecutive defend gains +2 impact
 		wildcard.wildType.SNOWBALL:
 			pass
+
 		wildcard.wildType.RIPOSTE:
 			var other_card
 			
@@ -111,13 +116,13 @@ func _activate_wildcard(flip: FlipData, IsNPC: bool) -> void:
 				OppCard.get_node("CardFace/Label3D").text = "RIP:" + str(OppCard.Impact)
 				other_card = Card
 			
-			if OppCard.name.contains("DEF"):
-				var resolve = card.Impact - int(OppCard.get_node("CardFace/Label3D").text)
+			if OppCard.Effect == Card.Effect.DEFEND:
+				var resolve = card.Impact - OppCard.Impact
 				if resolve > 0: 
 					GameManager.opphealth -= resolve
 					GameManager.opp_fighter.get_node("Opp_Fighter/Sprite3D/HP").text = str(GameManager.opphealth)
 					
-			if OppCard.name.contains("ATK"):
+			if OppCard.Effect == Card.Effect.ATTACK:
 				GameManager.opphealth -= int(card.Impact)
 				GameManager.opp_fighter.get_node("Opp_Fighter/Sprite3D/HP").text = str(GameManager.opphealth)
 			
