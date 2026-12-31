@@ -4,6 +4,7 @@
 [ext_resource type="Script" uid="uid://djk3fus2jmdir" path="res://Assets/Scripts/readybutton.gd" id="1_mvb6l"]
 [ext_resource type="Script" uid="uid://bfn5uvpx2p3rd" path="res://Assets/Scripts/overlay.gd" id="1_wvihi"]
 [ext_resource type="Script" uid="uid://dx2r0av5lr0d3" path="res://Assets/Scripts/flip_button.gd" id="2_267j7"]
+[ext_resource type="Texture2D" uid="uid://c2nebnx3fr7hp" path="res://Assets/Images/Screenshot 2026-12-16 at 2.16.18 PM.png" id="3_4wx50"]
 [ext_resource type="Script" uid="uid://cy8mgia8tb2ur" path="res://Assets/Scripts/bet_button.gd" id="3_5lowh"]
 [ext_resource type="Script" uid="uid://boxn5ua23bjjb" path="res://Assets/Scripts/done_button.gd" id="4_512xe"]
 [ext_resource type="Script" uid="uid://dxyaq7j8o82oc" path="res://Assets/Scripts/pick_opp.gd" id="7_mh5fl"]
@@ -42,6 +43,8 @@ text = "bebobo"
 fit_content = true
 
 [node name="WinnerText" type="RichTextLabel" parent="." unique_id=649340844]
+z_index = 1
+custom_minimum_size = Vector2(200, 200)
 layout_mode = 1
 anchors_preset = 8
 anchor_left = 0.5
@@ -57,6 +60,12 @@ grow_vertical = 2
 bbcode_enabled = true
 text = "bebobo"
 fit_content = true
+
+[node name="Sprite2D" type="Sprite2D" parent="WinnerText" unique_id=1080961725]
+visibility_layer = 2
+z_as_relative = false
+position = Vector2(94, 102)
+texture = ExtResource("3_4wx50")
 
 [node name="CashCounter" type="RichTextLabel" parent="." unique_id=1192539599]
 layout_mode = 1
@@ -162,7 +171,7 @@ grow_vertical = 2
 text = "0"
 
 [node name="FlipButton" type="Button" parent="." unique_id=1004016864]
-visible = false
+custom_minimum_size = Vector2(100, 100)
 layout_mode = 1
 anchors_preset = 7
 anchor_left = 0.5

@@ -11,6 +11,7 @@ func _ready() -> void:
 	EventBus.game_state_shop.connect(_shop_ui)
 	
 	
+	
 func _table_ui() -> void:
 	var buttons = get_node("PickOpp").get_children()
 	for button in buttons:
@@ -42,6 +43,7 @@ func _combat_ui() -> void:
 	get_node("FlipButton").visible = true
 	get_node("Opponent_Deck_Info").visible = false
 	get_node("ShopButton").visible = false
+	get_node("Button").visible = false
 	
 func _spectate_ui() -> void:
 	pass

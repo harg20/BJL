@@ -10,6 +10,11 @@ const PISTOL_CLAW_CARD_SCENE_PATH = "res://BOCF_Migration/Cards/pistol_claw.tscn
 
 const SCUTTLER_LEG_CARD_SCENE_PATH = "res://BOCF_Migration/Cards/scuttler_leg.tscn"
 const STABBER_LEG_CARD_SCENE_PATH = "res://BOCF_Migration/Cards/stabber_leg.tscn"
+const PRYER_LEG_CARD_SCENE_PATH = "res://BOCF_Migration/Cards/pryer_leg.tscn"
+const SHAMBLER_LEG_CARD_SCENE_PATH = "res://BOCF_Migration/Cards/shambler_leg.tscn"
+const STOMPER_LEG_CARD_SCENE_PATH = "res://BOCF_Migration/Cards/stomper_leg.tscn"
+const SWIMMER_LEG_CARD_SCENE_PATH = "res://BOCF_Migration/Cards/swimmer_leg.tscn"
+const EXCAVATOR_LEG_CARD_SCENE_PATH = "res://BOCF_Migration/Cards/excavator_leg.tscn"
 
 const HERMIT_SHELL_CARD_SCENE_PATH = "res://BOCF_Migration/Cards/hermit_shell.tscn"
 const JUGGERNAUT_SHELL_CARD_SCENE_PATH = "res://BOCF_Migration/Cards/juggernaut_shell.tscn"
@@ -34,6 +39,11 @@ var grabber_claw_scene = preload(GRABBER_CLAW_CARD_SCENE_PATH)
 
 var stabber_leg_scene = preload(STABBER_LEG_CARD_SCENE_PATH)
 var scuttler_leg_scene = preload(SCUTTLER_LEG_CARD_SCENE_PATH)
+var pryer_leg_scene = preload(PRYER_LEG_CARD_SCENE_PATH)
+var shambler_leg_scene = preload(SHAMBLER_LEG_CARD_SCENE_PATH)
+var stomper_leg_scene = preload(STOMPER_LEG_CARD_SCENE_PATH)
+var excavator_leg_scene = preload(EXCAVATOR_LEG_CARD_SCENE_PATH)
+var swimmer_leg_scene = preload(SWIMMER_LEG_CARD_SCENE_PATH)
 
 var juggernaut_shell_scene = preload(JUGGERNAUT_SHELL_CARD_SCENE_PATH)
 var hermit_shell_scene = preload(HERMIT_SHELL_CARD_SCENE_PATH)
@@ -52,9 +62,16 @@ var Shells = [hermit_shell_scene,juggernaut_shell_scene,mutant_shell_scene,blue_
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
+	
 	ShopInventory.append(stabber_leg_scene)
-	ShopInventory.append(crusher_claw_scene)
 	ShopInventory.append(scuttler_leg_scene)
+	ShopInventory.append(pryer_leg_scene)
+	ShopInventory.append(shambler_leg_scene)
+	ShopInventory.append(stomper_leg_scene)
+	ShopInventory.append(excavator_leg_scene)
+	ShopInventory.append(swimmer_leg_scene)
+	
+	
 	ShopInventory.append(mutant_shell_scene)
 	ShopInventory.append(blue_shell_scene)
 	ShopInventory.append(spider_shell_scene)
@@ -66,6 +83,7 @@ func _ready() -> void:
 	ShopInventory.append(gardner_claw_scene)
 	ShopInventory.append(picker_claw_scene)
 	ShopInventory.append(grabber_claw_scene)
+	ShopInventory.append(crusher_claw_scene)
 	
 	
 	PartsInventory.append(hermit_shell_scene)

@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://l2x47dsnttxr"]
+
+[ext_resource type="PackedScene" uid="uid://c3qsbkem8xxhg" path="res://BOCF_Migration/Scenes/Card.tscn" id="1_ysa0a"]
+[ext_resource type="Script" uid="uid://b3m43gvon1204" path="res://BOCF_Migration/Cards/excavator_leg.gd" id="2_fdx0q"]
+[ext_resource type="Texture2D" uid="uid://bb7rapnsxpw3r" path="res://Assets/Images/bocf_Leg.png" id="3_fdx0q"]
+
+[node name="excavator_leg" unique_id=892066496 instance=ExtResource("1_ysa0a")]
+script = ExtResource("2_fdx0q")
+card_id = 1
+leg_type = 4
+texture = ExtResource("3_fdx0q")
+shop_price = 4.0

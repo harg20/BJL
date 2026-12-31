@@ -290,6 +290,7 @@ func _cards_flipped(playercard: Node3D, oppcard: Node3D) -> void:
 		
 func declare_winner() -> void:
 	
+	overlay.get_node("FlipButton").visible = false
 	
 	if currentHP > opphealth:
 		print_debug("Player_Wins!")
