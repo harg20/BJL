@@ -10,6 +10,7 @@ claw_type = 1
 display_text = "crunch!"
 texture = ExtResource("3_y1174")
 shop_price = 5.0
+card_name = "Crusher"
 
 [node name="Control" parent="." index="2" unique_id=1908240032]
 offset_left = 0.0
@@ -29,6 +30,12 @@ offset_top = -0.9419937
 offset_right = 166.30301
 offset_bottom = 80.058014
 fit_content = true
+
+[node name="Name" parent="Control" index="1" unique_id=931855236]
+offset_left = -104.5
+offset_top = -154.0
+offset_right = -57.5
+offset_bottom = -131.0
 
 [node name="wild_preview_hover" parent="." index="3" unique_id=124785768]
 visible = false

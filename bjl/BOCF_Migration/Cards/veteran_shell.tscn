@@ -10,6 +10,7 @@ card_id = 2
 shell_type = 6
 texture = ExtResource("3_ssudq")
 shop_price = 4.0
+card_name = "Veteran"
 
 [node name="wild_preview_hover" parent="." index="3" unique_id=124785768]
 visible = false

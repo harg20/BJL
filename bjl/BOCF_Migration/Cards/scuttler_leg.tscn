@@ -11,6 +11,7 @@ leg_type = 1
 display_text = "scuttlin"
 texture = ExtResource("3_jiulk")
 shop_price = 3.0
+card_name = "Scuttler"
 
 [node name="CardImage" parent="." index="1" unique_id=1568053159]
 texture = ExtResource("3_jiulk")

@@ -9,6 +9,7 @@ script = ExtResource("2_gpfy6")
 claw_type = 6
 texture = ExtResource("3_gpfy6")
 shop_price = 3.0
+card_name = "Picker"
 
 [node name="wild_preview_hover" parent="." index="3" unique_id=124785768]
 visible = false

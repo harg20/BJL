@@ -14,6 +14,7 @@ enum ShellType {NONE,BLUE,HERMIT,SODA,JUGGERNAUT,SPIDER,VETERAN,MUTANT}
 @export var texture: Texture2D
 @export var shop_price: float
 @export var owned: bool
+@export var card_name: String
 
 signal hovered
 signal hovered_off

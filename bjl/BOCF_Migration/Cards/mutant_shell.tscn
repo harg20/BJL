@@ -10,6 +10,7 @@ card_id = 2
 shell_type = 7
 texture = ExtResource("3_rcxv0")
 shop_price = 6.0
+card_name = "Mutant"
 
 [node name="wild_preview_hover" parent="." index="3" unique_id=124785768]
 visible = false

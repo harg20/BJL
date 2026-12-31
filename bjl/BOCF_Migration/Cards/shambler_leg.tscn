@@ -10,6 +10,7 @@ card_id = 1
 leg_type = 2
 texture = ExtResource("3_ep542")
 shop_price = 3.0
+card_name = "Shambler"
 
 [node name="wild_preview_hover" parent="." index="3" unique_id=124785768]
 visible = false

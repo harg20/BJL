@@ -8,6 +8,8 @@ const def_added = 1
 const wild_added = 0
 
 func _ready() -> void:
+	var name = find_child("Name",true,false)
+	name.text = card_name
 	if wild_added > 0:
 		find_child("wild_preview_hover").visible = true
 		

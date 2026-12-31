@@ -9,6 +9,7 @@ script = ExtResource("2_iqp6s")
 claw_type = 3
 texture = ExtResource("3_tuisc")
 shop_price = 4.0
+card_name = "Fiddler"
 
 [node name="wild_preview_hover" parent="." index="3" unique_id=124785768]
 visible = false

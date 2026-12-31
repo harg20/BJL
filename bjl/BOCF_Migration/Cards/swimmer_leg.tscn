@@ -10,3 +10,4 @@ card_id = 1
 leg_type = 5
 texture = ExtResource("3_pbf5q")
 shop_price = 3.0
+card_name = "Swimmer"

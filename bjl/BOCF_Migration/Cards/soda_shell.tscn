@@ -10,6 +10,7 @@ card_id = 2
 shell_type = 3
 texture = ExtResource("3_awfdw")
 shop_price = 5.0
+card_name = "Soda"
 
 [node name="wild_preview_hover" parent="." index="3" unique_id=124785768]
 visible = false
