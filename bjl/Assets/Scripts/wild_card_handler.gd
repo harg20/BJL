@@ -1,8 +1,7 @@
 extends Node3D
 @export var wildcardscenes: Array[PackedScene] = []
-enum wildType {SEVER,SAUCE,BEEF,OOPS,SNOWBALL,RIPOSTE, DOUBLE_DOWN}
 #HOW TO add a wildcard:
-#1. Add it to the WildType enum
+#1. Add it to the WildType enum (see wild_card.gd)
 #2. Create an inherited scene of the wild_card.tscn with the name wild_card_(wildType).tscn
 #3. In the scene, define its description text and set its wildType
 #4. In this script, in the _activate_wildcard function, define what should happen when that card is played
@@ -33,7 +32,7 @@ func _activate_wildcard(flip: FlipData, IsNPC: bool) -> void:
 	var target_deck
 		
 	match Type:
-		wildType.SEVER:
+		wildcard.wildType.SEVER:
 			if !IsNPC:
 				target_limbs = GameManager.opp_limbs
 				target_deck = GameManager.opponent_deck
@@ -77,7 +76,7 @@ func _activate_wildcard(flip: FlipData, IsNPC: bool) -> void:
 						target_deck.remove_at(i)
 						discarded += 1		
 					
-		wildType.SAUCE:
+		wildcard.wildType.SAUCE:
 			if IsNPC:
 				target_limbs = GameManager.opp_limbs
 				target_deck = GameManager.opponent_deck
@@ -93,13 +92,13 @@ func _activate_wildcard(flip: FlipData, IsNPC: bool) -> void:
 						print_debug(impact)
 						target_deck[i].get_node("CardFace/Label3D").text = str(impact)
 			
-		wildType.BEEF:
+		wildcard.wildType.BEEF:
 			pass
-		wildType.OOPS:
+		wildcard.wildType.OOPS:
 			pass
-		wildType.SNOWBALL:
+		wildcard.wildType.SNOWBALL:
 			pass
-		wildType.RIPOSTE:
+		wildcard.wildType.RIPOSTE:
 			var other_card
 			
 			if !IsNPC:
@@ -123,7 +122,7 @@ func _activate_wildcard(flip: FlipData, IsNPC: bool) -> void:
 				GameManager.opp_fighter.get_node("Opp_Fighter/Sprite3D/HP").text = str(GameManager.opphealth)
 			
 		# replay the last card flip
-		wildType.DOUBLE_DOWN:
+		wildcard.wildType.DOUBLE_DOWN:
 			var index := flip.flip_index
 			# there must have been at least 1 card flip prior to this...
 			if index > 0:
