@@ -1,0 +1,76 @@
+[Game States]
+
+Table
+- this is where you pick an opponent, can access Shop, Build, FreeRoam, or Spectate from this state
+
+Build
+- this is where you build the crab, you can access Combat from this state
+
+Combat
+- the fight happens here, return to the Table state from here
+
+Spectate
+- an alternate route from the table state that is not implemented yet. Lets the player sit out of battling and watch 2 npcs fight. You can still bet on the npc fight
+
+FreeRoam
+- stand up from the table and walk around the boat a la enscryption. find parts, talk to people, go to the beach. Can be accessed from the Table state
+
+Shop
+- buy stuff, can be accessed by the table state
+
+
+----
+
+
+[Wildcards]
+
+Sauce
+ 1 impact on all cards played after this one
+
+Pinching sauce
+ 2 impact on all atk cards played after this
+
+Shell sauce
+ 2 impact on all def cards played after this
+
+Beef
+ 20 hp, -7 hp for each card in your deck
+
+Adaptive shell
+Is atk if opponent card is def, and vice versa, take 1 damage against opponent wild
+
+Riposte
+Deal damage = damage you blocked this fight
+
+Leg Sever
+Cut off an opponent leg, remove all associated cards from their deck
+
+Claw sever
+Cut off an opponent claw, remove all associated cards from their deck
+
+Harden
+Block damage equal to damage taken this fight
+
+Oops
+Eat your own leg, heal = it’s hp added, discard related cards from your deck
+
+Convergent evolution
+Add a copy of whatever your opponent played this round to your deck
+
+Reckless offense
+Discard all def cards,  1 impact on atk cards for each def discarded
+
+Big pinch
+Deal damage = total impact remaining in your deck, discard all remaining cards
+
+Snowball
+Each consecutive def card played gains  2 impact
+
+impenetrable
+Take no damage this turn, discard your deck
+
+Tiring strike
+Deal 3 damage through opponent defenses this turn, play no card next turn
+
+Scavenging opportunity
+Heal 8 hp, any excess healing goes to your opponent 
