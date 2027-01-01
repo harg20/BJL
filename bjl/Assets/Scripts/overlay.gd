@@ -1,5 +1,8 @@
 extends Control
 
+@export var player_hp : hp_ui
+@export var opp_hp : hp_ui
+
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
@@ -24,7 +27,7 @@ func _table_ui() -> void:
 	get_node("FlipButton").visible = false
 	get_node("Opponent_Deck_Info").visible = false
 	get_node("Crab_Builder/ShellCardSlot").visible = false
-	get_node("HP_UI").visible = false
+	player_hp.visible = false
 	
 func _build_ui() -> void:
 	get_node("ATK").visible = true
@@ -32,7 +35,7 @@ func _build_ui() -> void:
 	get_node("WILD").visible = true
 	get_node("Opponent_Deck_Info").visible = true
 	get_node("Crab_Builder/ShellCardSlot").visible = true
-	get_node("HP_UI").visible = true
+	player_hp.visible = true
 	get_node("PickOpp").visible = false
 	get_node("ShopButton").visible = false
 	
@@ -56,7 +59,7 @@ func _shop_ui() -> void:
 	get_node("FlipButton").visible = false
 	get_node("Opponent_Deck_Info").visible = false
 	get_node("Crab_Builder/ShellCardSlot").visible = false
-	get_node("HP_UI").visible = false
+	player_hp.visible = false
 	get_node("PickOpp").visible = false
 	
 	

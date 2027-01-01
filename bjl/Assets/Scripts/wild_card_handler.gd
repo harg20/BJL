@@ -100,7 +100,7 @@ func _activate_wildcard(flip: FlipData, IsNPC: bool) -> void:
 				for cards in GameManager.opponent_deck:
 						new_hp -= 7
 				if new_hp > 0:
-					GameManager.opp_fighter.get_node("Opp_Fighter/Sprite3D/HP").text = str(GameManager.opp_health + new_hp)
+					GameManager.opp_fighter.get_node("Opp_Fighter/HP_Root/HP").text = str(GameManager.opp_health + new_hp)
 			if !IsNPC:
 				for cards in GameManager.player_deck:
 					new_hp -= 7
@@ -131,11 +131,11 @@ func _activate_wildcard(flip: FlipData, IsNPC: bool) -> void:
 				var resolve = card.Impact - OppCard.Impact
 				if resolve > 0: 
 					GameManager.opphealth -= resolve
-					GameManager.opp_fighter.get_node("Opp_Fighter/Sprite3D/HP").text = str(GameManager.opphealth)
+					GameManager.opp_fighter.get_node("Opp_Fighter/HP_Root/HP").text = str(GameManager.opphealth)
 					
 			if OppCard.Effect == Card.Effect.ATTACK:
 				GameManager.opphealth -= int(card.Impact)
-				GameManager.opp_fighter.get_node("Opp_Fighter/Sprite3D/HP").text = str(GameManager.opphealth)
+				GameManager.opp_fighter.get_node("Opp_Fighter/HP_Root/HP").text = str(GameManager.opphealth)
 			
 		# replay the last card flip
 		wildcard.wildType.DOUBLE_DOWN:

@@ -1,0 +1,45 @@
+[gd_scene format=3 uid="uid://k3we1ynkkkvh"]
+
+[ext_resource type="Script" uid="uid://cqv6uacbqdlkd" path="res://Assets/Scripts/hp_ui.gd" id="1_5clk7"]
+
+[node name="HP_UI" type="ColorRect" unique_id=1010034286 node_paths=PackedStringArray("label", "bar")]
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -100.0
+offset_right = 100.0
+offset_bottom = 40.0
+grow_horizontal = 2
+color = Color(0.9490196, 0, 0.08235294, 1)
+script = ExtResource("1_5clk7")
+label = NodePath("HP_TEXT")
+bar = NodePath("HP_BAR")
+
+[node name="HP_BAR" type="ColorRect" parent="." unique_id=1126181140]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_top = -20.0
+offset_right = 200.0
+offset_bottom = 20.0
+grow_vertical = 2
+color = Color(0.2932967, 0.70638734, 0, 1)
+
+[node name="HP_Label" type="RichTextLabel" parent="." unique_id=1496704866]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
+text = "HP:"
+
+[node name="HP_TEXT" type="RichTextLabel" parent="." unique_id=139750371]
+layout_mode = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = 28.48
+offset_top = -20.0
+offset_right = 101.999985
+offset_bottom = 20.0
+grow_vertical = 2
+text = "0"

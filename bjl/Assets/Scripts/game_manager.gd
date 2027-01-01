@@ -24,6 +24,8 @@ var playerhealth = 10
 var currentHP
 @export var opphealth = 0
 
+var opp_max_hp
+
 @export var atk_card: PackedScene
 @export var def_card: PackedScene
 @export var wild_card: PackedScene
@@ -60,9 +62,10 @@ func _crab_finalized() -> void:
 	card_flips.clear() 
 	generate_player_deck()
 	
-	opp_fighter.get_node("Opp_Fighter/Sprite3D/HP").text = str(opphealth)
-	
-	
+	overlay.opp_hp.visible = true
+
+	opp_max_hp = opphealth
+	overlay.opp_hp.set_hp(opphealth, opp_max_hp)
 
 	
 func generate_opponent_crabs(opp: String) -> Array:
@@ -199,8 +202,7 @@ func generate_opponent_deck(oppname:String) -> void:
 	
 func update_player_hp(HP_change: float) -> void:
 	currentHP += HP_change
-	overlay.get_node("HP_UI/HP_TEXT").text = str(currentHP) + "/" + str(playerhealth)
-	overlay.get_node("HP_UI/HP_BAR").scale.x = currentHP/playerhealth
+	overlay.player_hp.set_hp(currentHP, playerhealth)
 
 func _flip_from_deck() -> void:
 	#Called to initate a card flip
@@ -226,7 +228,7 @@ func resolve_card_flip(flip: FlipData) -> void:
 			var resolve = playercard.Impact - oppcard.Impact
 			if resolve > 0: 
 				opphealth -= resolve
-				opp_fighter.get_node("Opp_Fighter/Sprite3D/HP").text = str(opphealth)
+				overlay.opp_hp.set_hp(opphealth, opp_max_hp)
 			cardflip.punch_attack(playercard,false)
 				
 			
@@ -234,7 +236,7 @@ func resolve_card_flip(flip: FlipData) -> void:
 			var resolve = playercard.Impact - oppcard.Impact
 			if resolve < 0: 
 				opphealth += abs(resolve)
-				opp_fighter.get_node("Opp_Fighter/Sprite3D/HP").text = str(opphealth)
+				overlay.opp_hp.set_hp(opphealth, opp_max_hp)
 			if resolve > 0:
 				update_player_hp(resolve)
 			
@@ -248,7 +250,7 @@ func resolve_card_flip(flip: FlipData) -> void:
 		if playercard.Effect == Card.Effect.ATTACK && oppcard.Effect == Card.Effect.ATTACK:
 			update_player_hp(-oppcard.Impact)
 			opphealth -= playercard.Impact
-			opp_fighter.get_node("Opp_Fighter/Sprite3D/HP").text = str(opphealth)
+			overlay.opp_hp.set_hp(opphealth, opp_max_hp)
 			cardflip.punch_attack(playercard,false)
 			cardflip.punch_attack(oppcard,true)
 			
@@ -262,12 +264,12 @@ func resolve_card_flip(flip: FlipData) -> void:
 			EventBus.activate_wildcard.emit(flip,true)
 			if oppcard.Wildcardtype != 3 && playercard.Effect == Card.Effect.ATTACK:
 				opphealth -= playercard.Impact
-				opp_fighter.get_node("Opp_Fighter/Sprite3D/HP").text = str(opphealth)
+				overlay.opp_hp.set_hp(opphealth, opp_max_hp)
 			oppcard.Played = true
 		
 	if playercard && playercard.Effect == Card.Effect.ATTACK && oppcard == null:
 		opphealth -= playercard.Impact
-		opp_fighter.get_node("Opp_Fighter/Sprite3D/HP").text = str(opphealth)
+		overlay.opp_hp.set_hp(opphealth, opp_max_hp)
 		cardflip.punch_attack(playercard,false)
 		
 	if oppcard && oppcard.Effect == Card.Effect.ATTACK && playercard == null:

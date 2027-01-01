@@ -23,6 +23,7 @@ func _make_opponents() -> void:
 			seat.occupied = true
 			new_opp.name = PlayerInventory.Table_NPC_Inventories.keys()[seats.find(seat)]
 			new_opp.fighter = get_parent().generate_opponent_crabs(new_opp.name)
+			new_opp.get_node("Opp_Fighter/Icon").texture = seat.temp_icon
 			
 			new_opp.get_node("NameTag").text = new_opp.name
 			
@@ -32,18 +33,20 @@ func _make_opponents() -> void:
 				opp_atk += parts.atk_added
 				opp_def += parts.def_added
 				opp_health += parts.hp_added
+				new_opp.get_node("Opp_Fighter").visible = true
 				if parts.wild_added:
 					opp_wild += parts.wild_added
-					new_opp.get_node("Opp_Fighter/Sprite3D").visible = false
 			new_opp.get_node("CrabParts").text = " ATK:" + str(opp_atk) + " DEF:" + str(opp_def) + " WILD:"+ str(opp_wild) + " HP:"+ str(opp_health)
 			#new_opp.get_node("CrabParts").text = str(new_opp.fighter)
 
 func _opponent_chosen(name: String) -> void:
+	# hide all other opps,
+	# place HP above chosen opp
 	for opp in opps_seated:
-		if opp.name == name:
-			opp.get_node("Opp_Fighter/Sprite3D").visible = true
-		
-
-# Called every frame. 'delta' is the elapsed time since the previous frame.
-func _process(delta: float) -> void:
-	pass
+		if opp.name != name:
+			opp.get_node("Opp_Fighter").visible = false
+		else:
+			# convert 3D world pos into 2D screen position
+			var screen_pos := get_viewport().get_camera_3d().unproject_position(opp.get_node("Opp_Fighter/Icon").global_position)
+			var pos_fudge := Vector2(-100, -150) # fudge hp bar position. placed a bit above the opp
+			%Overlay.opp_hp.position = screen_pos + pos_fudge

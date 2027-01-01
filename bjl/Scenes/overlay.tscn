@@ -7,10 +7,11 @@
 [ext_resource type="Texture2D" uid="uid://c2nebnx3fr7hp" path="res://Assets/Images/Screenshot 2026-12-16 at 2.16.18 PM.png" id="3_4wx50"]
 [ext_resource type="Script" uid="uid://cy8mgia8tb2ur" path="res://Assets/Scripts/bet_button.gd" id="3_5lowh"]
 [ext_resource type="Script" uid="uid://boxn5ua23bjjb" path="res://Assets/Scripts/done_button.gd" id="4_512xe"]
+[ext_resource type="PackedScene" uid="uid://k3we1ynkkkvh" path="res://Scenes/hp_ui.tscn" id="5_ic7gl"]
 [ext_resource type="Script" uid="uid://dxyaq7j8o82oc" path="res://Assets/Scripts/pick_opp.gd" id="7_mh5fl"]
 [ext_resource type="Script" uid="uid://braqsv74eahs1" path="res://Assets/Scripts/shop_button.gd" id="8_y5lgo"]
 
-[node name="Overlay" type="Control" unique_id=1381323677]
+[node name="Overlay" type="Control" unique_id=1381323677 node_paths=PackedStringArray("player_hp", "opp_hp")]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -19,6 +20,8 @@ grow_horizontal = 2
 grow_vertical = 2
 mouse_filter = 2
 script = ExtResource("1_wvihi")
+player_hp = NodePath("PlayerHP")
+opp_hp = NodePath("OppHP")
 
 [node name="Crab_Builder" parent="." unique_id=1553545186 instance=ExtResource("1_0if5p")]
 
@@ -130,45 +133,27 @@ grow_vertical = 0
 text = "Done!"
 script = ExtResource("1_mvb6l")
 
-[node name="HP_UI" type="ColorRect" parent="." unique_id=1143597388]
-layout_mode = 1
-anchors_preset = 5
-anchor_left = 0.5
-anchor_right = 0.5
-offset_left = -100.0
-offset_right = 100.0
-offset_bottom = 40.0
-grow_horizontal = 2
-color = Color(0.9490196, 0, 0.08235294, 1)
-
-[node name="HP_BAR" type="ColorRect" parent="HP_UI" unique_id=801748729]
-layout_mode = 1
-anchors_preset = 4
-anchor_top = 0.5
-anchor_bottom = 0.5
-offset_top = -20.0
-offset_right = 200.0
-offset_bottom = 20.0
-grow_vertical = 2
-color = Color(0.2932967, 0.70638734, 0, 1)
-
-[node name="HP_Label" type="RichTextLabel" parent="HP_UI" unique_id=1746496929]
+[node name="PlayerHP" parent="." unique_id=1010034286 instance=ExtResource("5_ic7gl")]
 layout_mode = 0
-offset_right = 40.0
-offset_bottom = 40.0
-text = "HP:"
+anchors_preset = 0
+anchor_left = 0.0
+anchor_right = 0.0
+offset_left = 792.0
+offset_top = 1254.0
+offset_right = 992.0
+offset_bottom = 1294.0
+grow_horizontal = 1
 
-[node name="HP_TEXT" type="RichTextLabel" parent="HP_UI" unique_id=88948628]
-layout_mode = 1
-anchors_preset = 4
-anchor_top = 0.5
-anchor_bottom = 0.5
-offset_left = 28.48
-offset_top = -20.0
-offset_right = 101.999985
-offset_bottom = 20.0
-grow_vertical = 2
-text = "0"
+[node name="OppHP" parent="." unique_id=1871709479 instance=ExtResource("5_ic7gl")]
+layout_mode = 0
+anchors_preset = 0
+anchor_left = 0.0
+anchor_right = 0.0
+offset_left = 792.0
+offset_top = 1254.0
+offset_right = 992.0
+offset_bottom = 1294.0
+grow_horizontal = 1
 
 [node name="FlipButton" type="Button" parent="." unique_id=1004016864]
 custom_minimum_size = Vector2(100, 100)
