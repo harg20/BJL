@@ -4,7 +4,7 @@ extends Control
 @export var opp_hp : hp_ui
 @export var betting_ui : betting_ui
 
-
+var shell_slot
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	EventBus.game_state_table.connect(_table_ui)
@@ -14,9 +14,11 @@ func _ready() -> void:
 	EventBus.game_state_freeroam.connect(_freeroam_ui)
 	EventBus.game_state_shop.connect(_shop_ui)
 	
+	shell_slot = get_node("Crab_Builder/ShellCardSlot")
 	
 	
 func _table_ui() -> void:
+	
 	var buttons = get_node("PickOpp").get_children()
 	for button in buttons:
 		button.text = PlayerInventory.Table_NPC_Inventories.keys()[buttons.find(button)]
@@ -27,7 +29,9 @@ func _table_ui() -> void:
 	get_node("WILD").visible = false
 	get_node("FlipButton").visible = false
 	get_node("Opponent_Deck_Info").visible = false
-	get_node("Crab_Builder/ShellCardSlot").visible = false
+	shell_slot.process_mode = shell_slot.PROCESS_MODE_DISABLED
+	shell_slot.visible = false
+	
 	player_hp.visible = false
 	
 func _build_ui() -> void:
@@ -35,7 +39,8 @@ func _build_ui() -> void:
 	get_node("DEF").visible = true
 	get_node("WILD").visible = true
 	get_node("Opponent_Deck_Info").visible = true
-	get_node("Crab_Builder/ShellCardSlot").visible = true
+	shell_slot.visible = true
+	shell_slot.process_mode = shell_slot.PROCESS_MODE_INHERIT
 	player_hp.visible = true
 	get_node("PickOpp").visible = false
 	get_node("ShopButton").visible = false

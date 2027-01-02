@@ -55,7 +55,7 @@ var soda_shell_scene = preload(SODA_SHELL_CARD_SCENE_PATH)
 
 
 
-var Legs = [scuttler_leg_scene,stabber_leg_scene]
+var Legs = [scuttler_leg_scene,stabber_leg_scene,pryer_leg_scene, shambler_leg_scene, stomper_leg_scene,excavator_leg_scene,swimmer_leg_scene]
 var Claws = [crusher_claw_scene,pincher_claw_scene,fiddler_claw_scene,pistol_claw_scene,gardner_claw_scene,picker_claw_scene,grabber_claw_scene]
 var Shells = [hermit_shell_scene,juggernaut_shell_scene,mutant_shell_scene,blue_shell_scene,spider_shell_scene,veteran_shell_scene,soda_shell_scene]
 
@@ -106,6 +106,7 @@ func purchase_from_shop(card: Node2D) -> void:
 				
 
 			Card.CardType.LEG:
+				print_debug(Legs[1].get_state().get_node_property_value(0,2))
 				scene_to_add = Legs.filter(func(leg): return leg.get_state().get_node_property_value(0,2) == card.leg_type)[0]
 			
 				
