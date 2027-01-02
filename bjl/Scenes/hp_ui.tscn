@@ -10,6 +10,7 @@ offset_left = -100.0
 offset_right = 100.0
 offset_bottom = 40.0
 grow_horizontal = 2
+mouse_filter = 2
 color = Color(0.9490196, 0, 0.08235294, 1)
 script = ExtResource("1_5clk7")
 label = NodePath("HP_TEXT")
@@ -24,12 +25,14 @@ offset_top = -20.0
 offset_right = 200.0
 offset_bottom = 20.0
 grow_vertical = 2
+mouse_filter = 2
 color = Color(0.2932967, 0.70638734, 0, 1)
 
 [node name="HP_Label" type="RichTextLabel" parent="." unique_id=1496704866]
 layout_mode = 0
 offset_right = 40.0
 offset_bottom = 40.0
+mouse_filter = 2
 text = "HP:"
 
 [node name="HP_TEXT" type="RichTextLabel" parent="." unique_id=139750371]
@@ -42,4 +45,5 @@ offset_top = -20.0
 offset_right = 101.999985
 offset_bottom = 20.0
 grow_vertical = 2
+mouse_filter = 2
 text = "0"
