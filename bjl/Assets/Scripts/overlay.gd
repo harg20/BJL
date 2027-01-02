@@ -2,6 +2,7 @@ extends Control
 
 @export var player_hp : hp_ui
 @export var opp_hp : hp_ui
+@export var betting_ui : betting_ui
 
 
 # Called when the node enters the scene tree for the first time.

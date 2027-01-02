@@ -1,19 +1,16 @@
 extends Node
 
-var player_start_cash = 10.00
-var player_cash
-var bet_amount
+const player_start_cash = 10.00
+@export var player_cash : float
+@export var bet_amount : float
 var bet_total = 0.00
 
 
 var bet_entry: TextEdit
 @export var cash_mult = 2.00
-var cashui: RichTextLabel
-# Called when the node enters the scene tree for the first time.
+var cashui: Label
+
 func _ready() -> void:
-	
-	
-	
 	EventBus.bet_entered.connect(_bet_entered)
 	EventBus.player_wins.connect(_settle_bet_win)
 	EventBus.player_loses.connect(_settle_bet_loss)
@@ -56,4 +53,3 @@ func _settle_bet_draw() -> void:
 	cashui.text = "$" + str(player_cash)
 	bet_amount = 0
 	bet_total = 0
-# Called every frame. 'delta' is the elapsed time since the previous frame.

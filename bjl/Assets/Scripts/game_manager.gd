@@ -14,9 +14,6 @@ var card_flips : Array[FlipData]
 
 @onready var cardflip = $Cardflipper
 
-var playercash = 5.00
-var bet_amount
-
 var opp_fighter
 
 var playerhealth = 10
@@ -45,7 +42,7 @@ func _ready() -> void:
 	EventBus.round_over.connect(_reset_table)
 	
 	BettingManager.cashui = overlay.get_node("CashCounter")
-	BettingManager.bet_entry = overlay.get_node("BetEntry")
+	BettingManager.bet_entry = overlay.betting_ui.bet_entry
 	BettingManager.cashui.text = "$" + str(BettingManager.player_cash)
 	
 	
