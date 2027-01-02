@@ -35,9 +35,9 @@ func _input(event):
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
 		if event.pressed:
 			var card = raycast_check_for_card()
-			if card && GameStateManager.CurrentState != game_state_manager.GameState.FreeRoam:
+			if card && GameStateManager.CurrentState != game_state_manager.GameState.Shop:
 				start_drag(card)
-			if card && GameStateManager.CurrentState == game_state_manager.GameState.FreeRoam && card.shop_price <= BettingManager.player_cash:
+			if card && GameStateManager.CurrentState == game_state_manager.GameState.Shop && card.shop_price <= BettingManager.player_cash:
 				PlayerInventory.purchase_from_shop(card)
 				card.get_parent().remove_child(card)
 				add_child(card)
