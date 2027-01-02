@@ -6,17 +6,20 @@
 [ext_resource type="Script" uid="uid://cqdq5ex16d4q6" path="res://BOCF_Migration/Scripts/player_hand.gd" id="3_rgh2o"]
 [ext_resource type="Script" uid="uid://bet1jmclgwusf" path="res://BOCF_Migration/Scenes/hud.gd" id="4_rgh2o"]
 
-[node name="Crab_Builder" type="Node2D" unique_id=1553545186]
+[node name="Crab_Builder" type="Node2D" unique_id=1553545186 node_paths=PackedStringArray("shell_card_slot")]
 script = ExtResource("1_olrxp")
+shell_card_slot = NodePath("ShellCardSlot")
 
-[node name="CardManager" type="Node2D" parent="." unique_id=696177966]
+[node name="CardManager" type="Node2D" parent="." unique_id=696177966 node_paths=PackedStringArray("hud_reference", "player_hand_reference")]
 script = ExtResource("1_idj7w")
+hud_reference = NodePath("../HUD")
+player_hand_reference = NodePath("../PlayerHand")
 
 [node name="PlayerHand" type="Node2D" parent="." unique_id=1726553230]
 script = ExtResource("3_rgh2o")
 
 [node name="ShellCardSlot" parent="." unique_id=807023254 instance=ExtResource("3_kln2b")]
-position = Vector2(1650, 900)
+position = Vector2(960, 540)
 
 [node name="HUD" type="Control" parent="." unique_id=873166716]
 layout_mode = 3

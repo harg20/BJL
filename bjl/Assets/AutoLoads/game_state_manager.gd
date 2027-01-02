@@ -1,4 +1,4 @@
-extends Node
+class_name game_state_manager extends Node
 
 enum GameState {Table,Build,Combat,Spectate,FreeRoam,Shop}
 @export var CurrentState: GameState

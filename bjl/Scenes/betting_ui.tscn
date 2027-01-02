@@ -26,10 +26,8 @@ font_size = 50
 [node name="BettingUI" type="Control" unique_id=911835123 node_paths=PackedStringArray("player_toggle", "opp_toggle", "bet_entry", "sub_5_button", "add_5_button", "max_button", "confirm_button", "locked_in_root", "locked_in_label")]
 layout_mode = 3
 anchors_preset = 0
-offset_left = 2795.0
-offset_top = 673.0
-offset_right = 3035.0
-offset_bottom = 868.0
+offset_right = 240.0
+offset_bottom = 195.0
 script = ExtResource("1_bqvxn")
 target_group = ExtResource("2_146q6")
 player_toggle = NodePath("Player_Opp Toggle/Player")

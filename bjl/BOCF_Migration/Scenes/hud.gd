@@ -1,7 +1,7 @@
-extends Control
+class_name hud extends Control
 
 var total_atk = 0
-var  total_def = 0
+var total_def = 0
 var total_hp = 0
 
 var atk_ui
@@ -12,7 +12,6 @@ func _ready() -> void:
 	atk_ui = get_parent().get_parent().get_node("ATK")
 	def_ui = get_parent().get_parent().get_node("DEF")
 	hp_ui = get_parent().get_parent().get_node("PlayerHP/HP_TEXT")
-	pass # Replace with function body.
 	
 func reset_stats():
 	total_atk = 0

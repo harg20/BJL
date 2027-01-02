@@ -78,10 +78,10 @@ texture = ExtResource("3_4wx50")
 
 [node name="CashCounter" type="Label" parent="." unique_id=1327359315]
 layout_mode = 0
-offset_left = 2890.0
-offset_top = 738.0
-offset_right = 2947.0
-offset_bottom = 793.0
+offset_left = 1411.0
+offset_top = 320.0
+offset_right = 1468.0
+offset_bottom = 375.0
 text = "$5"
 label_settings = SubResource("LabelSettings_ts163")
 
@@ -127,10 +127,10 @@ layout_mode = 0
 anchors_preset = 0
 anchor_left = 0.0
 anchor_right = 0.0
-offset_left = 792.0
-offset_top = 1254.0
-offset_right = 992.0
-offset_bottom = 1294.0
+offset_left = 301.0
+offset_top = 811.0
+offset_right = 501.0
+offset_bottom = 851.0
 grow_horizontal = 1
 
 [node name="OppHP" parent="." unique_id=1871709479 instance=ExtResource("5_ic7gl")]
@@ -138,10 +138,10 @@ layout_mode = 0
 anchors_preset = 0
 anchor_left = 0.0
 anchor_right = 0.0
-offset_left = 792.0
-offset_top = 1254.0
-offset_right = 992.0
-offset_bottom = 1294.0
+offset_left = 311.0
+offset_top = 209.0
+offset_right = 511.0
+offset_bottom = 249.0
 grow_horizontal = 1
 
 [node name="FlipButton" type="Button" parent="." unique_id=1004016864]
@@ -243,10 +243,10 @@ mouse_filter = 2
 
 [node name="BettingUI" parent="." unique_id=911835123 instance=ExtResource("4_ic7gl")]
 layout_mode = 0
-offset_left = 2888.0
-offset_top = 845.0
-offset_right = 3128.0
-offset_bottom = 1040.0
+offset_left = 1409.0
+offset_top = 427.0
+offset_right = 1649.0
+offset_bottom = 622.0
 target_group = SubResource("ButtonGroup_ic7gl")
 
 [connection signal="button_down" from="Button" to="Button" method="_on_button_down"]

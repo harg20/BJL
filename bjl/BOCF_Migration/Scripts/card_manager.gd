@@ -5,15 +5,13 @@ var screen_size
 var is_hovering_on_card
 var center_screen_x
 
-var hud_reference
+@export var hud_reference : hud
+@export var player_hand_reference : player_hand
 
-var player_hand_reference
 var limbs = []
 var limbcards = []
 const claw_slot_reference = "res://BOCF_Migration/Scenes/Claw_Card_Slot.tscn"
 const leg_slot_reference = "res://BOCF_Migration/Scenes/Leg_Card_Slot.tscn"
-
-var slot_position_y = 1200
 
 const COLLISION_MASK_CARD = 1
 const COLLISION_MASK_CARD_SLOT = 2
@@ -21,9 +19,9 @@ const COLLISION_MASK_CARD_SLOT = 2
 func _ready() -> void:
 	screen_size = get_viewport_rect().size
 	print_debug(screen_size)
-	player_hand_reference = $"../PlayerHand"
-	center_screen_x = get_viewport().size.x / 2
-	hud_reference = $"../HUD"
+	var view = get_viewport().size
+	center_screen_x = view.x / 2
+
 	EventBus.crab_finalized.connect(clear_limb_slots)
 
 func _process(delta: float) -> void:
@@ -37,9 +35,9 @@ func _input(event):
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
 		if event.pressed:
 			var card = raycast_check_for_card()
-			if card && GameStateManager.CurrentState != 5:
+			if card && GameStateManager.CurrentState != game_state_manager.GameState.FreeRoam:
 				start_drag(card)
-			if card && GameStateManager.CurrentState == 5 && card.shop_price <= BettingManager.player_cash:
+			if card && GameStateManager.CurrentState == game_state_manager.GameState.FreeRoam && card.shop_price <= BettingManager.player_cash:
 				PlayerInventory.purchase_from_shop(card)
 				card.get_parent().remove_child(card)
 				add_child(card)
@@ -53,7 +51,7 @@ func _input(event):
 			
 func start_drag(card):
 	card_being_dragged = card	
-	card.scale = Vector2(1,1)
+	card.scale = player_hand.BASE_SCALE
 	var card_slot_found = raycast_check_for_card_slot()
 	if card_slot_found and card_slot_found.card_in_slot:
 		
@@ -62,12 +60,12 @@ func start_drag(card):
 			limbcards.erase(card_being_dragged)
 		print("removed from slot")
 		
-		if card_slot_found.slot_type == 2:
+		if card_slot_found.slot_type == Card.CardType.SHELL:
 			hud_reference.reset_stats()
 			clear_limb_slots()
 
 func finish_drag():
-	card_being_dragged.scale = Vector2(1.05,1.05)
+	card_being_dragged.scale = player_hand.BASE_SCALE
 	var card_slot_found = raycast_check_for_card_slot()
 	if card_slot_found and not card_slot_found.card_in_slot and card_slot_found.slot_type == card_being_dragged.card_id:
 			player_hand_reference.remove_card_from_hand(card_being_dragged)
@@ -77,7 +75,7 @@ func finish_drag():
 			limbcards.insert(0,card_being_dragged)
 			#print(card_slot_found.card_in_slot)
 			
-			if card_being_dragged.card_id == 2:
+			if card_being_dragged.card_id == Card.CardType.SHELL:
 				create_card_slots(card_being_dragged,card_slot_found)
 				limbs.insert(0,card_slot_found)
 				
@@ -111,10 +109,10 @@ func on_hovered_off_card(card):
 	
 func highlight_card(card, hovered):
 	if hovered:
-		card.scale = Vector2(1.05,1.05)
+		card.scale = player_hand.DRAG_SCALE
 		card.z_index = 2
 	else:
-		card.scale = Vector2(1,1)
+		card.scale = player_hand.BASE_SCALE
 		card.z_index = 1
 	
 func raycast_check_for_card_slot():
@@ -140,7 +138,6 @@ func raycast_check_for_card():
 	if result.size() > 0:
 		return get_card_with_highest_z_index(result)
 	return null
-# Called when the node enters the scene tree for the first time.
 
 func get_card_with_highest_z_index(cards):
 	var highest_z_card = cards[0].collider
@@ -168,12 +165,12 @@ func create_card_slots(card, cardslot):
 		limbs.insert(0,legslot)
 		
 	for i in range(limbs.size()):
-		
-		var total_width = (limbs.size() -1) * 250
-		var x_offset = center_screen_x + i * 250 - total_width / 2
-		var new_position = Vector2(x_offset, slot_position_y)
+		var total_width = (limbs.size() -1) * player_hand.CARD_SPACING
+		var x_offset = center_screen_x + i * player_hand.CARD_SPACING - total_width / 2
+		var new_position = Vector2(x_offset, player_hand_reference.drag_slot_origin.y)
 		var slot = limbs[i]
 		slot.position = new_position
+		slot.scale = player_hand.BASE_SCALE
 		
 		
 func clear_limb_slots():
@@ -181,9 +178,8 @@ func clear_limb_slots():
 		if limbs[i].card_in_slot:
 			player_hand_reference.add_card_to_hand(limbs[i].card_in_slot)
 			
-		if limbs[i].slot_type != 2:
+		if limbs[i].slot_type != Card.CardType.SHELL:
 			limbs[i].queue_free()
 		
 	limbs.clear()
 	#limbcards.clear()
-# Called every frame. 'delta' is the elapsed time since the previous frame.
