@@ -61,5 +61,5 @@ func confirm_bet() -> void:
 	else:
 		target = "OPP"
 
-	locked_in_label.text = "$" + str(BettingManager.bet_amount) + "\non " + target
 	EventBus.bet_entered.emit()
+	locked_in_label.text = "$" + str(BettingManager.bet_total) + "\non " + target

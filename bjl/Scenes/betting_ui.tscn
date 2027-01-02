@@ -172,11 +172,10 @@ grow_vertical = 0
 text = "Bet!"
 
 [node name="Locked In" type="Panel" parent="." unique_id=1645063841]
-visible = false
 layout_mode = 0
-offset_left = 1.0
+offset_left = 249.0
 offset_top = -51.0
-offset_right = 240.0
+offset_right = 488.0
 offset_bottom = 225.0
 
 [node name="BG" type="ColorRect" parent="Locked In" unique_id=1142096814]
